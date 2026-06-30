@@ -1,0 +1,30 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Snap and Forget",
+  "slug": "snap-and-forget",
+  "description": "Photograph anything to remember later. AI labels it. Search by what you saw.",
+  "icon": "/icon.svg",
+  "theme_color": "#4FA487",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "place.snapped"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "tools",
+    "tier": "labs"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-snap-and-forget",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "snap-and-forget",
+    "schema": "snap-and-forget.v1"
+  }
+}

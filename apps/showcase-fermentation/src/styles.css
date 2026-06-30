@@ -1,0 +1,1008 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f4efe4;
+  --surface: #fdfaf4;
+  --bg-dark: #ede6d6;
+  --border: #ddd5c4;
+  --border-l: #eae3d4;
+  --ink: #1e1912;
+  --mid: #5c5040;
+  --muted: #9b8c78;
+  --faint: #c5b9a8;
+  --amber: #c76b2a;
+  --amber-bg: #fbf0e0;
+  --amber-lt: #e8a55c;
+  --sage: #6b9b72;
+  --sage-bg: #ebf2eb;
+  --tc: #b84830;
+  --tc-bg: #fae8e3;
+  --cold: #5a8fa8;
+  --cold-bg: #e5eef3;
+  --done: #b8ad9e;
+  --done-bg: #f0ede6;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+/* App shell — fills the viewport, no page scroll. */
+.ferment-app {
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.ferment-app.desktop {
+  flex-direction: row;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--faint);
+  border-radius: 2px;
+}
+
+/* Range inputs — amber thumb */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--amber);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  box-shadow: 0 1px 3px rgba(30, 25, 18, 0.2);
+}
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--amber);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+
+input[type='number'],
+input[type='text'],
+textarea {
+  outline: none;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--amber) !important;
+}
+
+/* Inputs are >= 16px on mobile to defeat iOS zoom-on-focus. */
+.ferment-input {
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  padding: 9px 10px;
+}
+.ferment-textarea {
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  padding: 8px 10px;
+  resize: none;
+}
+
+/* Touch targets >= 44px on mobile nav */
+.ferment-bottom-nav button {
+  min-height: 44px;
+}
+
+/* Animations */
+@keyframes pulse-urgent {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.55);
+  }
+}
+@keyframes pulse-due {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes detail-in {
+  from {
+    transform: translateY(52px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ferment-pulse-icon {
+  animation: pulse-urgent 1.6s ease-in-out infinite;
+}
+.ferment-pulse-dot {
+  animation: pulse-due 1.4s ease-in-out infinite;
+}
+.ferment-detail-in {
+  animation: detail-in 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ferment-fade-in {
+  animation: fade-in 0.2s ease;
+}
+
+/* Timeline temp/look-ahead controls — two slider groups that sit side by side on
+   wider screens and stack vertically on phones so their labels never overlap. */
+.ferment-flow-view {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ferment-flow-alert {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-bottom: 1px solid rgba(199, 107, 42, 0.28);
+  background: rgba(251, 240, 224, 0.78);
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 600;
+}
+.ferment-flow-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ferment-flow-empty {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  color: var(--muted);
+  text-align: center;
+}
+.ferment-flow-empty strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Home — next-action hero. Leads the active home with what to do next. */
+.ferment-next-hero {
+  display: grid;
+  gap: 10px;
+}
+.ferment-next-card {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid rgba(199, 107, 42, 0.3);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(251, 240, 224, 0.7), rgba(253, 250, 244, 0.92));
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(30, 25, 18, 0.05);
+}
+.ferment-next-card:hover,
+.ferment-next-card:focus-visible {
+  border-color: rgba(199, 107, 42, 0.55);
+  outline: none;
+}
+.ferment-next-hero.urgent .ferment-next-card {
+  border-color: rgba(184, 72, 48, 0.5);
+  background: linear-gradient(180deg, rgba(250, 232, 227, 0.85), rgba(253, 250, 244, 0.95));
+}
+.ferment-next-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mid);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ferment-next-action {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.ferment-next-why {
+  color: var(--mid);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ferment-next-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.ferment-next-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  background: var(--sage-bg);
+  color: var(--sage);
+}
+.ferment-next-chip.urgent {
+  background: rgba(184, 72, 48, 0.14);
+  color: var(--tc);
+}
+.ferment-next-chip.due {
+  background: rgba(199, 107, 42, 0.16);
+  color: var(--amber);
+}
+.ferment-next-stage {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.ferment-next-temp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.ferment-next-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ferment-next-primary:hover {
+  background: #b85f23;
+}
+
+/* Home — recent-ferments section header (below the fold). */
+.ferment-flow-recent-head {
+  display: flex;
+  align-items: center;
+  margin: 6px 2px 0;
+}
+.ferment-flow-recent-head span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ferment-flow-rules-link {
+  align-self: center;
+  margin-top: 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ferment-flow-rules-link:hover {
+  color: var(--amber);
+}
+
+/* Empty home — "What are you fermenting?" one-question start. */
+.ferment-empty-question {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 26px 16px calc(26px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ferment-empty-q-head h2 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.ferment-empty-q-head p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ferment-quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ferment-quick-card {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(30, 25, 18, 0.04);
+}
+.ferment-quick-card:hover,
+.ferment-quick-card:focus-visible {
+  border-color: rgba(199, 107, 42, 0.5);
+  background: var(--amber-bg);
+  outline: none;
+}
+.ferment-quick-label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ferment-quick-blurb {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ferment-empty-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 2px;
+}
+.ferment-empty-secondary button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ferment-empty-secondary button:hover {
+  color: var(--amber);
+}
+@media (min-width: 560px) {
+  .ferment-quick-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+.ferment-batch-flow {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--border-l);
+  border-radius: 8px;
+  background: rgba(253, 250, 244, 0.82);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(30, 25, 18, 0.04);
+}
+.ferment-batch-flow:hover,
+.ferment-batch-flow:focus-visible,
+.ferment-batch-flow.selected {
+  border-color: rgba(199, 107, 42, 0.42);
+  background: var(--surface);
+  outline: none;
+}
+.ferment-batch-flow.urgent {
+  border-color: rgba(184, 72, 48, 0.46);
+  background: var(--tc-bg);
+}
+.ferment-batch-flow.due {
+  border-color: rgba(199, 107, 42, 0.38);
+  background: var(--amber-bg);
+}
+.ferment-batch-head,
+.ferment-batch-title,
+.ferment-batch-window,
+.ferment-batch-next {
+  display: flex;
+  align-items: center;
+}
+.ferment-batch-head {
+  justify-content: space-between;
+  gap: 12px;
+}
+.ferment-batch-head-actions {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.ferment-urgency-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 4px 7px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ferment-urgency-chip.urgent {
+  background: rgba(184, 72, 48, 0.14);
+  color: var(--tc);
+}
+.ferment-urgency-chip.due {
+  background: rgba(199, 107, 42, 0.14);
+  color: var(--amber);
+}
+.ferment-batch-title {
+  min-width: 0;
+  gap: 8px;
+}
+.ferment-batch-title strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ferment-batch-tag {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 3px 7px;
+  color: white;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ferment-batch-time {
+  flex: 0 1 auto;
+  max-width: 42%;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ferment-batch-window {
+  justify-content: space-between;
+  gap: 10px;
+}
+.ferment-batch-window span,
+.ferment-batch-next span {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.ferment-batch-window em,
+.ferment-batch-next em {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ferment-batch-window strong,
+.ferment-batch-next strong {
+  overflow: hidden;
+  color: var(--mid);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ferment-batch-window strong {
+  color: var(--ink);
+}
+.ferment-batch-next {
+  gap: 12px;
+  align-items: stretch;
+}
+.ferment-batch-next span {
+  flex: 1 1 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(221, 213, 196, 0.74);
+  border-radius: 7px;
+  background: rgba(253, 250, 244, 0.62);
+}
+.ferment-life-line {
+  position: relative;
+  height: 34px;
+  display: block;
+  margin: 1px 0 2px;
+}
+.ferment-life-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 7px;
+  border: 1px solid var(--border-l);
+  border-radius: 999px;
+  background: var(--bg-dark);
+}
+.ferment-life-fill {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  z-index: 1;
+  height: 5px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(107, 155, 114, 0.32), rgba(90, 143, 168, 0.34));
+}
+.ferment-life-marker {
+  position: absolute;
+  top: 9px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 1px 4px rgba(30, 25, 18, 0.14);
+}
+.ferment-life-marker.start {
+  left: 0;
+  transform: translateX(-1px);
+  background: var(--sage);
+}
+.ferment-life-marker.end {
+  right: 0;
+  background: var(--cold);
+}
+.ferment-life-marker.now {
+  z-index: 2;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  top: 7px;
+  background: var(--amber);
+}
+.ferment-life-labels {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.ferment-time-lens {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: rgba(253, 250, 244, 0.94);
+}
+.ferment-time-lens-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.ferment-tl-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.ferment-tl-ctl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.ferment-tl-ctl input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+.ferment-lookahead-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 auto;
+}
+.ferment-temp-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.56);
+  padding: 3px;
+}
+.ferment-temp-control button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cold-bg);
+  color: var(--cold);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+.ferment-temp-control label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.ferment-temp-control input {
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.ferment-temp-control input:focus-visible {
+  outline: 2px solid var(--cold);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.ferment-tl-rate {
+  margin-left: auto;
+  color: var(--mid);
+  font-size: 11px;
+}
+.ferment-detail-clock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ferment-detail-clock span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.ferment-detail-clock em {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ferment-detail-clock strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ferment-detail-progress {
+  position: relative;
+  height: 8px;
+  margin-top: 10px;
+  border: 1px solid var(--border-l);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.ferment-detail-progress span {
+  position: absolute;
+  inset: 1px auto 1px 1px;
+  max-width: calc(100% - 2px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(107, 155, 114, 0.34), rgba(90, 143, 168, 0.42));
+}
+.ferment-detail-progress i {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bg-dark);
+  border-radius: 50%;
+  background: var(--amber);
+  transform: translate(-50%, -50%);
+}
+.ferment-detail-clock-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.ferment-vertical-timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+.ferment-vertical-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 62px 18px 1fr;
+  gap: 8px;
+  min-height: 58px;
+  padding: 0 0 12px;
+}
+.ferment-vertical-row::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: -2px;
+  left: 70px;
+  width: 1px;
+  background: var(--border);
+}
+.ferment-vertical-row:last-child::before {
+  display: none;
+}
+.ferment-vertical-time {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  line-height: 1.25;
+}
+.ferment-vertical-time strong {
+  color: var(--mid);
+  font-size: 9px;
+  font-weight: 700;
+}
+.ferment-vertical-time span {
+  color: var(--muted);
+  font-size: 9px;
+}
+.ferment-vertical-pin {
+  position: relative;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  margin-top: 2px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--stage-color);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.ferment-vertical-row.current .ferment-vertical-pin {
+  width: 16px;
+  height: 16px;
+  margin-left: -1px;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(199, 107, 42, 0.16);
+}
+.ferment-vertical-row.done {
+  opacity: 0.68;
+}
+.ferment-vertical-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.ferment-vertical-copy > strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.ferment-vertical-copy > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.ferment-vertical-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+.ferment-vertical-actions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 3px 7px;
+  border: 1px solid var(--border-l);
+  border-radius: 999px;
+  background: rgba(253, 250, 244, 0.72);
+  color: var(--mid);
+  font-size: 10px;
+  font-weight: 600;
+}
+.ferment-vertical-actions span.done {
+  color: var(--sage);
+  background: var(--sage-bg);
+}
+@media (max-width: 560px) {
+  .ferment-time-lens {
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ferment-time-lens-label {
+    flex: 1 0 100%;
+  }
+  .ferment-lookahead-buttons {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .ferment-temp-control {
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+  .ferment-lookahead-buttons button {
+    flex: 1;
+  }
+  .ferment-tl-rate {
+    width: 100%;
+    margin-left: 0;
+  }
+  .ferment-flow-list {
+    padding: 10px;
+  }
+  .ferment-batch-head,
+  .ferment-batch-window {
+    align-items: flex-start;
+  }
+  .ferment-batch-window,
+  .ferment-batch-next {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ferment-batch-time {
+    max-width: 42%;
+  }
+  .ferment-vertical-row {
+    grid-template-columns: 58px 18px 1fr;
+  }
+  .ferment-vertical-row::before {
+    left: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Larger desktop layout: the columns lay out inline; nothing else needed here
+   because columns size themselves in JSX. This breakpoint only flips the shell
+   direction (handled by the .desktop modifier added in JS at >=800px). */
+@media (min-width: 800px) {
+  body {
+    font-size: 15px;
+  }
+}

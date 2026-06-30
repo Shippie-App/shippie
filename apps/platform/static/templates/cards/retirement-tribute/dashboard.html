@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{HONOUREE}} — tribute dashboard</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#10213d" />
+
+    <!--
+      Shippie Cards — organiser's tribute dashboard (retirement-tribute artefact).
+      Self-contained. Reads the sealed collection with the organiser read token
+      and mirrors the CSV / summary logic from src/lib/cards/rsvp.ts.
+      Sealed tributes, private to organiser, no RSVP.
+      Setup fills {{HONOUREE}} {{ROLE}} {{COLLECTION_ID}}.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #10213d;
+        --navy-deep: #0a1730;
+        --navy-soft: #1a2e4f;
+        --ink: #f4ecdb;
+        --ink-soft: #b9c2d6;
+        --gold: #c9a04e;
+        --gold-deep: #b08431;
+        --hair: rgba(201, 160, 78, 0.22);
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body: 'EB Garamond', Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--navy);
+        background-image: radial-gradient(120% 80% at 50% -10%, #1c3358 0%, var(--navy) 55%, var(--navy-deep) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1.2rem, 5vw, 2.4rem) 3rem;
+      }
+
+      header.head {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      header.head .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 0 0 0.6rem;
+      }
+      header.head h1 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: clamp(2rem, 7vw, 3rem);
+        margin: 0;
+        color: var(--ink);
+      }
+      header.head .role {
+        font-family: var(--display);
+        font-style: italic;
+        color: var(--gold);
+        font-size: 1.1rem;
+        margin: 0.3rem 0 0;
+      }
+
+      .card {
+        border: 1px solid var(--hair);
+        border-radius: 5px;
+        padding: clamp(1.3rem, 4vw, 2rem);
+        background: var(--navy-soft);
+      }
+
+      /* token gate */
+      .gate label {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.5rem;
+      }
+      .gate .row {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      input[type='password'],
+      input[type='text'] {
+        flex: 1;
+        min-width: 200px;
+        font-family: var(--body);
+        font-size: 1rem;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.7rem 0.8rem;
+        color: var(--ink);
+        background: rgba(10, 23, 48, 0.5);
+      }
+      input::placeholder {
+        color: rgba(185, 194, 214, 0.55);
+      }
+      input:focus {
+        outline: none;
+        border-color: var(--gold);
+      }
+      button {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        cursor: pointer;
+        border-radius: 3px;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: var(--navy-deep);
+        padding: 0.7rem 1.2rem;
+        transition: background 0.2s ease;
+      }
+      button:hover {
+        background: var(--gold-deep);
+      }
+      button.ghost {
+        background: transparent;
+        color: var(--gold);
+      }
+      button.ghost:hover {
+        background: rgba(201, 160, 78, 0.1);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: progress;
+      }
+      .gate .hint {
+        margin: 0.8rem 0 0;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+      }
+      .gate .err {
+        color: #e8a99a;
+        margin: 0.8rem 0 0;
+        font-size: 0.9rem;
+      }
+
+      /* counts */
+      .counts {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+        margin-bottom: 1.6rem;
+      }
+      .stat {
+        border: 1px solid var(--hair);
+        border-radius: 5px;
+        text-align: center;
+        padding: 1.3rem 0.6rem;
+        background: var(--navy-soft);
+      }
+      .stat .n {
+        font-family: var(--display);
+        font-size: 2.8rem;
+        line-height: 1;
+        color: var(--gold);
+      }
+      .stat .l {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.4rem;
+      }
+
+      .reminder {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin: 0 0 1.4rem;
+      }
+      .reminder b {
+        color: var(--gold);
+        font-weight: 500;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 1.2rem;
+      }
+      .toolbar .spacer {
+        flex: 1;
+      }
+
+      /* tribute list */
+      .list {
+        display: grid;
+        gap: 0.9rem;
+      }
+      .entry {
+        border: 1px solid var(--hair);
+        border-radius: 5px;
+        padding: 1.1rem 1.2rem;
+        background: rgba(10, 23, 48, 0.35);
+      }
+      .entry .who {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.6rem;
+        margin-bottom: 0.5rem;
+      }
+      .entry .name {
+        font-family: var(--display);
+        font-size: 1.3rem;
+        color: var(--ink);
+      }
+      .entry .when {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .entry .msg {
+        margin: 0;
+        color: var(--ink);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .entry .msg.muted {
+        color: var(--ink-soft);
+        font-style: italic;
+      }
+
+      .state {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 2.4rem 1rem;
+      }
+      .state .big {
+        font-family: var(--display);
+        font-size: 1.4rem;
+        color: var(--ink);
+        margin-bottom: 0.4rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      footer.attr {
+        text-align: center;
+        margin-top: 2.6rem;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      footer.attr b {
+        font-family: var(--display);
+        font-weight: 500;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow">Tribute dashboard</p>
+        <h1>{{HONOUREE}}</h1>
+        <p class="role" id="roleLine">{{ROLE}}</p>
+      </header>
+
+      <!-- token gate -->
+      <section class="card gate" id="gate">
+        <form id="gateForm">
+          <label for="token">Organiser read token</label>
+          <div class="row">
+            <input
+              type="password"
+              id="token"
+              autocomplete="off"
+              placeholder="Paste your read token"
+            />
+            <button type="submit" id="loadBtn">View tributes</button>
+          </div>
+          <p class="hint">
+            This token came with your setup. It stays in this browser and is sent only to load the
+            sealed tributes.
+          </p>
+          <p class="err hidden" id="gateErr"></p>
+        </form>
+      </section>
+
+      <!-- dashboard (revealed after a successful load) -->
+      <section class="hidden" id="board">
+        <div class="counts">
+          <div class="stat">
+            <div class="n" id="cTributes">0</div>
+            <div class="l">Tributes</div>
+          </div>
+        </div>
+
+        <p class="reminder">
+          <b>Private &amp; surprise.</b> These messages are sealed for your eyes only — please keep them
+          aside until the day.
+        </p>
+
+        <div class="toolbar">
+          <button class="ghost" id="refreshBtn">Refresh</button>
+          <span class="spacer"></span>
+          <button id="csvBtn">Export CSV</button>
+        </div>
+
+        <div class="card" id="listCard">
+          <div class="state" id="emptyState">
+            <div class="big">No tributes yet</div>
+            <div>When people leave a message, it’ll appear here.</div>
+          </div>
+          <div class="list hidden" id="tributeList"></div>
+        </div>
+      </section>
+
+      <!-- loading overlay -->
+      <section class="card hidden" id="loadingCard">
+        <div class="state"><div class="big">Loading tributes…</div></div>
+      </section>
+
+      <footer class="attr">
+        Made by <b>Acme</b> · hosted on <b>Shippie</b>
+      </footer>
+    </div>
+
+    <script>
+      'use strict';
+
+      var COLLECTION_ID = '{{COLLECTION_ID}}';
+      var ENDPOINT = ''; // same-origin
+      var ROLE = '{{ROLE}}';
+
+      // Soften an unfilled role token rather than render raw braces.
+      (function softenRole() {
+        var roleLine = document.getElementById('roleLine');
+        if (ROLE && ROLE.indexOf('{{') === -1) {
+          roleLine.textContent = ROLE;
+        } else {
+          roleLine.classList.add('hidden');
+        }
+      })();
+
+      var gate = document.getElementById('gate');
+      var board = document.getElementById('board');
+      var loadingCard = document.getElementById('loadingCard');
+      var gateErr = document.getElementById('gateErr');
+      var tokenInput = document.getElementById('token');
+
+      var currentRows = [];
+      var currentToken = '';
+
+      // --- parse + sort sealed tributes ---
+      function coerce(v) {
+        return v == null ? '' : String(v).trim();
+      }
+
+      function toTime(v) {
+        if (v == null) return 0;
+        if (typeof v === 'number') return v;
+        var t = Date.parse(v);
+        return isNaN(t) ? 0 : t;
+      }
+
+      function summarise(submissions) {
+        var rows = [];
+        for (var i = 0; i < submissions.length; i++) {
+          var parsed = null;
+          try {
+            parsed = JSON.parse(submissions[i].blob);
+          } catch (e) {
+            parsed = null;
+          }
+          if (!parsed || typeof parsed !== 'object') {
+            rows.push({ name: '', tribute: '', createdAt: submissions[i].createdAt });
+            continue;
+          }
+          rows.push({
+            name: coerce(parsed.name),
+            tribute: coerce(parsed.tribute),
+            createdAt: submissions[i].createdAt,
+          });
+        }
+        // Most-recent-first when createdAt is available.
+        rows.sort(function (a, b) {
+          return toTime(b.createdAt) - toTime(a.createdAt);
+        });
+        return rows;
+      }
+
+      function formatWhen(v) {
+        var t = toTime(v);
+        if (!t) return '';
+        try {
+          return new Date(t).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      // --- RFC4180 CSV: Name,Tribute ---
+      function csvField(v) {
+        return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }
+      function tributesToCsv(rows) {
+        var lines = ['Name,Tribute'];
+        for (var i = 0; i < rows.length; i++) {
+          lines.push([csvField(rows[i].name), csvField(rows[i].tribute)].join(','));
+        }
+        return lines.join('\r\n');
+      }
+
+      function show(el) {
+        el.classList.remove('hidden');
+      }
+      function hide(el) {
+        el.classList.add('hidden');
+      }
+
+      async function load(token) {
+        hide(gateErr);
+        hide(gate);
+        hide(board);
+        show(loadingCard);
+
+        var url =
+          ENDPOINT.replace(/\/$/, '') + '/api/collections/' + encodeURIComponent(COLLECTION_ID);
+        try {
+          var res = await fetch(url, {
+            headers: { 'x-collection-read-token': token },
+          });
+          if (res.status === 401 || res.status === 403) {
+            hide(loadingCard);
+            show(gate);
+            gateErr.textContent = 'That token wasn’t accepted. Please check and try again.';
+            show(gateErr);
+            return;
+          }
+          if (!res.ok) {
+            throw new Error('status ' + res.status);
+          }
+          var data = await res.json();
+          var submissions = (data && data.submissions) || [];
+          currentToken = token;
+          render(submissions);
+          hide(loadingCard);
+          show(board);
+        } catch (e) {
+          hide(loadingCard);
+          show(gate);
+          gateErr.textContent =
+            'We couldn’t load the tributes just now. Please check your connection and try again.';
+          show(gateErr);
+        }
+      }
+
+      function render(submissions) {
+        var rows = summarise(submissions);
+        currentRows = rows;
+        document.getElementById('cTributes').textContent = rows.length;
+
+        var list = document.getElementById('tributeList');
+        var emptyState = document.getElementById('emptyState');
+        list.textContent = '';
+
+        if (rows.length === 0) {
+          show(emptyState);
+          hide(list);
+          return;
+        }
+        hide(emptyState);
+        show(list);
+
+        rows.forEach(function (row) {
+          var entry = document.createElement('div');
+          entry.className = 'entry';
+
+          var who = document.createElement('div');
+          who.className = 'who';
+
+          var name = document.createElement('span');
+          name.className = 'name';
+          name.textContent = row.name || 'Anonymous';
+          who.appendChild(name);
+
+          var whenText = formatWhen(row.createdAt);
+          if (whenText) {
+            var when = document.createElement('span');
+            when.className = 'when';
+            when.textContent = whenText;
+            who.appendChild(when);
+          }
+          entry.appendChild(who);
+
+          var msg = document.createElement('p');
+          msg.className = 'msg';
+          if (row.tribute) {
+            msg.textContent = row.tribute;
+          } else {
+            msg.className = 'msg muted';
+            msg.textContent = '(This tribute couldn’t be read.)';
+          }
+          entry.appendChild(msg);
+
+          list.appendChild(entry);
+        });
+      }
+
+      // --- handlers ---
+      document.getElementById('gateForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var t = tokenInput.value.trim();
+        if (!t) {
+          gateErr.textContent = 'Please paste your read token.';
+          show(gateErr);
+          return;
+        }
+        load(t);
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', function () {
+        if (currentToken) load(currentToken);
+      });
+
+      document.getElementById('csvBtn').addEventListener('click', function () {
+        var csv = tributesToCsv(currentRows);
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'retirement-tributes.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

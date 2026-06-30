@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{COUPLE_A}} &amp; {{COUPLE_B}} — Save the date</title>
+    <meta
+      name="description"
+      content="{{COUPLE_A}} & {{COUPLE_B}} are getting married on {{DATE}}. Save the date."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="{{COUPLE_A}} & {{COUPLE_B}}" />
+    <meta property="og:description" content="Save the date — {{DATE}}." />
+    <meta property="og:type" content="website" />
+
+    <!--
+      Shippie Cards — save-the-date artefact (announce-only, NO collection).
+      ONE self-contained file: inline CSS + JS, dependency-free.
+      No RSVP, no form, no submit, no dashboard — this announces and offers
+      an "Add to calendar" link backed by an inline .ics data URI.
+      Setup fills the {{TOKENS}}:
+        {{COUPLE_A}} {{COUPLE_B}} {{DATE}} {{LOCATION}}
+        {{ICS_START}} {{ICS_END}} {{ICS_TITLE}}
+      ICS_START / ICS_END are UTC stamps in form YYYYMMDDTHHMMSSZ.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #1f2421;
+        --ink-soft: #5a615b;
+        --sage: #6f8067;
+        --sage-deep: #4f6147;
+        --gold: #b08d3f;
+        --hair: #e6e3dc;
+        --shadow: 0 18px 50px -30px rgba(31, 36, 33, 0.4);
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body: 'EB Garamond', Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .sheet {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: clamp(2.2rem, 6vw, 4.5rem) clamp(1.4rem, 6vw, 3rem) 3rem;
+      }
+
+      .offline-badge {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        font-family: var(--body);
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(4px);
+        border: 1px solid var(--hair);
+        border-radius: 999px;
+        padding: 0.34rem 0.7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        opacity: 0;
+        transition: opacity 0.5s ease 0.6s;
+      }
+      .offline-badge.show {
+        opacity: 1;
+      }
+      .offline-badge .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--sage);
+      }
+
+      /* ---- entrance: fade + rise ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 1s ease forwards;
+      }
+      .reveal.d1 {
+        animation-delay: 0.15s;
+      }
+      .reveal.d2 {
+        animation-delay: 0.3s;
+      }
+      .reveal.d3 {
+        animation-delay: 0.45s;
+      }
+      .reveal.d4 {
+        animation-delay: 0.6s;
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---- botanical that draws itself in ---- */
+      .botanical {
+        display: block;
+        width: clamp(120px, 30vw, 170px);
+        height: auto;
+        margin: 0 auto 1.6rem;
+      }
+      .botanical path,
+      .botanical line {
+        fill: none;
+        stroke: var(--sage-deep);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+        animation: draw 2.5s ease forwards;
+      }
+      .botanical .leaf {
+        animation-delay: 0.35s;
+      }
+      .botanical .leaf-b {
+        animation-delay: 0.7s;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .botanical path,
+        .botanical line {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+        .reveal {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+        .offline-badge {
+          transition: none;
+        }
+      }
+
+      .eyebrow {
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0 0 1.4rem;
+      }
+
+      .names {
+        text-align: center;
+        font-family: var(--display);
+        font-weight: 500;
+        line-height: 1.04;
+        margin: 0;
+        font-size: clamp(2.8rem, 11vw, 4.6rem);
+      }
+      .names .amp {
+        display: block;
+        font-style: italic;
+        font-weight: 400;
+        color: var(--gold);
+        font-size: 0.62em;
+        margin: 0.1em 0;
+      }
+
+      .meta {
+        text-align: center;
+        margin: 1.8rem 0 0;
+        color: var(--ink-soft);
+      }
+      .meta .date {
+        font-family: var(--display);
+        font-size: 1.5rem;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+      .meta .location {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+      }
+
+      .rule {
+        width: 60px;
+        height: 1px;
+        background: var(--hair);
+        border: 0;
+        margin: 2.4rem auto;
+      }
+
+      .follow {
+        text-align: center;
+        font-size: 1.06rem;
+        color: var(--ink-soft);
+        max-width: 30rem;
+        margin: 0 auto 2.6rem;
+      }
+      .follow .lede {
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 1.35rem;
+        color: var(--ink);
+        display: block;
+        margin-bottom: 0.4rem;
+      }
+
+      /* ---- add-to-calendar ---- */
+      .cal-wrap {
+        text-align: center;
+      }
+      .cal {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--display);
+        font-size: 1.15rem;
+        letter-spacing: 0.02em;
+        color: #fff;
+        background: var(--sage-deep);
+        border: 0;
+        border-radius: 3px;
+        padding: 0.85rem 1.6rem;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        transition: background 0.2s ease;
+      }
+      .cal:hover {
+        background: #435439;
+      }
+      .cal svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .cal-note {
+        margin: 0.95rem 0 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ---- footer attribution ---- */
+      .attribution {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--hair);
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 3.4rem;
+      }
+      .attribution div {
+        background: var(--paper);
+        padding: 0.9rem 1rem;
+        text-align: center;
+      }
+      .attribution .who {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+      .attribution .role {
+        display: block;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.15rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <span class="offline-badge" id="offlineBadge"><span class="dot"></span>Works offline</span>
+
+    <main class="sheet">
+      <svg class="botanical reveal" viewBox="0 0 100 120" aria-hidden="true">
+        <!-- central stem -->
+        <path d="M50 116 C50 92 50 64 50 30" />
+        <!-- paired leaves climbing the stem -->
+        <path class="leaf" d="M50 96 C38 90 30 80 31 70 C42 73 49 84 50 96 Z" />
+        <path class="leaf" d="M50 84 C62 78 70 68 69 58 C58 61 51 72 50 84 Z" />
+        <path class="leaf-b" d="M50 66 C39 61 32 52 33 43 C43 46 49 56 50 66 Z" />
+        <path class="leaf-b" d="M50 56 C61 51 68 42 67 33 C57 36 51 46 50 56 Z" />
+        <!-- crowning bud -->
+        <path class="leaf-b" d="M50 30 C45 22 46 14 50 8 C54 14 55 22 50 30 Z" />
+      </svg>
+
+      <p class="eyebrow reveal d1">Save the date</p>
+
+      <h1 class="names reveal d1">
+        {{COUPLE_A}}
+        <span class="amp">&amp;</span>
+        {{COUPLE_B}}
+      </h1>
+
+      <div class="meta reveal d2">
+        <div class="date">{{DATE}}</div>
+        <div class="location">{{LOCATION}}</div>
+      </div>
+
+      <hr class="rule reveal d2" />
+
+      <p class="follow reveal d3">
+        <span class="lede">More details to follow.</span>
+        Invitation to follow.
+      </p>
+
+      <div class="cal-wrap reveal d4">
+        <a class="cal hidden" id="calLink" download="save-the-date.ics" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7 2v3M17 2v3M3.5 8.5h17M5 5h14a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5Z"
+              fill="none"
+              stroke="#fff"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Add to calendar
+        </a>
+        <p class="cal-note" id="calNote"></p>
+      </div>
+
+      <footer class="attribution">
+        <div>
+          <span class="who">Acme</span>
+          <span class="role">made this</span>
+        </div>
+        <div>
+          <span class="who">Shippie</span>
+          <span class="role">hosted here</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      'use strict';
+
+      // Setup fills these tokens. ICS_START / ICS_END are UTC stamps in the
+      // form YYYYMMDDTHHMMSSZ. No network, no collection — announce-only.
+      var ICS_START = '{{ICS_START}}';
+      var ICS_END = '{{ICS_END}}';
+      var ICS_TITLE = '{{ICS_TITLE}}';
+      var LOCATION = '{{LOCATION}}';
+
+      // Build a minimal VCALENDAR string from the tokens.
+      function buildIcs() {
+        var stamp = ICS_START; // a stable DTSTAMP is fine for a save-the-date
+        var uid = 'std-' + ICS_START + '@shippie.app';
+        var lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Shippie//Save the Date//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          'UID:' + uid,
+          'DTSTAMP:' + stamp,
+          'DTSTART:' + ICS_START,
+          'DTEND:' + ICS_END,
+          'SUMMARY:' + ICS_TITLE,
+          'LOCATION:' + LOCATION,
+          'DESCRIPTION:Save the date. Invitation to follow.',
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ];
+        // ICS lines are CRLF-delimited.
+        return lines.join('\r\n');
+      }
+
+      // Only wire up the calendar link if the tokens were actually filled.
+      // An unfilled token still contains "{{" — guard against shipping a
+      // broken .ics file by hiding the button instead.
+      var calLink = document.getElementById('calLink');
+      var calNote = document.getElementById('calNote');
+      var tokensFilled =
+        ICS_START.indexOf('{{') === -1 &&
+        ICS_END.indexOf('{{') === -1 &&
+        ICS_TITLE.indexOf('{{') === -1;
+
+      if (tokensFilled) {
+        var ics = buildIcs();
+        var dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+        calLink.setAttribute('href', dataUri);
+        calLink.classList.remove('hidden');
+        calNote.textContent = 'Saves a .ics file to your calendar app';
+      } else {
+        // Keep the button hidden; nothing to add yet.
+        calLink.classList.add('hidden');
+      }
+
+      // "Works offline" badge — reassures the guest that the page is
+      // self-contained. Shown on load, and updated on the 'offline' event.
+      var badge = document.getElementById('offlineBadge');
+      window.addEventListener('load', function () {
+        badge.classList.add('show');
+      });
+      window.addEventListener('offline', function () {
+        badge.classList.add('show');
+        badge.lastChild.textContent = 'Offline — this card still works';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,427 @@
+{
+  "generatedAt": "2026-06-21T21:13:51.520Z",
+  "counts": {
+    "total": 68,
+    "public": 42,
+    "priority_P0": 2,
+    "container": 1,
+    "priority_P1": 9,
+    "auth": 4,
+    "onboarding": 2,
+    "priority_P2": 40,
+    "showcase-wrapper": 2,
+    "admin": 14,
+    "priority_P3": 17,
+    "dev": 3
+  },
+  "rows": [
+    {
+      "urlPath": "/",
+      "shell": "public",
+      "priority": "P0",
+      "pageFile": "apps/platform/src/routes/+page.svelte"
+    },
+    {
+      "urlPath": "/container",
+      "shell": "container",
+      "priority": "P0",
+      "pageFile": "apps/platform/src/routes/container/+page.svelte"
+    },
+    {
+      "urlPath": "/apps/[slug]",
+      "shell": "public",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/apps/[slug]/+page.svelte"
+    },
+    {
+      "urlPath": "/auth/cli/activate",
+      "shell": "auth",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/auth/cli/activate/+page.svelte"
+    },
+    {
+      "urlPath": "/auth/continue",
+      "shell": "auth",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/auth/continue/+page.svelte"
+    },
+    {
+      "urlPath": "/auth/login",
+      "shell": "auth",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/auth/login/+page.svelte"
+    },
+    {
+      "urlPath": "/auth/receive",
+      "shell": "auth",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/auth/receive/+page.svelte"
+    },
+    {
+      "urlPath": "/glance",
+      "shell": "public",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/glance/+page.svelte"
+    },
+    {
+      "urlPath": "/invite/[token]",
+      "shell": "onboarding",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/invite/[token]/+page.svelte"
+    },
+    {
+      "urlPath": "/new",
+      "shell": "onboarding",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/new/+page.svelte"
+    },
+    {
+      "urlPath": "/today",
+      "shell": "public",
+      "priority": "P1",
+      "pageFile": "apps/platform/src/routes/today/+page.svelte"
+    },
+    {
+      "urlPath": "/[atname]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/[atname=atname]/+page.svelte"
+    },
+    {
+      "urlPath": "/[slug]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/[slug=appslug]/+page.svelte"
+    },
+    {
+      "urlPath": "/[slug]/[...path]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/[slug=appslug]/[...path]/+page.svelte"
+    },
+    {
+      "urlPath": "/apps",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/apps/+page.svelte"
+    },
+    {
+      "urlPath": "/arcade",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/arcade/+page.svelte"
+    },
+    {
+      "urlPath": "/b/[id]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/b/[id]/+page.svelte"
+    },
+    {
+      "urlPath": "/c/[hash]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/c/[hash]/+page.svelte"
+    },
+    {
+      "urlPath": "/dock",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/dock/+page.svelte"
+    },
+    {
+      "urlPath": "/docs",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/docs/+page.svelte"
+    },
+    {
+      "urlPath": "/docs/[slug]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/docs/[slug]/+page.svelte"
+    },
+    {
+      "urlPath": "/drops",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/drops/+page.svelte"
+    },
+    {
+      "urlPath": "/f/[id]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/f/[id]/+page.svelte"
+    },
+    {
+      "urlPath": "/handoff",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/handoff/+page.svelte"
+    },
+    {
+      "urlPath": "/handoff/[id]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/handoff/[id]/+page.svelte"
+    },
+    {
+      "urlPath": "/labs",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/labs/+page.svelte"
+    },
+    {
+      "urlPath": "/leaderboards",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/leaderboards/+page.svelte"
+    },
+    {
+      "urlPath": "/maker",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/access",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/access/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/analytics",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/analytics/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/deploys/[deployId]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/deploys/[deployId]/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/enhancements",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/enhancements/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/feedback",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/feedback/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/localize",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/localize/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/profile",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/profile/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/proof",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/proof/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/apps/[slug]/settings",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/apps/[slug]/settings/+page.svelte"
+    },
+    {
+      "urlPath": "/maker/feedback",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/maker/feedback/+page.svelte"
+    },
+    {
+      "urlPath": "/professionals",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/professionals/+page.svelte"
+    },
+    {
+      "urlPath": "/run/[slug]",
+      "shell": "showcase-wrapper",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/run/[slug]/+page.svelte"
+    },
+    {
+      "urlPath": "/run/[slug]/[...path]",
+      "shell": "showcase-wrapper",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/run/[slug]/[...path]/+page.svelte"
+    },
+    {
+      "urlPath": "/safe",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/safe/+page.svelte"
+    },
+    {
+      "urlPath": "/trust-preview",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/trust-preview/+page.svelte"
+    },
+    {
+      "urlPath": "/whitepaper",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/whitepaper/+page.svelte"
+    },
+    {
+      "urlPath": "/why",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/why/+page.svelte"
+    },
+    {
+      "urlPath": "/workspace",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/workspace/+page.svelte"
+    },
+    {
+      "urlPath": "/you",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/you/+page.svelte"
+    },
+    {
+      "urlPath": "/you/access",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/you/access/+page.svelte"
+    },
+    {
+      "urlPath": "/you/drops/[id]",
+      "shell": "public",
+      "priority": "P2",
+      "pageFile": "apps/platform/src/routes/you/drops/[id]/+page.svelte"
+    },
+    {
+      "urlPath": "/admin",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/analytics",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/analytics/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/analytics/[slug]",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/analytics/[slug]/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/audit",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/audit/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/cannon",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/cannon/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/cards",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/cards/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/disputes",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/disputes/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/drops",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/drops/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/moderation",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/moderation/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/parade",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/parade/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/profile",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/profile/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/safety",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/safety/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/updates",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/updates/+page.svelte"
+    },
+    {
+      "urlPath": "/admin/users",
+      "shell": "admin",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/admin/users/+page.svelte"
+    },
+    {
+      "urlPath": "/dev/design",
+      "shell": "dev",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/dev/design/+page.svelte"
+    },
+    {
+      "urlPath": "/dev/gesture-prototype",
+      "shell": "dev",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/dev/gesture-prototype/+page.svelte"
+    },
+    {
+      "urlPath": "/dev/launcher-lab",
+      "shell": "dev",
+      "priority": "P3",
+      "pageFile": "apps/platform/src/routes/dev/launcher-lab/+page.svelte"
+    }
+  ]
+}

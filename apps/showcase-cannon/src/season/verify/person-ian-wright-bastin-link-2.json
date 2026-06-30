@@ -1,0 +1,9 @@
+{
+  "entryId": "person:ian-wright",
+  "contentHash": "fnv1a:6b883b3a",
+  "model": "single-agent-reverify-2",
+  "verdict": "confirm",
+  "notes": "Second pass on the link-only change. The Bastin record (178 goals, set by 1939, surpassed by Wright in 1997) is corroborated by Arsenal.com and the National Football Museum. Cross-link to person:cliff-bastin is appropriate and resolves. No factual claim altered. SINGLE-AGENT.",
+  "claimsRefuted": [],
+  "at": "2026-06-15T00:00:00.000Z"
+}

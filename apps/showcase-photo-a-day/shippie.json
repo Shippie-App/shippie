@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Photo a Day",
+  "slug": "photo-a-day",
+  "description": "One photo per day. Three seconds. AI labels what you saw. Builds a visual diary.",
+  "icon": "/icon.svg",
+  "theme_color": "#F0734A",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "photo.labelled"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "archived",
+    "category": "creative",
+    "tier": "legacy",
+    "successor": "snap-and-forget"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-photo-a-day",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "photo-a-day",
+    "schema": "photo-a-day.v1"
+  }
+}

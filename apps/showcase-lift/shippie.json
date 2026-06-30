@@ -1,0 +1,214 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Lift",
+  "slug": "lift",
+  "description": "A private strength coach that builds around your goals, constraints, progress, and preferences.",
+  "icon": "/icon.svg",
+  "theme_color": "#1a1a1a",
+  "background_color": "#1a1a1a",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "workout-started",
+      "set-logged",
+      "workout-completed",
+      "pr-broken",
+      "training-load-updated",
+      "deload-recommended",
+      "training-plan-generated",
+      "exercise-preference-updated",
+      "coach-memory-updated",
+      "vault-backup-status"
+    ],
+    "consumes": [
+      "sleep-logged",
+      "nutrition-logged",
+      "protein-target-hit",
+      "hydration-logged",
+      "caffeine-logged",
+      "cycle-logged",
+      "body-metrics-logged"
+    ]
+  },
+  "data_schemas": {
+    "exercises": {
+      "id": "text primary key",
+      "name": "text not null",
+      "muscle_group": "text not null",
+      "lineage_id": "text",
+      "variant_id": "text",
+      "default_unit": "text not null",
+      "notes": "text",
+      "cues": "text",
+      "equipment": "text",
+      "is_bodyweight": "integer",
+      "source": "text",
+      "movement_pattern": "text",
+      "description": "text",
+      "media_kind": "text",
+      "media_src": "text",
+      "media_alt": "text"
+    },
+    "workouts": {
+      "id": "text primary key",
+      "started_at": "text not null",
+      "completed_at": "text",
+      "template_id": "text",
+      "source": "text not null",
+      "notes": "text",
+      "modality": "text"
+    },
+    "workout_steps": {
+      "id": "text primary key",
+      "workout_id": "text not null",
+      "exercise_id": "text not null",
+      "variant_id": "text",
+      "order_index": "integer not null",
+      "template_step_id": "text",
+      "target_sets": "integer",
+      "target_reps": "integer",
+      "superset_group": "text"
+    },
+    "sets": {
+      "id": "text primary key",
+      "step_id": "text not null",
+      "set_index": "integer not null",
+      "weight": "real not null",
+      "reps": "integer not null",
+      "unit": "text not null",
+      "set_type": "text not null",
+      "rpe": "real",
+      "rir": "integer",
+      "bar_weight": "real",
+      "plate_inventory_id": "text",
+      "completed_at": "text not null",
+      "source": "text not null",
+      "note": "text",
+      "duration_seconds": "integer"
+    },
+    "templates": {
+      "id": "text primary key",
+      "name": "text not null",
+      "scheme": "text",
+      "source": "text not null",
+      "created_at": "text not null"
+    },
+    "template_steps": {
+      "id": "text primary key",
+      "template_id": "text not null",
+      "exercise_id": "text not null",
+      "variant_id": "text",
+      "order_index": "integer not null",
+      "target_sets": "integer not null",
+      "target_reps": "integer not null",
+      "target_load_pct": "real",
+      "superset_group": "text"
+    },
+    "prs": {
+      "id": "text primary key",
+      "kind": "text not null",
+      "variant_id": "text",
+      "lineage_id": "text",
+      "rep_range": "text",
+      "weight": "real not null",
+      "reps": "integer not null",
+      "set_id": "text not null",
+      "achieved_at": "text not null"
+    },
+    "programs": {
+      "id": "text primary key",
+      "name": "text not null",
+      "weeks": "integer not null",
+      "source": "text not null",
+      "created_at": "text not null",
+      "notes": "text"
+    },
+    "program_weeks": {
+      "id": "text primary key",
+      "program_id": "text not null",
+      "week_index": "integer not null",
+      "label": "text",
+      "load_pct": "real not null",
+      "is_deload": "integer not null"
+    },
+    "program_sessions": {
+      "id": "text primary key",
+      "program_id": "text not null",
+      "day_index": "integer not null",
+      "label": "text not null",
+      "template_id": "text not null",
+      "modality": "text",
+      "target_meta_json": "text"
+    },
+    "session_segments": {
+      "id": "text primary key",
+      "workout_id": "text not null",
+      "segment_index": "integer not null",
+      "kind": "text not null",
+      "distance_m": "real",
+      "duration_s": "real",
+      "pace_s": "real",
+      "zone": "integer",
+      "note": "text"
+    },
+    "session_metrics": {
+      "id": "text primary key",
+      "workout_id": "text not null",
+      "distance_m": "real",
+      "duration_s": "real",
+      "avg_pace_s": "real",
+      "avg_hr": "real",
+      "rpe": "real",
+      "load": "real",
+      "zones_json": "text"
+    },
+    "readiness_log": {
+      "id": "text primary key",
+      "date": "text not null",
+      "score": "real",
+      "band": "text",
+      "factors_json": "text"
+    }
+  },
+  "spaces": {
+    "enabled": true,
+    "roles": [
+      {
+        "id": "athlete",
+        "permissions": [
+          "read",
+          "write",
+          "invite"
+        ]
+      },
+      {
+        "id": "coach",
+        "permissions": [
+          "read"
+        ]
+      },
+      {
+        "id": "viewer",
+        "permissions": [
+          "read"
+        ]
+      }
+    ],
+    "syncMode": "sealed-cloud",
+    "archivable": true
+  },
+  "curation": {
+    "surface": "featured",
+    "category": "health-fitness",
+    "tier": "public-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-lift",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "lift",
+    "schema": "lift.v2"
+  }
+}

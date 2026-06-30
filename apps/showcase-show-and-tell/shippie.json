@@ -1,0 +1,26 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Show and Tell",
+  "slug": "show-and-tell",
+  "description": "Mesh-only ephemeral scratchpad. Anyone in a Nearby room drops content. Auto-clears when the room empties.",
+  "icon": "/icon.svg",
+  "theme_color": "#E0B345",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "data_schemas": {},
+  "curation": {
+    "surface": "archived",
+    "category": "games",
+    "tier": "legacy",
+    "successor": "whiteboard"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-show-and-tell",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "show-and-tell",
+    "schema": "show-and-tell.v1"
+  }
+}

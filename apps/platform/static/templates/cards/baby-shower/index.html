@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{PARENTS}} — A baby is on the way</title>
+    <meta
+      name="description"
+      content="{{PARENTS}} are expecting. Please join us to celebrate on {{DATE}}."
+    />
+    <meta name="theme-color" content="#fffdfa" />
+    <meta property="og:title" content="{{PARENTS}} — Baby shower" />
+    <meta property="og:description" content="A baby is on the way — {{DATE}}. Please join us." />
+    <meta property="og:type" content="website" />
+
+    <!--
+      Shippie Cards — baby-shower artefact (collects RSVP + advice).
+      ONE self-contained file: inline CSS + JS, dependency-free.
+      Setup fills the {{TOKENS}}: {{PARENTS}} {{DATE}} {{TIME}}
+      {{VENUE}} {{COLLECTION_ID}} {{REGISTRY_URL}}.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #fffdfa;
+        --ink: #3a342f;
+        --ink-soft: #807468;
+        --sage: #8a9a78;
+        --sage-deep: #5f7050;
+        --blush: #d9a6a0;
+        --blush-deep: #c07d77;
+        --honey: #d4a24a;
+        --hair: #ece4d8;
+        --shadow: 0 18px 50px -30px rgba(58, 52, 47, 0.38);
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body: 'EB Garamond', Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .sheet {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: clamp(2.2rem, 6vw, 4.5rem) clamp(1.4rem, 6vw, 3rem) 3rem;
+      }
+
+      .offline-badge {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        font-family: var(--body);
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: rgba(255, 253, 250, 0.85);
+        backdrop-filter: blur(4px);
+        border: 1px solid var(--hair);
+        border-radius: 999px;
+        padding: 0.34rem 0.7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        opacity: 0;
+        transition: opacity 0.5s ease 0.6s;
+      }
+      .offline-badge.show {
+        opacity: 1;
+      }
+      .offline-badge .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--blush);
+      }
+
+      /* ---- botanical / sprig that draws itself in ---- */
+      .botanical {
+        display: block;
+        width: clamp(120px, 30vw, 168px);
+        height: auto;
+        margin: 0 auto 1.6rem;
+      }
+      .botanical path,
+      .botanical circle,
+      .botanical line {
+        fill: none;
+        stroke: var(--sage-deep);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+        animation: draw 2.5s ease forwards;
+      }
+      .botanical .leaf {
+        animation-delay: 0.35s;
+      }
+      .botanical .leaf-b {
+        animation-delay: 0.7s;
+      }
+      .botanical .bud {
+        stroke: var(--blush-deep);
+        animation-delay: 1.05s;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .botanical path,
+        .botanical circle,
+        .botanical line {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+        .offline-badge {
+          transition: none;
+        }
+      }
+
+      .eyebrow {
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--blush-deep);
+        margin: 0 0 1.4rem;
+      }
+
+      .names {
+        text-align: center;
+        font-family: var(--display);
+        font-weight: 500;
+        line-height: 1.08;
+        margin: 0;
+        font-size: clamp(2.6rem, 10vw, 4.2rem);
+      }
+
+      .meta {
+        text-align: center;
+        margin: 1.8rem 0 0;
+        color: var(--ink-soft);
+      }
+      .meta .date {
+        font-family: var(--display);
+        font-size: 1.5rem;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+      .meta .venue {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+      }
+
+      .rule {
+        width: 60px;
+        height: 1px;
+        background: var(--hair);
+        border: 0;
+        margin: 2.4rem auto;
+      }
+
+      .invitation {
+        text-align: center;
+        font-size: 1.06rem;
+        color: var(--ink-soft);
+        max-width: 30rem;
+        margin: 0 auto 2.2rem;
+      }
+
+      /* ---- registry link ---- */
+      .registry {
+        text-align: center;
+        margin: 0 auto 2.6rem;
+      }
+      .registry a {
+        display: inline-block;
+        font-family: var(--display);
+        font-size: 1.15rem;
+        color: var(--blush-deep);
+        border-bottom: 1px solid var(--blush);
+        text-decoration: none;
+        padding-bottom: 2px;
+        transition: color 0.2s ease;
+      }
+      .registry a:hover {
+        color: var(--ink);
+      }
+
+      /* ---- RSVP card ---- */
+      .rsvp {
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        padding: clamp(1.4rem, 5vw, 2.2rem);
+        box-shadow: var(--shadow);
+        background: #fff;
+      }
+      .rsvp h2 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 1.7rem;
+        margin: 0 0 0.3rem;
+        text-align: center;
+      }
+      .rsvp .sub {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin: 0 0 1.6rem;
+      }
+
+      .field {
+        margin-bottom: 1.1rem;
+      }
+      .field label {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.45rem;
+      }
+      input[type='text'],
+      textarea {
+        width: 100%;
+        font-family: var(--body);
+        font-size: 1.02rem;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.7rem 0.8rem;
+        transition: border-color 0.2s ease;
+      }
+      input[type='text']:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--blush);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 3.4rem;
+      }
+
+      .choice {
+        display: flex;
+        gap: 0.7rem;
+      }
+      .choice label {
+        flex: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: 1rem;
+        text-align: center;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.7rem;
+        cursor: pointer;
+        color: var(--ink-soft);
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+        margin: 0;
+        font-family: var(--display);
+      }
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .choice label:has(input:checked) {
+        border-color: var(--blush-deep);
+        color: var(--ink);
+        background: #fcf2f0;
+      }
+
+      .submit {
+        width: 100%;
+        margin-top: 0.6rem;
+        font-family: var(--display);
+        font-size: 1.15rem;
+        letter-spacing: 0.02em;
+        color: #fff;
+        background: var(--blush-deep);
+        border: 0;
+        border-radius: 3px;
+        padding: 0.85rem;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .submit:hover {
+        background: #a96860;
+      }
+      .submit:disabled {
+        opacity: 0.55;
+        cursor: progress;
+      }
+
+      .status {
+        margin-top: 1.1rem;
+        font-size: 0.95rem;
+        text-align: center;
+        min-height: 1.2rem;
+      }
+      .status.err {
+        color: #9a3b2f;
+      }
+
+      /* ---- confirmation ---- */
+      .confirm {
+        text-align: center;
+        padding: 1rem 0;
+      }
+      .confirm h2 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 2rem;
+        margin: 0.4rem 0 0.6rem;
+      }
+      .confirm p {
+        color: var(--ink-soft);
+        margin: 0.4rem 0;
+      }
+      .confirm .receipt {
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+        margin-top: 1.4rem;
+      }
+      .confirm .registry-link {
+        display: inline-block;
+        margin-top: 1.2rem;
+        font-family: var(--display);
+        font-size: 1.1rem;
+        color: var(--blush-deep);
+        border-bottom: 1px solid var(--blush);
+        text-decoration: none;
+        padding-bottom: 1px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ---- footer attribution ---- */
+      .attribution {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--hair);
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 3.4rem;
+      }
+      .attribution div {
+        background: var(--paper);
+        padding: 0.9rem 1rem;
+        text-align: center;
+      }
+      .attribution .who {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+      .attribution .role {
+        display: block;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.15rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <span class="offline-badge" id="offlineBadge"><span class="dot"></span>Works offline</span>
+
+    <main class="sheet">
+      <svg class="botanical" viewBox="0 0 100 120" aria-hidden="true">
+        <!-- gentle stem -->
+        <path d="M50 116 C50 94 50 70 50 40" />
+        <!-- soft leaves -->
+        <path class="leaf" d="M50 98 C39 93 32 84 33 75 C43 78 49 87 50 98 Z" />
+        <path class="leaf" d="M50 86 C61 81 68 72 67 63 C57 66 51 75 50 86 Z" />
+        <path class="leaf-b" d="M50 70 C40 65 34 57 35 49 C44 52 49 61 50 70 Z" />
+        <!-- crowning bud / little bloom -->
+        <circle class="bud" cx="50" cy="28" r="9" />
+        <path class="bud" d="M50 19 L50 13 M41 28 L35 28 M59 28 L65 28 M50 37 L50 43" />
+      </svg>
+
+      <p class="eyebrow">A baby is on the way</p>
+
+      <h1 class="names">{{PARENTS}}</h1>
+
+      <div class="meta">
+        <div class="date">{{DATE}}</div>
+        <div class="venue">{{TIME}} · {{VENUE}}</div>
+      </div>
+
+      <hr class="rule" />
+
+      <p class="invitation">
+        Please join us to celebrate the little one on the way. We would love for you to share the day
+        with us — let us know below if you can come.
+      </p>
+
+      <!-- registry link (hidden if token unfilled) -->
+      <div class="registry hidden" id="registry">
+        <a id="registryLink" href="{{REGISTRY_URL}}">View the registry →</a>
+      </div>
+
+      <!-- RSVP form -->
+      <section class="rsvp" id="rsvpCard">
+        <h2>RSVP</h2>
+        <p class="sub">Please respond by replying below.</p>
+
+        <form id="rsvpForm" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label>Will you join us?</label>
+            <div class="choice">
+              <label
+                ><input type="radio" name="attending" value="accept" required /> Joyfully
+                accepts</label
+              >
+              <label
+                ><input type="radio" name="attending" value="decline" /> Sadly can't make
+                it</label
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dietary">Dietary needs</label>
+            <input type="text" id="dietary" name="dietary" placeholder="Optional" />
+          </div>
+
+          <div class="field">
+            <label for="advice">A little advice for the parents</label>
+            <textarea
+              id="advice"
+              name="advice"
+              rows="3"
+              placeholder="Optional — share your wisdom, a wish, or a smile"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit" id="submitBtn">Send my reply</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- confirmation (revealed on success) -->
+      <section class="rsvp confirm hidden" id="confirmCard">
+        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="margin: 0 auto">
+          <path
+            d="M5 13l4 4L19 7"
+            fill="none"
+            stroke="#c07d77"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <h2 id="confirmHeading">Thank you.</h2>
+        <p id="confirmBody"></p>
+        <a class="registry-link hidden" id="confirmRegistry" href="{{REGISTRY_URL}}"
+          >View the registry →</a
+        >
+        <p class="receipt" id="receipt"></p>
+      </section>
+
+      <footer class="attribution">
+        <div>
+          <span class="who">Acme</span>
+          <span class="role">made this</span>
+        </div>
+        <div>
+          <span class="who">Shippie</span>
+          <span class="role">hosted here</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      'use strict';
+
+      // Setup fills these. Defaults keep the page sane if a token is missed.
+      var COLLECTION_ID = '{{COLLECTION_ID}}';
+      var ENDPOINT = ''; // same-origin
+      var REGISTRY_URL = '{{REGISTRY_URL}}';
+
+      // --- minimal, dependency-free copy of the submit + retry logic ---
+      // (mirror of src/lib/cards/rsvp.ts submitRsvp — kept in sync by hand)
+      function sleep(ms) {
+        return new Promise(function (r) {
+          setTimeout(r, ms);
+        });
+      }
+
+      function isRetryableStatus(status) {
+        return status >= 500 || status === 429;
+      }
+
+      async function submitRsvp(id, rsvp) {
+        var retries = 3;
+        var backoffMs = 600;
+        var url = ENDPOINT.replace(/\/$/, '') + '/api/collections/' + encodeURIComponent(id);
+        var body = JSON.stringify({ blob: JSON.stringify(rsvp) });
+        var lastErr = '';
+
+        for (var attempt = 0; attempt <= retries; attempt++) {
+          if (attempt > 0) await sleep(backoffMs * Math.pow(2, attempt - 1));
+          var res;
+          try {
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: body,
+            });
+          } catch (e) {
+            lastErr = (e && e.message) || 'network';
+            continue;
+          }
+          if (res.ok) {
+            var receiptId = '';
+            try {
+              var data = await res.json();
+              receiptId = (data && data.receiptId) || '';
+            } catch (e) {}
+            return { ok: true, receiptId: receiptId };
+          }
+          if (res.status === 410)
+            return {
+              ok: false,
+              kind: 'closed',
+              message: 'RSVPs are now closed for this celebration.',
+            };
+          if (!isRetryableStatus(res.status))
+            return {
+              ok: false,
+              kind: 'rejected',
+              message: 'We could not record this RSVP.',
+            };
+          lastErr = 'server ' + res.status;
+        }
+        return {
+          ok: false,
+          kind: 'network',
+          message: lastErr || 'We could not reach the celebration.',
+        };
+      }
+
+      function firstName(full) {
+        var n = (full || '').trim().split(/\s+/)[0];
+        return n || 'friend';
+      }
+
+      function hasRegistry() {
+        return REGISTRY_URL && REGISTRY_URL.indexOf('{{') === -1;
+      }
+
+      // Reveal the registry link only when the token has been filled.
+      if (hasRegistry()) {
+        document.getElementById('registry').classList.remove('hidden');
+      }
+
+      var form = document.getElementById('rsvpForm');
+      var statusEl = document.getElementById('status');
+      var submitBtn = document.getElementById('submitBtn');
+      var rsvpCard = document.getElementById('rsvpCard');
+      var confirmCard = document.getElementById('confirmCard');
+
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        statusEl.className = 'status';
+        statusEl.textContent = '';
+
+        var fd = new FormData(form);
+        var rsvp = {
+          name: (fd.get('name') || '').toString().trim(),
+          attending: (fd.get('attending') || '').toString(),
+          dietary: (fd.get('dietary') || '').toString().trim(),
+          advice: (fd.get('advice') || '').toString().trim(),
+        };
+
+        if (!rsvp.name) {
+          statusEl.className = 'status err';
+          statusEl.textContent = 'Please add your name.';
+          return;
+        }
+        if (rsvp.attending !== 'accept' && rsvp.attending !== 'decline') {
+          statusEl.className = 'status err';
+          statusEl.textContent = 'Please let us know if you can join us.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        statusEl.textContent = '';
+
+        var result = await submitRsvp(COLLECTION_ID, rsvp);
+
+        if (result.ok) {
+          var fn = firstName(rsvp.name);
+          var heading = document.getElementById('confirmHeading');
+          var bodyEl = document.getElementById('confirmBody');
+          var confirmRegistry = document.getElementById('confirmRegistry');
+          var receiptEl = document.getElementById('receipt');
+
+          if (rsvp.attending === 'accept') {
+            heading.textContent = 'We can’t wait.';
+            bodyEl.textContent = 'We’ll see you there, ' + fn + '. Thank you for celebrating with us.';
+          } else {
+            heading.textContent = 'Thank you for letting us know.';
+            bodyEl.textContent = 'You’ll be missed, ' + fn + '.';
+          }
+          if (hasRegistry()) {
+            confirmRegistry.classList.remove('hidden');
+          }
+          if (result.receiptId) {
+            receiptEl.textContent = 'Confirmation · ' + result.receiptId;
+          }
+          rsvpCard.classList.add('hidden');
+          confirmCard.classList.remove('hidden');
+          confirmCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send my reply';
+          statusEl.className = 'status err';
+          if (result.kind === 'closed') {
+            statusEl.textContent = result.message;
+          } else if (result.kind === 'rejected') {
+            statusEl.textContent =
+              'Something went wrong recording your reply. Please contact the parents directly.';
+          } else {
+            statusEl.textContent =
+              'We couldn’t reach the celebration just now. Please check your connection and try again.';
+          }
+        }
+      });
+
+      // "Works offline" badge — reassure the guest after first paint.
+      var badge = document.getElementById('offlineBadge');
+      window.addEventListener('load', function () {
+        badge.classList.add('show');
+      });
+      window.addEventListener('offline', function () {
+        badge.classList.add('show');
+        badge.lastChild.textContent = 'Offline — your reply will still send';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+/* ── Whiteboard — shared canvas · Shippie pattern moves ────────────
+   Inherits the showcase-kit baseline. Adds Fraunces display, mono
+   eyebrow, big numeric for live-stroke / collaborator counts, and
+   italic-mono room-code stamp. */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted, #6B5C4A);
+}
+
+/* Big numeric — strokes drawn / collaborators on the board. */
+.board-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+}
+.board-numeric .unit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--muted, #6B5C4A);
+  vertical-align: 0.35em;
+  margin-left: 0.2em;
+}
+
+/* Italic-mono room-code stamp. */
+.room-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #C97B2D);
+}
+
+/* Hero heading polish. */
+.board-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+}
+.board-hero h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent, #C97B2D);
+}
+
+/* 4-move pattern primitives — title-hero + score-numeric */
+.title-hero { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.022em; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 0.95; }
+.title-hero em { font-style: italic; color: var(--accent, currentColor); }
+.score-numeric, .move-count, .time-left { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.018em; line-height: 0.95; }
+.score-numeric.size-hero { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+.score-numeric.size-card { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.score-numeric .unit { font-size: 0.45em; font-weight: 600; color: var(--muted); vertical-align: 0.35em; margin-left: 0.2em; }
+
+/* Join row — input + Join button. WebKit's intrinsic minimum on the
+   letter-spaced placeholder pushed Join 10px off the right edge at
+   iPhone-SE width per scripts/mobile-audit/showcase-runtime-overflow.
+   Stack below 380px so the field gets the full row to itself. */
+.join-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.join-row > input { min-width: 0; flex: 1 1 100%; }
+.join-row > button { flex: 0 0 auto; }
+@media (min-width: 381px) {
+  /* Keep min-width:0 — without it WebKit re-asserts the input's
+     intrinsic content size and the Join button slips off the right
+     edge again. */
+  .join-row > input { min-width: 0; flex: 1 1 auto; }
+}

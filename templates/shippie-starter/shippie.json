@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "My App",
+  "icon": "./icon.png",
+  "presentation": {
+    "icon": "./icon.png",
+    "icons": {
+      "192": "./icon.png",
+      "512": "./icon.png"
+    },
+    "share": {
+      "title": "My App",
+      "description": "A private local Shippie tool with one-line device storage.",
+      "template": "app-card"
+    }
+  },
+  "theme_color": "#E8603C",
+  "display": "standalone",
+  "categories": ["tools"],
+  "description": "A private local Shippie tool with one-line device storage.",
+  "badge": true,
+  "transitions": "slide",
+  "haptics": true,
+  "sound": false,
+  "ambient": false,
+  "data": {
+    "mode": "shippie-documents",
+    "documents": ["main"],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited"
+  },
+  "data_passport": {
+    "family": "my-app",
+    "schema": "my-app.v1"
+  },
+  "local": {
+    "database": true,
+    "files": false,
+    "ai": [],
+    "sync": false
+  }
+}

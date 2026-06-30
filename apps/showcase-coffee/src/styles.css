@@ -1,0 +1,471 @@
+/* lot. global styles. The visual language is bespoke (cream/paper + Playfair/
+   JetBrains/DM Sans), self-hosted offline via /fonts/fonts.css (linked in
+   index.html). Per-screen styling lives inline alongside the ported design. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #f4efe3;
+  color: #2c1a0e;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle paper grain over the cream — the design's .paper texture, applied as
+   a low-opacity fixed overlay rather than an <img>. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+button:focus {
+  outline: none;
+}
+button:active {
+  opacity: 0.7;
+}
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Entrance animations from lot-app.html */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c4633a;
+  outline-offset: 2px;
+}
+
+[role='tab']:focus-visible {
+  outline: none;
+}
+
+[role='tab']:focus-visible span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ── Screen transition animations ────────────────────────────────────── */
+.screen-enter {
+  will-change: transform;
+  animation: screenEnter 0.22s ease forwards;
+}
+@keyframes screenEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-up {
+  will-change: transform;
+  animation: slideUp 0.26s ease forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile-safe date/time inputs ─────────────────────────────────────
+   iOS Safari renders date/time inputs as native controls that can ignore
+   width and spill past their container on a narrow phone. Constrain the
+   box everywhere; reset native appearance only at phone widths so desktop
+   keeps its calendar/picker affordance. */
+input[type='date'],
+input[type='number'] {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 560px) {
+  input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* ── Decorative coffee texture (CoffeeSplash, mounted in App.tsx) ─────────
+   Fixed behind the content column (which sits on z-index 1). Static SVG —
+   the only motion is the one-off entrance fade. */
+.coffee-splash {
+  position: fixed; pointer-events: none; z-index: 0;
+  opacity: 0; animation: splashEnter 1.2s ease forwards;
+}
+@keyframes splashEnter {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 0.12; transform: scale(1); }
+}
+.coffee-splash-large { bottom: -8vw; right: -8vw; width: 48vw; max-width: 260px; }
+.coffee-splash-small { top: -4vw; left: -4vw; width: 24vw; max-width: 130px; animation-delay: 0.3s; }
+
+/* Sparse deterministic bean scatter — each bean carries its own low opacity;
+   the container only fades in once. */
+.coffee-beans {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0; animation: beansEnter 1.2s ease 0.45s forwards;
+}
+@keyframes beansEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.brew-action-line {
+  margin-top: 9px;
+  color: #6b8c6e;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  text-align: right;
+}
+
+.brew-actuals {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid #e2d5bf;
+  border-radius: 12px;
+  background: #f9f6ef;
+}
+
+.brew-actuals-head {
+  color: #7a604d;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brew-actuals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.brew-actuals label {
+  display: grid;
+  gap: 4px;
+}
+
+.brew-actuals span {
+  color: #7a604d;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brew-actuals input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #e2d5bf;
+  border-radius: 8px;
+  background: #ede4d2;
+  color: #2c1a0e;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.brew-actuals-note {
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+}
+
+.brew-actuals-save {
+  min-height: 38px;
+  border: 1px solid rgba(196,99,58,0.4);
+  border-radius: 8px;
+  background: rgba(196,99,58,0.05);
+  color: #c4633a;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 12px;
+}
+
+/* ── Tap-target helper ────────────────────────────────────────────────────
+   Expands the hit area of small text buttons to ~44px without changing
+   their visual size (the ::after is out of flow, so flex buttons are safe). */
+.tap-target {
+  position: relative;
+}
+.tap-target::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+
+/* ── Recipe editor ─────────────────────────────────────────────────────── */
+.recipe-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.recipe-editor-pair,
+.recipe-editor-ratio,
+.recipe-editor-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+.recipe-editor-time {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.recipe-editor-time-mark,
+.recipe-editor-yield {
+  color: #7a604d;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+}
+.recipe-editor-yield {
+  margin-top: 6px;
+}
+.recipe-editor-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.recipe-editor-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recipe-editor-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(70px, 0.7fr) minmax(70px, 0.7fr) 36px;
+  gap: 8px;
+  align-items: center;
+}
+.recipe-editor-remove {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e2d5bf;
+  border-radius: 8px;
+  background: #ede4d2;
+  color: #7a604d;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.recipe-editor-stepper {
+  display: flex;
+  flex-direction: column;
+}
+.recipe-editor-stepper-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  min-height: 44px;
+  overflow: hidden;
+  border: 1px solid #e2d5bf;
+  border-radius: 8px;
+  background: #ede4d2;
+}
+.recipe-editor-stepper-row button {
+  border: 0;
+  background: #f9f6ef;
+  color: #c4633a;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 18px;
+}
+.recipe-editor-stepper-row span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c1a0e;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+}
+
+/* ── Brew-to-score ribbon ──────────────────────────────────────────────── */
+.score-ribbon {
+  width: 100%;
+  background: #f9f6ef;
+  border: 1px solid #e2d5bf;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(44,26,14,0.08);
+}
+.score-ribbon-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.score-ribbon-head span {
+  color: #6b8c6e;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.score-ribbon-head strong {
+  color: #2c1a0e;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+.score-ribbon-axes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.score-ribbon-axis {
+  display: grid;
+  grid-template-columns: 94px 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  color: #7a604d;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 12px;
+}
+.score-ribbon-axis b {
+  color: #c4633a;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 400;
+}
+.score-ribbon-axis input {
+  width: 100%;
+  accent-color: #c4633a;
+}
+.score-ribbon-advice {
+  margin: 0 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid #e2d5bf;
+  border-bottom: 1px solid #e2d5bf;
+}
+.score-ribbon-advice span {
+  display: block;
+  color: #6b8c6e;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-style: italic;
+}
+.score-ribbon-advice p {
+  margin: 4px 0 0;
+  color: #7a604d;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.score-ribbon-save,
+.score-ribbon-skip {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+}
+.score-ribbon-save {
+  background: rgba(107,140,110,0.08);
+  border: 1px solid rgba(107,140,110,0.5);
+  color: #6b8c6e;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+.score-ribbon-skip {
+  margin-top: 6px;
+  background: none;
+  border: 0;
+  color: #7a604d;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { display: none; }
+  .screen-enter, .slide-up { animation: none; }
+  .coffee-splash { animation: none; opacity: 0.12; transform: none; }
+  .coffee-beans { animation: none; opacity: 1; }
+}
+
+/* ── Brew screen layout ───────────────────────────────────────────────
+   Mobile: a single calm column (unchanged). Desktop: a constrained,
+   centred two-column composition — bag + freshness context on the left,
+   the brew instrument (recipe ↔ timer ↔ score) on the right — so the
+   flagship screen stops reading like a stretched phone layout. */
+.brew-screen { padding: 10px 20px 24px; min-height: 100%; }
+.brew-mark { margin-bottom: 22px; }
+.brew-context { margin-bottom: 22px; }
+.brew-divider { height: 1px; margin-bottom: 22px; }
+
+/* Every screen shares one scroll column. On a wide viewport, cap and centre
+   it so Brew/Cellar/World/detail stop reading like a stretched phone. Mobile
+   (<820px) is unconstrained — unchanged. */
+@media (min-width: 820px) {
+  .coffee-page { max-width: 900px; margin: 0 auto; }
+}
+
+@media (min-width: 820px) {
+  .brew-screen { padding: 40px 28px 56px; }
+  .brew-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .brew-context { margin-bottom: 0; position: sticky; top: 8px; }
+  .brew-divider { display: none !important; }
+  /* The instrument column owns its own vertical rhythm. */
+  .brew-instrument { display: flex; flex-direction: column; }
+}
+
+/* ── Bottom nav: cluster the three tabs in a centred band on desktop
+   instead of spreading them edge-to-edge across a wide viewport. ── */
+.coffee-nav-inner { display: flex; }
+@media (min-width: 820px) {
+  .coffee-nav-inner { max-width: 520px; margin: 0 auto; width: 100%; }
+}

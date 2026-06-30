@@ -1,0 +1,40 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Care Log",
+  "slug": "care-log",
+  "description": "Track meds and symptoms for someone you care for. Optional co-caregiver mesh. Records stay on the paired devices.",
+  "icon": "/icon.svg",
+  "theme_color": "#74A57F",
+  "background_color": "#F5EFE4",
+  "visibility": "private",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "care-dose-given",
+      "care-symptom-noted",
+      "care-handover-noted"
+    ],
+    "consumes": []
+  },
+  "data_schemas": {
+    "entries": {
+      "id": "text primary key",
+      "kind": "text not null",
+      "note": "text",
+      "created_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "health-fitness",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-care-log",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "care-log",
+    "schema": "care-log.v1"
+  }
+}

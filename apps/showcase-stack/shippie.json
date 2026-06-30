@@ -1,0 +1,29 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Stack",
+  "slug": "stack",
+  "description": "Modern Tetris guideline. Marathon, sprint, ultra. Mesh-duel 1v1 over QR. Desktop keyboard-first.",
+  "icon": "/icon.svg",
+  "theme_color": "#2A1F16",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "arcade-cabinet"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-stack",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "stack",
+    "schema": "stack.v1"
+  }
+}

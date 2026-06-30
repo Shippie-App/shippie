@@ -1,0 +1,107 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Parade Companion — Islington",
+  "short_name": "Parade",
+  "slug": "parade-companion",
+  "description": "Offline map, group meet-up plan, safety info, and honest bus sightings for the Islington victory parade. Works with no signal. No account. Unofficial, fan-made.",
+  "icon": "/icon.svg",
+  "start_url": "/run/parade-companion/",
+  "scope": "/run/parade-companion/",
+  "theme_color": "#EF0107",
+  "background_color": "#F5EFE4",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "permissions": [
+    "geolocation"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-parade-companion",
+  "remix_allowed": true,
+  "curation": {
+    "tags": [
+      "offline",
+      "maps",
+      "safety",
+      "local-first"
+    ],
+    "capabilities": [
+      "worksOffline",
+      "localDb"
+    ],
+    "surface": "labs",
+    "category": "tools",
+    "tier": "labs"
+  },
+  "runtime_assets": [
+    "basemap/corridor.webp",
+    "route-pack.json",
+    "packs/index.json",
+    "packs/watford-vicarage.json",
+    "manifest.webmanifest",
+    "icon.svg",
+    "fonts/fraunces-roman.woff2",
+    "fonts/fraunces-italic.woff2",
+    "fonts/jetbrains-mono.woff2",
+    "fonts/general-sans-400.woff2",
+    "fonts/general-sans-500.woff2",
+    "fonts/general-sans-600.woff2",
+    "fonts/general-sans-700.woff2"
+  ],
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "data_schemas": {
+    "group_plan": {
+      "id": "text primary key",
+      "payload": "json not null",
+      "updated_at": "datetime"
+    },
+    "bus_marker": {
+      "id": "text primary key",
+      "kind": "text not null",
+      "lng": "real",
+      "lat": "real",
+      "accuracy_m": "real",
+      "segment_id": "text",
+      "segment_index": "integer",
+      "snapped_lng": "real",
+      "snapped_lat": "real",
+      "source": "text",
+      "created_at": "datetime"
+    },
+    "fan_event": {
+      "id": "text primary key",
+      "type": "text not null",
+      "source_id": "text not null",
+      "source": "text not null",
+      "lng": "real",
+      "lat": "real",
+      "accuracy_m": "real",
+      "segment_id": "text",
+      "segment_index": "integer",
+      "snapped_lng": "real",
+      "snapped_lat": "real",
+      "created_at": "datetime",
+      "expires_at": "datetime"
+    }
+  },
+  "data_passport": {
+    "family": "parade-companion",
+    "schema": "parade-companion.v1",
+    "stores": [
+      "Your display name for local group signals",
+      "Your saved group plan and meetup notes",
+      "Your own bus sighting taps",
+      "Your fan pulse taps and reports",
+      "Nearby fan signals imported by QR or public parade relay when a connection appears",
+      "Your local group quick-signal activity",
+      "Your local Banter votes and season debate picks",
+      "The latest validated route and live information pack",
+      "An anonymous app action queue for admin health analytics"
+    ],
+    "leaves_device": "The offline fan core works without sending anything. When the phone has internet, anonymous fan pulse taps (presence, bus, toilet, crowd, road, food) may sync through Shippie's short-lived public parade relay with no login, name, or group plan. If you join a group, encrypted live join/location packets may pass through Shippie's short-lived SignalRoom relay so friends can see your dot; the room key is carried in the group invite. Public fan pulses are ignored after 22:00 BST on parade day and each tap expires sooner by type. Group live dots expire after 8 hours. Emergency/help taps stay local. Anonymous app action events may sync to Shippie admin when connected. Banter is local-only in v1.",
+    "delete": "Use Shippie's app data controls, or clear the plan, sightings, and fan pulse data inside the tool."
+  }
+}

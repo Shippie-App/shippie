@@ -1,0 +1,305 @@
+/* Canonical Shippie tokens. Body Metrics keeps its sage-green identity
+   via var(--sage-leaf) — health/wellness signal, distinct from the
+   sunset-coloured food cluster. */
+@import "@shippie/design-tokens/tokens.css";
+
+:root {
+  color-scheme: light;
+  --bg: var(--cream-bg);
+  --fg: var(--cream-text);
+  --muted: var(--cream-secondary);
+  --accent: var(--sage-leaf);
+  --line: var(--cream-border);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+header h1 { margin: 0 0 4px; font-size: 28px; font-weight: 600; font-family: var(--font-heading); letter-spacing: -0.02em; }
+header p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+.privacy {
+  background: rgba(116, 165, 127, 0.08);
+  border: 1px solid rgba(116, 165, 127, 0.4);
+  padding: 12px 14px;
+  border-radius: 0;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  border-radius: 0;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.trend[data-trend="up"] { border-color: rgba(232, 96, 60, 0.4); }
+.trend[data-trend="down"] { border-color: rgba(78, 124, 154, 0.4); }
+.rate { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+/* Sharp corners (border-radius: 0) are intentional across forms, inputs,
+   cards and chips — the clinical/precision aesthetic matches the
+   privacy-first body-tracking story. Do not soften without product sign-off. */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 0;
+  margin-bottom: 24px;
+}
+/* 3-column row on tablet+ (≥481px); on phones we stack so iOS Safari's
+   wide intrinsic min-width on input[type=number] / type=date doesn't
+   push the third column off-screen (was +193px overflow on iPhone SE
+   class viewports per scripts/mobile-audit/showcase-runtime-overflow). */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 481px) {
+  .row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; }
+input[type='date'], input[type='number'], input[type='file'] {
+  height: 40px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0 10px;
+  /* 16px floor per Apple HIG — under that iOS Safari zooms on focus,
+     which is jarring inside the Shippie iframe (zoom rebounds when
+     the input blurs). */
+  font-size: 16px;
+  color: inherit;
+  min-width: 0;
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button {
+  height: 40px;
+  border-radius: 0;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+section h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+.meta { flex: 1; }
+li strong { display: block; font-size: 14px; }
+li small { display: block; color: var(--muted); font-size: 12px; }
+li img { width: 56px; height: 56px; object-fit: cover; border-radius: 0; }
+li button {
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.empty { color: var(--muted); margin: 0; font-size: 14px; }
+
+/* P3 — sticky privacy ribbon. Always visible at the top so the user
+   never has to dig for the contract. */
+.privacy-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: -24px -20px 16px;
+  padding: 10px 18px;
+  background: rgba(116, 165, 127, 0.18);
+  color: #2c5e3e;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(116, 165, 127, 0.4);
+}
+.privacy-ribbon a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.time-lapse-button {
+  display: block;
+  margin-top: 12px;
+  background: rgba(116, 165, 127, 0.1);
+  border: 1px solid rgba(116, 165, 127, 0.5);
+  color: #2c5e3e;
+  padding: 8px 14px;
+  border-radius: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* P3 — time-lapse modal. Fills the viewport over the rest of the
+   page, no escape paths to leak photos out to the network. */
+.time-lapse {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.92);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+  z-index: 100;
+}
+.time-lapse header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.time-lapse header strong {
+  font-size: 16px;
+}
+.time-lapse header small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+.time-lapse header button {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+.time-lapse-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  border-radius: 0;
+  overflow: hidden;
+}
+.time-lapse-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.time-lapse input[type='range'] {
+  width: 100%;
+  accent-color: rgba(116, 165, 127, 0.85);
+}
+.time-lapse .muted {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ── Shippie design pattern: shared moves ─────────────────────────────
+   primitive (weight kg), italic-mono code primitive (entry id).
+   Body Metrics keeps its sage-leaf wellness atmosphere. */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+}
+
+/* Sharpen the page hero with Fraunces */
+header h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+/* Mono eyebrow — the platform's quiet handshake */
+.eyebrow {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Big numeric — weight kg / measurements at heroic mono tabular size */
+.weight-numeric {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  color: var(--accent);
+}
+.weight-numeric .unit {
+  font-size: 0.4em;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 0.4em;
+  margin-left: 0.25em;
+  letter-spacing: 0.04em;
+}
+
+/* Italic-mono "code" — entry id / session marker */
+.entry-code {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* 4-move pattern primitives — title-hero + score-numeric */
+.title-hero { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.022em; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 0.95; }
+.title-hero em { font-style: italic; color: var(--accent, currentColor); }
+.score-numeric, .move-count, .time-left { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.018em; line-height: 0.95; }
+.score-numeric.size-hero { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+.score-numeric.size-card { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.score-numeric .unit { font-size: 0.45em; font-weight: 600; color: var(--muted); vertical-align: 0.35em; margin-left: 0.2em; }

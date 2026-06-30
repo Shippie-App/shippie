@@ -1,0 +1,174 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Palate",
+  "slug": "palate",
+  "description": "A local-first recipe remix studio. Capture, scale, and remix any recipe — dietary constraints, AI chef, meal planner, cook mode. Offline, all local.",
+  "icon": "/icon-512.png",
+  "presentation": {
+    "icon": "/icon-512.png",
+    "logo": "/brand/palate-logo.png",
+    "icons": {
+      "192": "/icon-192.png",
+      "512": "/icon-512.png",
+      "apple_touch": "/apple-touch-icon.png"
+    },
+    "share": {
+      "title": "Palate",
+      "description": "Capture, scale, and remix recipes locally.",
+      "image": "/brand/palate-logo.png",
+      "template": "app-card"
+    }
+  },
+  "theme_color": "#b85c26",
+  "background_color": "#f7f3ec",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "ai": ["generate"],
+  "intents": {
+    "provides": [
+      "recipe-saved",
+      "recipe-remixed",
+      "meal-planned",
+      "shopping-list",
+      "cooked-meal"
+    ],
+    "consumes": [
+      "pantry-inventory"
+    ]
+  },
+  "permissions": [
+    "wake-lock"
+  ],
+  "data": {
+    "mode": "shippie-documents",
+    "documents": [
+      "kitchen"
+    ],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited",
+    "localStorage": {
+      "keys": [
+        "shippie.palate.kitchen.v1"
+      ],
+      "prefixes": [
+        "shippie.palate.bake-photo."
+      ]
+    }
+  },
+  "data_passport": {
+    "family": "palate",
+    "schema": "palate.v2"
+  },
+  "data_schemas": {
+    "formulas": {
+      "id": "text primary key",
+      "name": "text not null",
+      "version": "integer",
+      "total_dough_g": "real",
+      "notes": "text",
+      "created_at": "integer",
+      "updated_at": "integer"
+    },
+    "formula_ingredients": {
+      "id": "text primary key",
+      "formula_id": "text",
+      "name": "text not null",
+      "bakers_pct": "real not null",
+      "is_prefermented": "integer",
+      "hydration_pct": "real",
+      "sort_order": "integer"
+    },
+    "timers": {
+      "id": "text primary key",
+      "label": "text not null",
+      "context": "text",
+      "duration_s": "integer not null",
+      "started_at": "integer",
+      "paused_at": "integer",
+      "status": "text",
+      "colour": "text",
+      "created_at": "integer"
+    },
+    "ferments": {
+      "id": "text primary key",
+      "name": "text not null",
+      "type": "text",
+      "started_at": "integer",
+      "target_duration_s": "integer",
+      "dough_temp_c": "real",
+      "room_temp_c": "real",
+      "status": "text",
+      "notes": "text",
+      "updated_at": "integer"
+    },
+    "bakes": {
+      "id": "text primary key",
+      "formula_id": "text",
+      "baked_at": "integer",
+      "crumb_score": "real",
+      "rise": "integer",
+      "crumb": "integer",
+      "crust": "integer",
+      "flavour": "integer",
+      "ease": "integer",
+      "what_changed": "text",
+      "notes": "text"
+    },
+    "kitchen_notes": {
+      "id": "text primary key",
+      "content": "text",
+      "created_at": "integer"
+    },
+    "recipes": {
+      "id": "text primary key",
+      "title": "text not null",
+      "servings": "integer not null",
+      "tags": "text",
+      "source": "text",
+      "root_version_id": "text",
+      "created_at": "integer",
+      "updated_at": "integer"
+    },
+    "recipe_versions": {
+      "id": "text primary key",
+      "recipe_id": "text not null",
+      "parent_version_id": "text",
+      "label": "text not null",
+      "constraints": "text",
+      "rationale": "text",
+      "diff": "text",
+      "ingredients": "text",
+      "steps": "text",
+      "servings": "integer",
+      "source": "text",
+      "created_at": "integer"
+    },
+    "cook_notes": {
+      "id": "text primary key",
+      "recipe_id": "text not null",
+      "version_id": "text",
+      "body": "text not null",
+      "rating": "real",
+      "created_at": "integer"
+    },
+    "meal_plans": {
+      "id": "text primary key",
+      "range_start": "text not null",
+      "range_end": "text not null",
+      "entries": "text not null"
+    }
+  },
+  "curation": {
+    "surface": "featured",
+    "category": "food-drink",
+    "tier": "public-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-palate",
+  "license": "MIT",
+  "remix_allowed": true
+}

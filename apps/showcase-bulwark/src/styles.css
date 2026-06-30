@@ -1,0 +1,379 @@
+/* ── Shippie showcase typography handshake ───────────────────────── */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F8F1E0;
+  --fg: #2A1F16;
+  --muted: #6B5C4A;
+  --line: rgba(42, 31, 22, 0.16);
+  --grass-light: #B8D4A1;
+  --grass-dark: #97B582;
+  --path: #6B5C4A;
+  --path-edge: #5A4D3F;
+  --enemy: #E84A2D;
+  --accent: #4FA487;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+  overflow: hidden;
+}
+button { font: inherit; }
+
+.app {
+  height: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  position: relative;
+}
+
+h1 { margin: 0; font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.muted { color: var(--muted); font-size: 13px; }
+.muted.small { font-size: 12px; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.head-actions { display: flex; gap: 6px; }
+.ghost {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  border-radius: 0;
+  font-size: 13px;
+}
+
+.tower-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tower-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  min-width: 64px;
+  border-radius: 0;
+}
+.tower-chip.active { background: rgba(42, 31, 22, 0.15); }
+.tower-chip.broke { opacity: 0.4; }
+.tower-chip .num { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; }
+.tower-chip .name { font-size: 11px; text-transform: capitalize; color: var(--muted); }
+.tower-chip .cost { font-size: 11px; color: var(--muted); }
+
+.play-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.grid-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+.grid {
+  position: relative;
+  display: grid;
+  background:
+    radial-gradient(circle at 20% 30%, var(--grass-light) 0%, var(--grass-dark) 60%),
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(0, 0, 0, 0.04) 12px 13px);
+  width: 100%;
+  aspect-ratio: 18 / 12;
+  max-height: min(75vh, 100%);
+}
+
+.cell {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  transition: background 0.12s ease;
+}
+.cell.path {
+  background: var(--path);
+  background-image:
+    linear-gradient(180deg, var(--path-edge) 0%, var(--path) 25%, var(--path) 75%, var(--path-edge) 100%);
+}
+.cell.has-tower { cursor: pointer; }
+.cell.hover:not(.path):not(.has-tower) {
+  background: rgba(255, 255, 255, 0.18);
+}
+.cell.selected .tower {
+  outline: 2px solid #fff;
+  outline-offset: -1px;
+  filter: brightness(1.1);
+}
+
+.tower {
+  position: absolute;
+  inset: 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.tower svg { width: 100%; height: 100%; display: block; }
+.tower .tier {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: #fff;
+  color: var(--fg);
+  font-size: 9px;
+  font-weight: 700;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fg);
+}
+
+.range-circle {
+  position: absolute;
+  border: 2px dashed currentColor;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+  z-index: 3;
+  animation: range-pulse 2s ease-in-out infinite;
+}
+@keyframes range-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 0.85; }
+}
+
+.enemy {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.05s linear, top 0.05s linear;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 4;
+}
+.enemy-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+  animation: enemy-bob 1.4s ease-in-out infinite;
+}
+.enemy-runner .enemy-body { animation-duration: 0.8s; }
+.enemy-tank   .enemy-body { animation-duration: 2.2s; }
+.enemy-boss   .enemy-body { animation-duration: 1.8s; filter: drop-shadow(0 2px 3px rgba(126, 91, 150, 0.6)); }
+@keyframes enemy-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1px); }
+}
+.enemy .hp {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 3px;
+  width: 100%;
+  background: #fff;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  max-width: 80%;
+}
+
+.projectile-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.wave-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 18, 15, 0.92);
+  color: #F4B860;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  z-index: 6;
+  pointer-events: none;
+  animation: wave-banner-in 220ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
+             wave-banner-out 240ms ease-in 1.16s forwards;
+}
+@keyframes wave-banner-in {
+  from { transform: translateX(-50%) scale(0.7); opacity: 0; }
+  to   { transform: translateX(-50%) scale(1);   opacity: 1; }
+}
+@keyframes wave-banner-out {
+  from { opacity: 1; }
+  to   { opacity: 0; transform: translateX(-50%) scale(1); }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+}
+.tower-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.tower-card p { margin: 0; }
+.tower-card button { margin-top: 4px; }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.finish-line { margin: 0; font-family: 'Fraunces', serif; font-size: 18px; }
+
+button.primary {
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+}
+.tutorial-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  max-width: 360px;
+  width: 100%;
+  animation: tutorial-in 220ms cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+@keyframes tutorial-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.tutorial-step { margin: 0; }
+.tutorial-title { margin: 0; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.specials {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin: 0 auto;
+  max-width: 540px;
+  width: 100%;
+}
+.special-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  font-size: 11px;
+  border-radius: 4px;
+  position: relative;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.special-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.special-btn.ready { border-color: var(--accent); background: rgba(79, 164, 135, 0.18); }
+.special-btn:not(:disabled):hover { background: rgba(79, 164, 135, 0.3); }
+.special-glyph { font-size: 22px; line-height: 1; }
+.special-name { font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px; }
+.special-cd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ghost.small { font-size: 12px; padding: 4px 8px; height: auto; width: auto; }
+
+/* Safe-edges CSS fallback. Keeps controls clear of iOS home-indicator
+   + container chrome even if the postMessage contract is delayed. */
+.app {
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Shippie showcase shared moves: eyebrow / numeric / code / hero ── */
+.eyebrow { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.score-numeric, .move-count, .time-left { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.018em; line-height: 0.95; }
+.score-numeric.size-hero, .move-count.size-hero, .time-left.size-hero { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+.score-numeric.size-card, .move-count.size-card, .time-left.size-card { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.score-numeric .unit, .move-count .unit, .time-left .unit { font-size: 0.45em; font-weight: 600; color: var(--muted); vertical-align: 0.35em; margin-left: 0.2em; }
+.game-code, .level-code { font-family: var(--font-mono); font-style: italic; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent, currentColor); text-transform: uppercase; }
+.title-hero { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.022em; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 0.95; }
+.title-hero em { font-style: italic; color: var(--accent, currentColor); }

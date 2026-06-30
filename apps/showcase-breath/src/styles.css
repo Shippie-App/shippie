@@ -1,0 +1,304 @@
+@import "@shippie/design-tokens/tokens.css";
+
+:root { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+button { font: inherit; }
+
+.app {
+  min-height: 100%;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top, 0)) 20px calc(80px + env(safe-area-inset-bottom, 0));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-header h1 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin: 0;
+}
+.muted { color: var(--text-light); }
+.small { font-size: 12px; }
+.center { text-align: center; }
+
+/* Ring */
+.ring-wrap {
+  position: relative;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+}
+.ring {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(94, 123, 92, 0.2) 0%,
+    rgba(94, 123, 92, 0.05) 60%,
+    transparent 100%
+  );
+  border: 2px solid var(--sage-moss);
+  /* Symmetric ease (cubic-bezier(0.45, 0, 0.55, 1)) ≈ a sine wave — mirrors
+     the soft, even rise/fall of natural breathing better than ease-in-out. */
+  transition: transform 0.95s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.ring.running { box-shadow: 0 0 60px rgba(94, 123, 92, 0.35); }
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.phase-label {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 500;
+  margin: 0;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+@media (max-width: 380px) {
+  /* Italic display type loses legibility under 380px wide; revert to roman. */
+  .phase-label { font-style: normal; }
+}
+.phase-count {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  margin: 8px 0 0;
+  color: var(--sage-leaf);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pattern picker */
+.pattern-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pattern-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+.pattern-chip:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: var(--text-secondary);
+}
+.pattern-chip.active {
+  background: rgba(94, 123, 92, 0.10);
+  border-color: var(--sage-moss);
+}
+.pattern-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+.pattern-name {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pattern-blurb {
+  color: var(--text-light);
+  font-size: 12px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(94, 123, 92, 0.18);
+  margin-top: 2px;
+  align-self: stretch;
+}
+
+.rounds-row { display: flex; flex-wrap: wrap; }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.field span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.rounds-stepper {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  gap: 8px;
+  align-items: center;
+}
+.step {
+  height: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 0;
+}
+.step:hover:not(:disabled) { border-color: var(--sage-moss); }
+.step:disabled { opacity: 0.4; cursor: not-allowed; }
+.rounds-value {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Controls */
+.controls { display: flex; }
+.primary {
+  flex: 1;
+  height: 56px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 0;
+  border: 0;
+  background: var(--sage-moss);
+  color: var(--bg-pure);
+  cursor: pointer;
+}
+.primary:hover { filter: brightness(1.1); }
+.ghost {
+  flex: 1;
+  height: 56px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.ghost:hover { border-color: var(--text-secondary); }
+
+/* Log */
+.log { display: flex; flex-direction: column; gap: 6px; }
+.log ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.log li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.log strong {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring { transition: none; }
+}
+
+/* ── Shippie design pattern: shared moves ─────────────────────────────
+   Fraunces display serif, mono eyebrow (0.16em handshake), big
+   numeric primitive (breath count / seconds), italic-mono code
+   primitive (session id / phase label). Dark, calm haptic feel. */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+}
+
+.app-header h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+/* Mono eyebrow — bring in line with platform 0.16em handshake */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* Big numeric — breath count, seconds remaining */
+.breath-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 9vw, 5.2rem);
+  color: var(--text);
+}
+.breath-numeric .unit {
+  font-size: 0.38em;
+  font-weight: 600;
+  color: var(--text-light);
+  vertical-align: 0.45em;
+  margin-left: 0.25em;
+}
+
+/* Italic-mono "code" — session id / phase label */
+.session-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--sage-leaf, #7A9A6E);
+  text-transform: uppercase;
+}

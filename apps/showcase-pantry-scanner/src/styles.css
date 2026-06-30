@@ -1,0 +1,280 @@
+/* Canonical Shippie tokens. Pantry Scanner uses sage-leaf to signal
+   "fresh / in stock", consistent with the food cluster's accent
+   vocabulary. */
+@import "@shippie/design-tokens/tokens.css";
+
+:root {
+  color-scheme: light;
+  --bg: var(--cream-bg);
+  --fg: var(--cream-text);
+  --muted: var(--cream-secondary);
+  --accent: var(--sage-leaf);
+  --line: var(--cream-border);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+header h1 { margin: 0 0 4px; font-size: 28px; font-weight: 600; font-family: var(--font-heading); letter-spacing: -0.02em; }
+header p { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+
+section { margin-bottom: 24px; }
+section h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row input { flex: 1 1 120px; min-width: 0; }
+
+input {
+  height: 40px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0 12px;
+  font-size: 14px;
+  color: inherit;
+}
+
+button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 0;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 8px;
+}
+form > input { width: 100%; }
+
+.status {
+  background: rgba(116, 165, 127, 0.1);
+  border: 1px solid rgba(116, 165, 127, 0.4);
+  border-radius: 0;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+details summary { font-size: 13px; cursor: pointer; color: var(--muted); margin-top: 8px; }
+.known { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.known button {
+  height: 30px;
+  padding: 0 10px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+ul.items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+ul.items strong { display: block; font-size: 14px; }
+ul.items small { display: block; color: var(--muted); font-size: 12px; }
+ul.items li button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.empty { color: var(--muted); margin: 0; font-size: 14px; }
+
+.photo-classify {
+  background: rgba(116, 165, 127, 0.08);
+  border: 1px solid rgba(116, 165, 127, 0.4);
+  border-radius: 0;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
+.photo-classify h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.photo-classify .hint {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.photo-classify .suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.photo-classify .chip {
+  background: rgba(116, 165, 127, 0.15);
+  border: 1px dashed rgba(116, 165, 127, 0.55);
+  color: #2c5e3e;
+  border-radius: 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.photo-classify .chip:hover {
+  background: rgba(116, 165, 127, 0.25);
+}
+
+.expiry-warn {
+  background: rgba(232, 96, 60, 0.1);
+  border: 1px solid rgba(232, 96, 60, 0.5);
+  border-radius: 0;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #B23A2B;
+}
+
+.camera {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.camera-feed {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border-radius: 0;
+  object-fit: cover;
+  display: none;
+}
+.camera-feed.active {
+  display: block;
+}
+
+ul.items li.expiring {
+  border-color: rgba(232, 96, 60, 0.5);
+  background: rgba(232, 96, 60, 0.06);
+}
+ul.items li.expired {
+  border-color: rgba(178, 58, 43, 0.7);
+  background: rgba(178, 58, 43, 0.1);
+}
+ul.items li.expired strong { color: #B23A2B; }
+
+/* ── Shippie design pattern: shared moves ─────────────────────────────
+   Fraunces display serif, mono eyebrow, big numeric primitive (item
+   count), italic-mono code primitive (shelf code / expiry tag).
+   Sage-leaf "fresh" atmosphere preserved. */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+}
+
+header h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Big numeric — pantry item count, fresh-days remaining */
+.items-numeric {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  color: var(--accent);
+}
+.items-numeric .unit {
+  font-size: 0.4em;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 0.4em;
+  margin-left: 0.25em;
+}
+
+/* Italic-mono "code" — shelf code / expiry tag */
+.shelf-code {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ── Mobile-safe date/time inputs ─────────────────────────────────────
+   iOS Safari renders date/time inputs as native controls that can ignore
+   width and spill past their container on a narrow phone. Constrain the
+   box everywhere; reset native appearance only at phone widths so desktop
+   keeps its calendar/picker affordance. */
+input[type='date'],
+input[type='datetime-local'],
+input[type='time'],
+input[type='month'],
+input[type='week'] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 560px) {
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'],
+  input[type='month'],
+  input[type='week'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}

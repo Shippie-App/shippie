@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Would You Rather",
+  "slug": "would-you-rather",
+  "description": "Daily two-option question. Tap one. Builds a preference profile from 10-second daily play.",
+  "icon": "/icon.svg",
+  "theme_color": "#3F8AA8",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "preference.choice"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "room"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-would-you-rather",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "would-you-rather",
+    "schema": "would-you-rather.v1"
+  }
+}

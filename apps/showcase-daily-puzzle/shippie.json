@@ -1,0 +1,52 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Daily Puzzle",
+  "slug": "daily-puzzle",
+  "description": "A daily brain-game umbrella: Number Trail, Sudoku, Memory Grid, and Reaction with one simple streak surface.",
+  "icon": "/icon.svg",
+  "theme_color": "#4FA487",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "data": {
+    "mode": "shippie-documents",
+    "documents": [
+      "daily-puzzle-progress"
+    ],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited",
+    "localStorage": {
+      "keys": [
+        "shippie:daily-puzzle:v1",
+        "shippie:daily-puzzle:v2",
+        "shippie:reaction:v1",
+        "shippie:memory-grid:v1",
+        "shippie:memory-grid:pack:v1"
+      ]
+    }
+  },
+  "data_passport": {
+    "family": "daily-puzzle",
+    "schema": "daily-puzzle.v1"
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "daily-brain"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-daily-puzzle",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true
+}

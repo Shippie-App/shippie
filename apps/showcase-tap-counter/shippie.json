@@ -1,0 +1,30 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Tap Counter",
+  "slug": "tap-counter",
+  "description": "Tap to count anything. Coffees, reps, people in a room. Big number. Satisfying haptic. Zero typing.",
+  "icon": "/icon.svg",
+  "theme_color": "#C97B2D",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "counter.tapped"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "tools",
+    "tier": "labs"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-tap-counter",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "tap-counter",
+    "schema": "tap-counter.v1"
+  }
+}

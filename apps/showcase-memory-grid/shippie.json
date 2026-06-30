@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Memory Grid",
+  "slug": "memory-grid",
+  "description": "Card-flip pair-match. Grid grows with skill. Cognitive sharpness as a game.",
+  "icon": "/icon.svg",
+  "theme_color": "#5C5BA3",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "room"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-memory-grid",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "memory-grid",
+    "schema": "memory-grid.v1"
+  }
+}

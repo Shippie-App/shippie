@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Snake",
+  "slug": "snake",
+  "description": "Classic Snake. Eat apples, grow, don't bite yourself. Loop walls, daily seed, power-pellet variant.",
+  "icon": "/icon.svg",
+  "theme_color": "#4FA487",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "arcade-cabinet"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-snake",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "snake",
+    "schema": "snake.v1"
+  }
+}

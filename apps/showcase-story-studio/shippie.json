@@ -1,0 +1,53 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Story Studio",
+  "slug": "story-studio",
+  "description": "Kids draw, dictate, and mesh-share stories with family.",
+  "icon": "/icon.svg",
+  "theme_color": "#E8C547",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "permissions": [
+    "microphone"
+  ],
+  "intents": {
+    "provides": [
+      "story-made",
+      "story-shared"
+    ],
+    "consumes": []
+  },
+  "data_schemas": {
+    "stories": {
+      "id": "text primary key",
+      "title": "text not null",
+      "made_by": "text not null",
+      "made_at": "datetime",
+      "page_count": "integer",
+      "has_audio": "integer",
+      "shared_at": "datetime"
+    },
+    "pages": {
+      "id": "text primary key",
+      "story_id": "text not null",
+      "page_index": "integer not null",
+      "svg_blob_id": "text",
+      "audio_blob_id": "text",
+      "kid_caption_text": "text"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "creative",
+    "tier": "labs"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-story-studio",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "story-studio",
+    "schema": "story-studio.v1"
+  }
+}

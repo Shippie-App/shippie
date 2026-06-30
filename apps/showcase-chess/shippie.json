@@ -1,0 +1,29 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Chess",
+  "slug": "chess",
+  "description": "Chess. Play against the computer or two-player on one device. PGN export.",
+  "icon": "/icon.svg",
+  "theme_color": "#2A1F16",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "strategy"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-chess",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "chess",
+    "schema": "chess.v1"
+  }
+}

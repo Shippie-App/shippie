@@ -1,0 +1,9 @@
+{
+  "entryId": "person:ian-wright",
+  "contentHash": "fnv1a:6b883b3a",
+  "model": "single-agent-reverify-1",
+  "verdict": "confirm",
+  "notes": "Re-verified after adding a reciprocal link to person:cliff-bastin (content otherwise unchanged from the previously 3-agent-verified entry). All prior facts hold: signed from Crystal Palace 1991 for £2.5m, scored twice as a sub in the 1990 FA Cup final for Palace, broke Cliff Bastin's Arsenal goalscoring record (178) in 1997, won the League title and Double in 1997/98. New link target person:cliff-bastin exists in the feed. SINGLE-AGENT pass — recommend an independent adversarial re-check before treating as fully battle-tested.",
+  "claimsRefuted": [],
+  "at": "2026-06-15T00:00:00.000Z"
+}

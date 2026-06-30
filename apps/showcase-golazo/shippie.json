@@ -1,0 +1,58 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Golazo",
+  "slug": "golazo",
+  "description": "Call the 2026 World Cup, build your bracket, and share it by link.",
+  "icon": "/icon.svg",
+  "theme_color": "#16F08B",
+  "background_color": "#06140F",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lifecycle": "manual",
+  "allowed_connect_domains": [
+    "shippie.app"
+  ],
+  "data": {
+    "mode": "local-only",
+    "localStorage": {
+      "keys": [
+        "golazo:profile",
+        "golazo:prediction",
+        "golazo:pools",
+        "golazo:results",
+        "golazo:sweeps",
+        "golazo:scores",
+        "golazo:reactions",
+        "golazo:streak",
+        "golazo:trivia:recent",
+        "golazo:lastman",
+        "golazo:muted",
+        "golazo:notify",
+        "golazo:feed"
+      ],
+      "prefixes": [
+        "golazo:"
+      ]
+    }
+  },
+  "intents": {
+    "provides": [
+      "world-cup-bracket",
+      "share-card"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "featured",
+    "category": "games",
+    "tier": "public-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-golazo",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "golazo",
+    "schema": "golazo.v1"
+  }
+}

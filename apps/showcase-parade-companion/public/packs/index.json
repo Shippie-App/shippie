@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "default": "arsenal-islington",
+  "packs": [
+    {
+      "id": "arsenal-islington",
+      "label": "Arsenal · Islington parade",
+      "url": "/run/parade-companion/route-pack.json",
+      "description": "The real one — Arsenal victory parade through Islington."
+    },
+    {
+      "id": "watford-vicarage",
+      "label": "Watford · town field test",
+      "url": "/run/parade-companion/packs/watford-vicarage.json",
+      "description": "Dev test pack — wider Watford envelope for GPS and offline sync testing."
+    }
+  ]
+}

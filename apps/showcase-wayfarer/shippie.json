@@ -1,0 +1,19 @@
+{
+  "name": "wayfarer.",
+  "slug": "wayfarer",
+  "description": "Local-first travel companion — city guides, saves, day-by-day trips, all on your device.",
+  "appKind": "connected",
+  "display": "standalone",
+  "theme_color": "#0e0e0e",
+  "background_color": "#f0ede8",
+  "visibility": "public",
+  "curation": { "surface": "featured", "category": "lifestyle", "tier": "labs" },
+  "intents": {
+    "provides": ["place-pinned", "trip-note", "expense-logged"],
+    "consumes": ["dined-out", "place-pinned"]
+  },
+  "permissions": ["geolocation"],
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-wayfarer",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true
+}

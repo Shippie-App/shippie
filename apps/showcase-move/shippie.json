@@ -1,0 +1,46 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Move",
+  "slug": "move",
+  "description": "Pace, workout, and sleep correlations in one local log.",
+  "icon": "/icon.svg",
+  "theme_color": "#5EA777",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "run-planned",
+      "workout-completed",
+      "sleep-logged"
+    ],
+    "consumes": [
+      "caffeine-logged"
+    ]
+  },
+  "data_schemas": {
+    "entries": {
+      "id": "text primary key",
+      "kind": "text not null",
+      "minutes": "integer",
+      "distance_km": "real",
+      "sleep_hours": "real",
+      "quality": "integer",
+      "created_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "archived",
+    "category": "health-fitness",
+    "tier": "legacy",
+    "successor": "lift"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-move",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "move",
+    "schema": "move.v1"
+  }
+}

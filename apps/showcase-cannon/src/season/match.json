@@ -1,0 +1,23 @@
+{
+  "phase": "idle",
+  "matchId": "cs-mci-2026-08-16",
+  "kickoffUtc": "2026-08-16T12:00:00Z",
+  "timeTbc": true,
+  "comp": "Community Shield",
+  "opponent": "Man City",
+  "opponentShort": "MCI",
+  "venue": "N",
+  "ground": "Principality Stadium, Cardiff",
+  "tv": null,
+  "score": null,
+  "minute": null,
+  "events": [],
+  "lineups": null,
+  "preview": null,
+  "vaultHook": {
+    "text": "Community Shield in Cardiff, then the title defence opens against Coventry City at the Emirates.",
+    "entryId": "trophy:pl-2025-26"
+  },
+  "crowdRead": "Cardiff first, Coventry next — keep it clean, no warm-up wobble.",
+  "lastResult": null
+}

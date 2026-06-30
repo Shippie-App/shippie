@@ -1,0 +1,52 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Drawing Telephone",
+  "slug": "drawing-telephone",
+  "description": "Pictionary meets Chinese Whispers. Join via QR. Draw, guess, draw, watch the chain unravel.",
+  "icon": "/icon.svg",
+  "theme_color": "#7E5B96",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "data": {
+    "mode": "shippie-documents",
+    "documents": [
+      "drawing-telephone-game"
+    ],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited",
+    "localStorage": {
+      "keys": [
+        "shippie:wyr:v1",
+        "drawing-telephone.wyr.answers.v1"
+      ],
+      "prefixes": [
+        "drawing-telephone.wyr."
+      ]
+    }
+  },
+  "data_passport": {
+    "family": "drawing-telephone",
+    "schema": "drawing-telephone.v1"
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "room"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-drawing-telephone",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true
+}

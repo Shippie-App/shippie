@@ -1,0 +1,29 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Live Room",
+  "slug": "live-room",
+  "description": "Same-room quiz and buzzer sessions over the local mesh.",
+  "icon": "/icon.svg",
+  "theme_color": "#E8603C",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "groups": {
+    "enabled": true
+  },
+  "data_schemas": {},
+  "curation": {
+    "surface": "archived",
+    "category": "social",
+    "tier": "legacy",
+    "successor": "match-room"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-live-room",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "live-room",
+    "schema": "live-room.v1"
+  }
+}

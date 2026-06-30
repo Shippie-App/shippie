@@ -1,0 +1,70 @@
+:root {
+  --black: #0e0e0e;
+  --white: #fff;
+  --fog: #f0ede8;
+  --mid: #9a9590;
+  --rule: #e2ddd8;
+  --amber: #c47a0a;
+  --amber-light: #fff4e0;
+  --body-secondary: #6b6661;
+  --body-primary: #3d3a37;
+  --frame-bg: #d9d4cc;
+}
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/dmserifdisplay/v16/-nFnOHM81r4j6k0gjALR8uVCqlsRuPNi3JU9GhiPWpZo.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/dmsans/v15/rP2Hp2ywxg089UriCZaw.woff2') format('woff2');
+}
+
+@keyframes wf-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes wf-in {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes wf-back {
+  from { opacity: 0; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes wf-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wf-toast {
+  0% { opacity: 0; transform: translate(-50%, 12px); }
+  12% { opacity: 1; transform: translate(-50%, 0); }
+  86% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -6px); }
+}
+@keyframes wf-pulse {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+/* A paper-plane tracing the dashed route while a guide is written. */
+@keyframes wf-fly {
+  0% { left: -4%; transform: translateY(2px) rotate(8deg); }
+  50% { transform: translateY(-3px) rotate(8deg); }
+  100% { left: 100%; transform: translateY(2px) rotate(8deg); }
+}
+@keyframes wf-status {
+  0% { opacity: 0; transform: translateY(4px); }
+  16% { opacity: 1; transform: translateY(0); }
+  84% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-anim-plane { animation: none !important; left: 46% !important; }
+}

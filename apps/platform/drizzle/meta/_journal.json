@@ -1,0 +1,104 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1777118312180,
+      "tag": "0002_full_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1777262400000,
+      "tag": "0003_apps_fts",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1777226832846,
+      "tag": "0004_funny_the_stranger",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1777400000000,
+      "tag": "0005_trial_maker_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1777600000000,
+      "tag": "0006_app_kinds",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1777686400000,
+      "tag": "0007_app_packages",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1777772800000,
+      "tag": "0008_deploy_scan_outcomes",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1777859200000,
+      "tag": "0009_shippie_agent_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1777945600000,
+      "tag": "0010_venues",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1778032000000,
+      "tag": "0011_seed_showcase_apps",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1778118400000,
+      "tag": "0012_seed_mevrouw",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1778962800000,
+      "tag": "0023_consolidate_stubs",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1779222000000,
+      "tag": "0024_seed_calculator_apps",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1779394800000,
+      "tag": "0025_seed_pace_breath",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "The Cannon — Arsenal matchday companion",
+  "short_name": "The Cannon",
+  "description": "What's happening with Arsenal right now: countdown, live score, the Terrace fan feed, the post-match Gauge, fixtures, and the squad.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EF0107",
+  "theme_color": "#EF0107",
+  "categories": ["sports", "social"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

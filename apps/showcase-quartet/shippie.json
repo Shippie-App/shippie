@@ -1,0 +1,29 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Quartet",
+  "slug": "quartet",
+  "description": "Group 16 words into 4 themed sets of 4. Daily puzzle, 30-day archive, share your solve as an emoji grid.",
+  "icon": "/icon.svg",
+  "theme_color": "#2A1F16",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "daily-brain"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-quartet",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "quartet",
+    "schema": "quartet.v1"
+  }
+}

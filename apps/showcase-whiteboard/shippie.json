@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Whiteboard",
+  "slug": "whiteboard",
+  "description": "A shared sketch space for nearby groups and venue sessions.",
+  "icon": "/icon.svg",
+  "theme_color": "#4E7C9A",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "any",
+  "groups": {
+    "enabled": true
+  },
+  "data_schemas": {},
+  "curation": {
+    "surface": "labs",
+    "category": "games",
+    "tier": "labs"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-whiteboard",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "whiteboard",
+    "schema": "whiteboard.v1"
+  }
+}

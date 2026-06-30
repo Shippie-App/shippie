@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#d9d4cc}
+  ::-webkit-scrollbar{display:none}
+  @keyframes wf-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  @keyframes wf-in{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes wf-fade{from{opacity:0}to{opacity:1}}
+  @keyframes wf-toast{0%{opacity:0;transform:translate(-50%,12px)}12%{opacity:1;transform:translate(-50%,0)}86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'DM Sans',sans-serif;background:#d9d4cc">
+  <div style="position:relative;width:390px;height:844px;background:#f0ede8;border-radius:46px;box-shadow:0 44px 90px -34px rgba(0,0,0,.55);overflow:hidden;border:9px solid #0e0e0e;display:flex;flex-direction:column">
+
+    <!-- status bar -->
+    <div style="{{ statusBarStyle }}">
+      <span style="font-weight:600;font-size:14px">9:41</span>
+      <span style="font-family:'DM Serif Display',serif;font-style:italic;font-size:14px;opacity:.9">wayfarer.</span>
+      <span style="font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.9">5G &#9646;&#9646;&#9646;</span>
+    </div>
+
+    <!-- scroll area -->
+    <div style="flex:1;min-height:0;overflow-y:auto;position:relative">
+
+      <!-- ================= EXPLORE ================= -->
+      <sc-if value="{{ showExplore }}" hint-placeholder-val="{{ true }}">
+      <div style="animation:wf-fade .3s ease">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:24px 22px 0">
+          <div>
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:36px;color:#0e0e0e;line-height:1">wayfarer.</div>
+            <div style="font-size:13px;color:#9a9590;margin-top:5px">The version a friend would tell you.</div>
+          </div>
+          <button onClick="{{ openPassport }}" style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #e2ddd8;border-radius:999px;padding:7px 12px;cursor:pointer;font-family:inherit;margin-top:4px">
+            <span style="font-size:16px">{{ passport.flag }}</span>
+            <span style="font-size:12px;font-weight:600;color:#0e0e0e">{{ passport.nationality }}</span>
+          </button>
+        </div>
+
+        <div style="padding:18px 22px 4px">
+          <div style="background:#fff;border:1px solid #e2ddd8;border-radius:18px;padding:20px;box-shadow:0 12px 26px -20px rgba(0,0,0,.4)">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:27px;color:#0e0e0e;line-height:1.1">Where are you headed?</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:15px;border-top:1px solid #f0ede8;padding-top:15px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#c47a0a;flex:0 0 auto"></div>
+              <div style="font-size:14px;color:#9a9590">Search a city &mdash; Tokyo, Lisbon, anywhere</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;padding:26px 22px 14px">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:21px;color:#0e0e0e;white-space:nowrap">Your guides</div>
+          <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          <div style="font-size:12px;color:#9a9590">{{ guideCountLabel }}</div>
+        </div>
+
+        <div style="display:flex;gap:14px;overflow-x:auto;padding:2px 22px 6px;scroll-snap-type:x mandatory">
+          <sc-for list="{{ cities }}" as="c" hint-placeholder-count="3">
+            <div style="{{ c.passStyle }}" onClick="{{ c.open }}">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8">{{ c.country }}</div>
+                <div style="font-size:9px;letter-spacing:.16em;opacity:.6">BOARDING</div>
+              </div>
+              <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:54px;line-height:.98;margin-top:10px">{{ c.name }}</div>
+              <div style="font-size:13px;opacity:.85;margin-top:8px;min-height:36px;line-height:1.35">{{ c.tagline }}</div>
+              <div style="position:relative;margin:16px -24px 0;height:0;border-top:2px dashed rgba(255,255,255,.45)">
+                <div style="position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#f0ede8"></div>
+                <div style="position:absolute;right:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#f0ede8"></div>
+              </div>
+              <div style="display:flex;padding:16px 0 22px">
+                <sc-for list="{{ c.stats }}" as="s" hint-placeholder-count="3">
+                  <div style="flex:1">
+                    <div style="font-size:9px;letter-spacing:.13em;text-transform:uppercase;opacity:.6">{{ s.label }}</div>
+                    <div style="font-size:13px;font-weight:600;margin-top:3px">{{ s.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;padding:26px 22px 14px">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:21px;color:#0e0e0e;white-space:nowrap">Discover</div>
+          <div style="flex:1;height:1px;background:#e2ddd8"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px">
+          <sc-for list="{{ discover }}" as="d" hint-placeholder-count="6">
+            <div style="{{ d.tileStyle }}" onClick="{{ d.add }}">
+              <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:29px;line-height:1;color:#fff">{{ d.name }}</div>
+              <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:8px">{{ d.country }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="height:104px"></div>
+      </div>
+      </sc-if>
+
+      <!-- ================= SAVED ================= -->
+      <sc-if value="{{ showSaved }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:wf-fade .3s ease">
+        <div style="padding:26px 22px 4px">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:34px;color:#0e0e0e;line-height:1">Saved</div>
+          <div style="font-size:14px;color:#9a9590;margin-top:6px">{{ savedHeader }}</div>
+        </div>
+        <div style="display:flex;gap:8px;overflow-x:auto;padding:16px 22px 8px">
+          <sc-for list="{{ savedChips }}" as="ch" hint-placeholder-count="4">
+            <button onClick="{{ ch.go }}" style="{{ ch.style }}">{{ ch.label }}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ savedAll }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:60px 40px;text-align:center">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;color:#0e0e0e">Nothing saved yet.</div>
+            <div style="font-size:14px;color:#9a9590;margin-top:8px;line-height:1.5">Head to Explore and bookmark things that catch your eye.</div>
+          </div>
+        </sc-if>
+
+        <div style="padding:8px 22px 0;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ savedItems }}" as="it" hint-placeholder-count="5">
+            <div style="display:flex;background:#fff;border:1px solid #e2ddd8;border-radius:14px;overflow:hidden">
+              <div style="{{ it.accentStyle }}"></div>
+              <div style="flex:1;padding:15px 16px">
+                <div style="font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9a9590;font-weight:600">{{ it.typeLabel }}</div>
+                <div style="font-size:17px;font-weight:700;color:#0e0e0e;margin-top:3px">{{ it.name }}</div>
+                <div style="font-size:13px;color:#6b6661;margin-top:5px;line-height:1.4">{{ it.note }}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:13px">
+                  <span style="{{ it.pillStyle }}">{{ it.city_name }}</span>
+                  <div style="display:flex;align-items:center;gap:16px">
+                    <button onClick="{{ it.remove }}" style="background:none;border:none;font-family:inherit;font-size:12px;color:#9a9590;cursor:pointer;padding:0">Remove</button>
+                    <button onClick="{{ it.add }}" style="background:#c47a0a;border:none;border-radius:999px;font-family:inherit;font-size:12px;font-weight:700;color:#fff;cursor:pointer;padding:7px 14px">Add to trip</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="height:104px"></div>
+      </div>
+      </sc-if>
+
+      <!-- ================= TRIPS ================= -->
+      <sc-if value="{{ showTrips }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:wf-fade .3s ease">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:26px 22px 4px">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:34px;color:#0e0e0e;line-height:1">Trips</div>
+          <button onClick="{{ openJoin }}" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;color:#c47a0a;cursor:pointer;padding:0">Join a trip</button>
+        </div>
+
+        <div style="padding:18px 22px 0;display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ trips }}" as="t" hint-placeholder-count="2">
+            <div onClick="{{ t.open }}" style="display:flex;background:#fff;border:1px solid #e2ddd8;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 12px 26px -22px rgba(0,0,0,.4)">
+              <div style="{{ t.spineStyle }}"></div>
+              <div style="flex:1;padding:18px">
+                <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:30px;color:#0e0e0e;line-height:1">{{ t.name }}</div>
+                <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#9a9590;margin-top:7px;font-weight:600">{{ t.dateLabel }}</div>
+                <div style="display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap">
+                  <sc-for list="{{ t.pills }}" as="p" hint-placeholder-count="2">
+                    <span style="{{ p.style }}">{{ p.name }}</span>
+                  </sc-for>
+                  <sc-if value="{{ t.showTravellers }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#9a9590;font-weight:500"><span style="width:5px;height:5px;border-radius:50%;background:#9a9590;display:inline-block"></span>{{ t.travellersLabel }}</span>
+                  </sc-if>
+                </div>
+                <div style="display:flex;margin-top:16px;border-top:1px solid #f0ede8;padding-top:13px">
+                  <div style="flex:1">
+                    <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;line-height:1">{{ t.statDays }}</div>
+                    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:3px">Days</div>
+                  </div>
+                  <div style="flex:1">
+                    <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;line-height:1">{{ t.statItems }}</div>
+                    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:3px">Planned</div>
+                  </div>
+                  <div style="flex:1">
+                    <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#c47a0a;line-height:1">{{ t.statUnplanned }}</div>
+                    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:3px">Unplanned</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+
+          <button onClick="{{ openNewTrip }}" style="width:100%;border:2px dashed #cfc8c0;background:transparent;border-radius:16px;padding:22px;font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;color:#6b6661;cursor:pointer">+ Plan a new trip</button>
+        </div>
+        <div style="height:104px"></div>
+      </div>
+      </sc-if>
+
+      <!-- ================= CITY GUIDE ================= -->
+      <sc-if value="{{ showCity }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:wf-in .28s ease">
+        <div style="{{ city.heroStyle }}">
+          <button onClick="{{ back }}" style="background:rgba(255,255,255,.16);border:none;border-radius:999px;color:#fff;font-family:inherit;font-size:13px;font-weight:600;padding:8px 14px;cursor:pointer">&larr; Guides</button>
+          <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-top:20px">{{ city.country }}</div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:60px;line-height:.95;margin-top:6px">{{ city.name }}</div>
+          <div style="font-size:15px;opacity:.92;margin-top:10px">{{ city.tagline }}</div>
+        </div>
+
+        <div style="padding:0 22px 110px">
+          <!-- Essentials -->
+          <div style="display:flex;align-items:center;gap:14px;padding:28px 0 16px">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;white-space:nowrap">Essentials</div>
+            <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          </div>
+          <div style="display:flex;background:#0e0e0e;border-radius:14px;overflow:hidden;margin-bottom:14px">
+            <div style="{{ city.visaAccent }}"></div>
+            <div style="flex:1;padding:16px 18px;color:#fff">
+              <div style="font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#c47a0a;font-weight:700">On a {{ city.passportNat }} passport</div>
+              <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;margin-top:4px">{{ city.visa.requirement }} &middot; {{ city.visa.duration }}</div>
+              <div style="font-size:13px;color:#c9c4be;margin-top:6px;line-height:1.45">{{ city.visa.notes }}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <sc-for list="{{ city.essentialList }}" as="e" hint-placeholder-count="8">
+              <div style="background:#fff;border:1px solid #e2ddd8;border-radius:12px;padding:13px 14px">
+                <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;font-weight:600">{{ e.label }}</div>
+                <div style="font-size:14px;color:#0e0e0e;margin-top:5px;line-height:1.35;font-weight:500">{{ e.value }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- Getting Around -->
+          <div style="display:flex;align-items:center;gap:14px;padding:30px 0 16px">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;white-space:nowrap">Getting around</div>
+            <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ city.transport }}" as="tr" hint-placeholder-count="3">
+              <div>
+                <div style="font-size:16px;font-weight:700;color:#0e0e0e">{{ tr.mode }}</div>
+                <div style="font-size:14px;color:#6b6661;margin-top:4px;line-height:1.5">{{ tr.desc }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- Safety -->
+          <div style="display:flex;align-items:center;gap:14px;padding:30px 0 16px">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;white-space:nowrap">Safety</div>
+            <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div style="font-size:16px;font-weight:700;color:#0e0e0e">{{ city.safetyOverall }}</div>
+            <div style="display:flex;gap:5px;margin-left:auto">
+              <sc-for list="{{ city.dots }}" as="d" hint-placeholder-count="5">
+                <div style="{{ d.s }}"></div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <sc-for list="{{ city.safetyTips }}" as="tip" hint-placeholder-count="3">
+              <div style="display:flex;gap:10px">
+                <div style="width:6px;height:6px;border-radius:50%;background:#c47a0a;flex:0 0 auto;margin-top:7px"></div>
+                <div style="font-size:14px;color:#3d3a37;line-height:1.5">{{ tip }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- Off the Map -->
+          <div style="display:flex;align-items:center;gap:14px;padding:30px 0 16px">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;white-space:nowrap">Off the map</div>
+            <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          </div>
+          <div style="display:flex;gap:13px;overflow-x:auto;margin:0 -22px;padding:2px 22px 6px;scroll-snap-type:x mandatory">
+            <sc-for list="{{ city.gems }}" as="g" hint-placeholder-count="3">
+              <div style="width:255px;flex:0 0 auto;background:#fff;border:1px solid #e2ddd8;border-radius:14px;padding:17px;scroll-snap-align:start;display:flex;flex-direction:column">
+                <div style="{{ g.typeStyle }}">{{ g.typeText }}</div>
+                <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:25px;color:#0e0e0e;line-height:1.05;margin-top:6px">{{ g.name }}</div>
+                <div style="font-size:13px;color:#6b6661;margin-top:9px;line-height:1.5;flex:1">{{ g.note }}</div>
+                <button onClick="{{ g.toggle }}" style="{{ g.saveStyle }}">{{ g.saveLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- Eat -->
+          <div style="display:flex;align-items:center;gap:14px;padding:30px 0 16px">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;white-space:nowrap">Eat</div>
+            <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:13px">
+            <sc-for list="{{ city.foods }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;align-items:flex-start;gap:12px">
+                <div style="flex:1">
+                  <div style="font-size:16px;font-weight:700;color:#0e0e0e">{{ f.name }}</div>
+                  <div style="font-size:14px;color:#6b6661;margin-top:4px;line-height:1.5">{{ f.note }}</div>
+                </div>
+                <button onClick="{{ f.toggle }}" style="{{ f.saveStyle }}">{{ f.saveLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #e2ddd8;border-radius:12px;padding:14px 16px;margin-top:14px">
+            <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;font-weight:600">Budget</div>
+            <div style="font-size:15px;color:#0e0e0e;margin-top:4px;font-weight:600">{{ city.foodBudget }}</div>
+            <div style="font-size:13px;color:#6b6661;margin-top:8px;line-height:1.45">{{ city.foodNote }}</div>
+          </div>
+
+          <!-- Local tips -->
+          <div style="display:flex;align-items:center;gap:14px;padding:30px 0 16px">
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:#0e0e0e;white-space:nowrap">Local tips</div>
+            <div style="flex:1;height:1px;background:#e2ddd8"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <sc-for list="{{ city.tips }}" as="tp" hint-placeholder-count="4">
+              <div style="display:flex;align-items:flex-start;gap:13px">
+                <div style="{{ tp.numStyle }}">{{ tp.n }}</div>
+                <div style="flex:1">
+                  <div style="font-size:14px;color:#3d3a37;line-height:1.5">{{ tp.text }}</div>
+                  <button onClick="{{ tp.toggle }}" style="{{ tp.saveStyle }}">{{ tp.saveLabel }}</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ================= TRIP DETAIL ================= -->
+      <sc-if value="{{ showTrip }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:wf-in .28s ease">
+        <div style="padding:16px 22px 6px">
+          <button onClick="{{ back }}" style="background:#fff;border:1px solid #e2ddd8;border-radius:999px;color:#0e0e0e;font-family:inherit;font-size:13px;font-weight:600;padding:8px 14px;cursor:pointer">&larr; Trips</button>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:44px;line-height:1;color:#0e0e0e;margin-top:18px">{{ trip.name }}</div>
+          <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#9a9590;margin-top:8px;font-weight:600">{{ trip.dateLabel }}</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap">
+            <sc-for list="{{ trip.pills }}" as="p" hint-placeholder-count="2">
+              <span style="{{ p.style }}">{{ p.name }}</span>
+            </sc-for>
+            <sc-if value="{{ trip.showTravellers }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#9a9590;font-weight:500"><span style="width:5px;height:5px;border-radius:50%;background:#9a9590;display:inline-block"></span>{{ trip.travellersLabel }}</span>
+            </sc-if>
+          </div>
+          <div style="display:flex;gap:18px;margin-top:18px;background:#fff;border:1px solid #e2ddd8;border-radius:14px;padding:14px 18px">
+            <div style="flex:1">
+              <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;color:#0e0e0e;line-height:1">{{ trip.statDays }}</div>
+              <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:3px">Days</div>
+            </div>
+            <div style="flex:1">
+              <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;color:#0e0e0e;line-height:1">{{ trip.statItems }}</div>
+              <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:3px">Items</div>
+            </div>
+            <div style="flex:1">
+              <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;color:#c47a0a;line-height:1">{{ trip.statUnplanned }}</div>
+              <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:3px">Unplanned</div>
+            </div>
+          </div>
+          <button onClick="{{ trip.openShare }}" style="width:100%;margin-top:12px;background:#0e0e0e;border:none;border-radius:14px;color:#fff;font-family:inherit;font-size:14px;font-weight:600;padding:14px;cursor:pointer">Share trip</button>
+        </div>
+
+        <div style="padding:18px 22px 110px">
+          <sc-for list="{{ trip.days }}" as="day" hint-placeholder-count="3">
+            <div style="margin-bottom:26px">
+              <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:13px">
+                <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;color:#0e0e0e">{{ day.dayLabel }}</div>
+                <div style="font-size:12px;color:#9a9590">{{ day.date }}</div>
+                <span style="{{ day.cityBadgeStyle }}">{{ day.cityName }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{ day.items }}" as="it" hint-placeholder-count="2">
+                  <div style="display:flex;gap:12px;background:#fff;border:1px solid #e2ddd8;border-radius:13px;padding:13px 14px">
+                    <div style="background:#0e0e0e;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:5px 7px;border-radius:7px;min-width:38px;text-align:center;height:fit-content;flex:0 0 auto">{{ it.time }}</div>
+                    <div style="flex:1">
+                      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a9590;font-weight:600">{{ it.typeText }}</div>
+                      <div style="font-size:15px;font-weight:700;color:#0e0e0e;margin-top:2px">{{ it.name }}</div>
+                      <div style="font-size:13px;color:#6b6661;margin-top:4px;line-height:1.4">{{ it.note }}</div>
+                    </div>
+                    <div style="{{ it.dotStyle }}"></div>
+                  </div>
+                </sc-for>
+                <button onClick="{{ day.add }}" style="text-align:left;background:transparent;border:1px dashed #cfc8c0;border-radius:13px;padding:12px 14px;font-family:inherit;font-size:13px;color:#9a9590;cursor:pointer">+ Add from saves or type a note</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ================= SHARE ================= -->
+      <sc-if value="{{ showShare }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:wf-in .28s ease;min-height:100%;background:#0e0e0e;padding:16px 24px 60px">
+        <button onClick="{{ back }}" style="background:rgba(255,255,255,.12);border:none;border-radius:999px;color:#fff;font-family:inherit;font-size:13px;font-weight:600;padding:8px 14px;cursor:pointer">&larr; Back</button>
+        <div style="margin-top:34px">
+          <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c47a0a;font-weight:700">Share this trip</div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:36px;color:#fff;line-height:1.05;margin-top:8px">{{ share.name }}</div>
+          <div style="font-size:14px;color:#9a9590;margin-top:10px;line-height:1.5">Send this to whoever you&rsquo;re travelling with. They tap &ldquo;Join a trip&rdquo; and type these six words.</div>
+        </div>
+
+        <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:30px 26px;margin-top:26px">
+          <div style="display:flex;flex-wrap:wrap;gap:x;column-gap:14px;row-gap:14px;justify-content:center">
+            <sc-for list="{{ share.words }}" as="w" hint-placeholder-count="6">
+              <span style="font-family:'DM Serif Display',serif;font-style:italic;font-size:30px;color:#fff">{{ w.w }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <button onClick="{{ share.copy }}" style="width:100%;margin-top:18px;background:#c47a0a;border:none;border-radius:14px;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:16px;cursor:pointer">Copy code</button>
+
+        <div style="display:flex;gap:10px;margin-top:30px;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:#3a3a3a;margin-top:7px;flex:0 0 auto"></div>
+          <div style="font-size:13px;color:#7a756f;line-height:1.55">The trip lives on your devices. The relay passes messages &mdash; it stores nothing.</div>
+        </div>
+        <sc-if value="{{ share.showTravellers }}" hint-placeholder-val="{{ false }}">
+          <div style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;color:#9a9590;font-weight:500"><span style="width:5px;height:5px;border-radius:50%;background:#c47a0a;display:inline-block"></span>{{ share.travellers }} travellers on this trip</div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <!-- ================= NEW TRIP ================= -->
+      <sc-if value="{{ showNewTrip }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:wf-in .28s ease;padding:16px 22px 60px">
+        <button onClick="{{ back }}" style="background:#fff;border:1px solid #e2ddd8;border-radius:999px;color:#0e0e0e;font-family:inherit;font-size:13px;font-weight:600;padding:8px 14px;cursor:pointer">&larr; Trips</button>
+        <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:38px;color:#0e0e0e;line-height:1;margin-top:20px">Plan a new trip</div>
+
+        <div style="margin-top:28px">
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a9590;font-weight:600;margin-bottom:8px">Trip name</div>
+          <input value="{{ nt.name }}" onChange="{{ ntSetName }}" placeholder="Japan & Thailand" style="width:100%;background:#fff;border:1px solid #e2ddd8;border-radius:13px;padding:14px 16px;font-family:inherit;font-size:16px;color:#0e0e0e;outline:none">
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <div style="flex:1">
+            <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a9590;font-weight:600;margin-bottom:8px">From</div>
+            <input value="{{ nt.from }}" onChange="{{ ntSetFrom }}" placeholder="14 Sep" style="width:100%;background:#fff;border:1px solid #e2ddd8;border-radius:13px;padding:14px 16px;font-family:inherit;font-size:16px;color:#0e0e0e;outline:none">
+          </div>
+          <div style="flex:1">
+            <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a9590;font-weight:600;margin-bottom:8px">To</div>
+            <input value="{{ nt.to }}" onChange="{{ ntSetTo }}" placeholder="28 Sep" style="width:100%;background:#fff;border:1px solid #e2ddd8;border-radius:13px;padding:14px 16px;font-family:inherit;font-size:16px;color:#0e0e0e;outline:none">
+          </div>
+        </div>
+
+        <div style="margin-top:22px">
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a9590;font-weight:600;margin-bottom:10px">Cities from your guides</div>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+            <sc-for list="{{ cityChips }}" as="cc" hint-placeholder-count="4">
+              <button onClick="{{ cc.toggle }}" style="{{ cc.style }}">{{ cc.name }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="margin-top:32px">
+          <button onClick="{{ createTrip }}" style="{{ createStyle }}">Create trip</button>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+
+    <!-- ================= BOTTOM NAV ================= -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:rgba(240,237,232,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #e2ddd8;display:flex;align-items:center;padding-bottom:14px;z-index:5">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+          <button onClick="{{ n.go }}" style="flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;padding:8px 0">
+            <span style="{{ n.labelStyle }}">{{ n.label }}</span>
+            <span style="{{ n.dotStyle }}"></span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ================= BOTTOM SHEET ================= -->
+    <sc-if value="{{ sheet.open }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ sheet.close }}" style="position:absolute;inset:0;background:rgba(14,14,14,.42);z-index:8;animation:wf-fade .2s ease"></div>
+      <div onClick="{{ sheet.stop }}" style="position:absolute;left:0;right:0;bottom:0;background:#f0ede8;border-radius:24px 24px 0 0;z-index:9;padding:10px 22px 30px;max-height:78%;overflow-y:auto;animation:wf-up .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)">
+        <div style="width:42px;height:5px;border-radius:999px;background:#d2cdc6;margin:0 auto 18px"></div>
+
+        <!-- add to trip: pick trip -->
+        <sc-if value="{{ sheetStepTrip }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:#0e0e0e">Add to which trip?</div>
+          <div style="font-size:13px;color:#9a9590;margin-top:5px;margin-bottom:18px">{{ sheet.itemName }}</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ sheet.tripList }}" as="tl" hint-placeholder-count="2">
+              <button onClick="{{ tl.go }}" style="text-align:left;background:#fff;border:1px solid #e2ddd8;border-radius:14px;padding:15px 16px;cursor:pointer;font-family:inherit">
+                <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:21px;color:#0e0e0e">{{ tl.name }}</div>
+                <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a9590;margin-top:4px">{{ tl.dateLabel }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- add to trip: pick day -->
+        <sc-if value="{{ sheetStepDay }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:#0e0e0e">Which day?</div>
+          <div style="font-size:13px;color:#9a9590;margin-top:5px;margin-bottom:18px">{{ sheet.tripName }}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <sc-for list="{{ sheet.dayChips }}" as="dc" hint-placeholder-count="3">
+              <button onClick="{{ dc.go }}" style="background:#fff;border:1px solid #e2ddd8;border-radius:13px;padding:12px 16px;cursor:pointer;font-family:inherit;text-align:left">
+                <div style="font-size:14px;font-weight:700;color:#0e0e0e">{{ dc.label }}</div>
+                <div style="font-size:11px;color:#9a9590;margin-top:2px">{{ dc.sub }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- add from saves (trip detail day) -->
+        <sc-if value="{{ sheetAddday }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:#0e0e0e">Pull from your saves</div>
+          <div style="font-size:13px;color:#9a9590;margin-top:5px;margin-bottom:18px">Adding to Day {{ sheet.dayN }}</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ sheet.saveList }}" as="sv" hint-placeholder-count="3">
+              <button onClick="{{ sv.go }}" style="text-align:left;background:#fff;border:1px solid #e2ddd8;border-radius:14px;padding:14px 16px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div>
+                  <div style="font-size:15px;font-weight:700;color:#0e0e0e">{{ sv.name }}</div>
+                  <div style="font-size:12px;color:#6b6661;margin-top:3px">{{ sv.note }}</div>
+                </div>
+                <span style="{{ sv.pillStyle }}">{{ sv.city }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- passport -->
+        <sc-if value="{{ sheetPassport }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:#0e0e0e">Your passport</div>
+          <div style="font-size:13px;color:#9a9590;margin-top:5px;margin-bottom:18px">Sets visa info everywhere. Declared once, never sent anywhere.</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ sheet.passportOptions }}" as="po" hint-placeholder-count="6">
+              <button onClick="{{ po.go }}" style="{{ po.style }}">
+                <span style="font-size:22px">{{ po.flag }}</span>
+                <span style="font-size:15px;font-weight:600;color:#0e0e0e">{{ po.name }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="text-align:center;font-size:11px;color:#b8b3ad;margin-top:22px;letter-spacing:.04em">built on Shippie &middot; local-first, no account</div>
+        </sc-if>
+
+        <!-- join -->
+        <sc-if value="{{ sheetJoin }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:#0e0e0e">Join a trip</div>
+          <div style="font-size:13px;color:#9a9590;margin-top:5px;margin-bottom:18px">Type the six words your travel partner sent you.</div>
+          <input placeholder="mango river temple rain silk seven" style="width:100%;background:#fff;border:1px solid #e2ddd8;border-radius:13px;padding:15px 16px;font-family:inherit;font-size:15px;color:#0e0e0e;outline:none">
+          <button onClick="{{ sheet.join }}" style="width:100%;margin-top:14px;background:#c47a0a;border:none;border-radius:13px;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:15px;cursor:pointer">Join trip</button>
+          <div style="font-size:12px;color:#9a9590;margin-top:16px;line-height:1.5;text-align:center">The trip lives on your devices. The relay passes messages &mdash; stores nothing.</div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ================= TOAST ================= -->
+    <sc-if value="{{ toast.show }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:50%;bottom:100px;transform:translateX(-50%);background:#0e0e0e;color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;animation:wf-toast 2.2s ease forwards;z-index:11;white-space:nowrap;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)">{{ toast.msg }}</div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = this.seed();
+  }
+
+  seed(){
+    const cities = [
+      { id:"tokyo", name:"Tokyo", country:"Japan", colour:"#2d3a8c", tagline:"Order inside the chaos.",
+        essentials:{ currency:"Japanese Yen (\u00a5)", best_rate:"7-Eleven ATMs beat the airport counters", temp_range:"9\u201326\u00b0C", best_months:"Late Mar\u2013May, Oct\u2013Nov", language:"Japanese", water:"Tap is fine", power:"Type A/B \u00b7 100V", tipping:"Never. It can offend." },
+        visa:{ requirement:"Visa-free", duration:"90 days", notes:"Just a landing card on arrival. No fee, no fuss." },
+        transport:[ {mode:"Trains", desc:"The Yamanote loop gets you 80% of the way. Get a Suica card, tap in, forget about it."}, {mode:"Taxis", desc:"Spotless and pricey. Doors open themselves \u2014 don\u2019t touch them."}, {mode:"On foot", desc:"Neighbourhoods are dense. Half the good stuff is down an alley with no sign."} ],
+        safety:{ overall:"Extremely safe", score:5, tips:["Lost wallets get handed in. Genuinely.","The only real risk is missing the last train \u2014 it stops near midnight.","Bicycle theft is the one petty crime. Lock it."] },
+        hidden_gems:[ {name:"Golden Gai", type:"Nightlife", why:"Six alleys of bars the size of a closet. Find one with a lit lantern and no cover charge."}, {name:"Yanaka Ginza", type:"Neighbourhood", why:"Old Tokyo that survived the war. Sunset over the stairs, cats everywhere, zero chains."}, {name:"Shimokitazawa", type:"District", why:"Vintage shops and tiny live houses. Where Tokyo goes when it wants to be uncool on purpose."} ],
+        food:{ must_try:[ {name:"Standing sushi", note:"Eat at the counter, no reservation, pay half. Uogashi Nihon-ichi."}, {name:"Tonkatsu", note:"Find a place with a queue of salarymen. That\u2019s the signal."}, {name:"Konbini egg sandwich", note:"Sounds mad. It isn\u2019t. Lawson\u2019s is the one."} ], budget:"\u00a51,000 lunch / \u00a54,000 dinner", note:"Tipping is not a thing here. Don\u2019t." },
+        local_tips:[ "Stand on the left of the escalator. Tokyo only \u2014 Osaka flips it.", "Carry cash. A lot of the best places still don\u2019t take cards.", "Bins barely exist. Carry a small bag for your rubbish.", "One IC card covers trains, vending machines and most konbini. One tap life." ]
+      },
+      { id:"bangkok", name:"Bangkok", country:"Thailand", colour:"#8c2d2d", tagline:"Heat, noise, and the best food going.",
+        essentials:{ currency:"Thai Baht (\u0e3f)", best_rate:"SuperRich orange branches, not the airport", temp_range:"26\u201335\u00b0C", best_months:"Nov\u2013Feb (dry, cooler)", language:"Thai", water:"Bottled only \u2014 never the tap", power:"Type A/B/C \u00b7 220V", tipping:"Round up. Not expected, always nice." },
+        visa:{ requirement:"Visa-free", duration:"60 days", notes:"Extendable once at immigration for 30 more days." },
+        transport:[ {mode:"BTS Skytrain", desc:"Air-conditioned salvation above the traffic. Get a Rabbit card."}, {mode:"Tuk-tuk", desc:"Agree the price before you sit down, or don\u2019t sit down. A taxi is usually cheaper."}, {mode:"River boats", desc:"The Chao Phraya express beats any road. Orange flag is the local line."} ],
+        safety:{ overall:"Safe, stay sharp", score:4, tips:["The \u2018temple is closed today\u2019 tuk-tuk scam is the classic. It isn\u2019t closed.","Ice in proper restaurants is fine \u2014 it\u2019s the bagged stuff to watch.","Traffic is the actual danger. Crossings are a suggestion."] },
+        hidden_gems:[ {name:"Talad Noi", type:"Neighbourhood", why:"Old machine-shop district turning into street art and tiny coffee bars. Walk it slow."}, {name:"Wang Lang Market", type:"Market", why:"Where Thonburi locals eat. No English menus, half the price of anywhere central."}, {name:"Bang Krachao", type:"Escape", why:"The green lung \u2014 a jungle island a boat ride across the river. Rent a bike, get lost."} ],
+        food:{ must_try:[ {name:"Boat noodles", note:"Tiny bowls, order four. Victory Monument is the spot."}, {name:"Khao soi", note:"Northern, not native, but the best bowls are here now."}, {name:"Mango sticky rice", note:"Only worth it in mango season, Apr\u2013Jun. Accept no frozen mango."} ], budget:"\u0e3f60 street / \u0e3f300 sit-down", note:"The best food has a plastic stool and no sign." },
+        local_tips:[ "Carry small notes. No one breaks a \u0e3f1000 at a food cart.", "Wai back if someone wais you, but don\u2019t initiate it with staff.", "7-Eleven is a food group here. The toasties are unironically good.", "Grab (the app) ends every tuk-tuk argument before it starts." ]
+      },
+      { id:"lisbon", name:"Lisbon", country:"Portugal", colour:"#1a6b3c", tagline:"Sunlight and saudade.",
+        essentials:{ currency:"Euro (\u20ac)", best_rate:"Multibanco ATMs, blue logo \u2014 skip the Euronet boxes", temp_range:"11\u201328\u00b0C", best_months:"Apr\u2013Jun, Sep\u2013Oct", language:"Portuguese", water:"Tap is fine", power:"Type C/F \u00b7 230V", tipping:"Round up, 5\u201310% if you loved it." },
+        visa:{ requirement:"Visa-free", duration:"90 / 180 days", notes:"Schengen 90-in-180 rule applies. Count your days across the whole zone." },
+        transport:[ {mode:"Trams", desc:"The 28 is gorgeous and packed with pickpockets. Ride the 12 instead."}, {mode:"Metro", desc:"Cheap, clean, closes around 1am."}, {mode:"On foot", desc:"Seven hills. Your calves will know. The funiculars are worth it."} ],
+        safety:{ overall:"Very safe", score:5, tips:["Pickpockets work the 28 tram and the Santa Justa lift queue. That\u2019s about it.","Anyone offering you \u2018hash\u2019 on Rua Augusta is selling crushed bay leaves.","Hills plus old tiles plus rain is lethal. Wear grip."] },
+        hidden_gems:[ {name:"LX Factory", type:"Neighbourhood", why:"Old industrial complex under the bridge \u2014 bookshops, rooftops, no big crowds midweek."}, {name:"Cemit\u00e9rio dos Prazeres", type:"Quiet", why:"A city of marble tombs with a view to the river. Strange, beautiful, empty."}, {name:"Gra\u00e7a miradouro", type:"Viewpoint", why:"The sunset spot the 28 crowd skips. Bring a beer from the kiosk."} ],
+        food:{ must_try:[ {name:"Pastel de nata", note:"Manteigaria over the famous Bel\u00e9m queue. Fight me."}, {name:"Bifana", note:"Pork sandwich, mustard, a beer. Two euros, lunch sorted."}, {name:"Tinned fish", note:"Not a gimmick. A proper conserveira is a religious experience."} ], budget:"\u20ac8 lunch / \u20ac20 dinner", note:"The tourist menu is a trap. Eat where the menu is only in Portuguese." },
+        local_tips:[ "The couvert (bread, olives) on your table isn\u2019t free. Wave it away if you don\u2019t want it.", "Ginjinha, sour cherry, in a chocolate cup near S\u00e3o Domingos. One euro.", "Uber and Bolt both work and undercut the taxis.", "Shops shut for lunch and most of Sunday. Plan around it." ]
+      },
+      { id:"marrakech", name:"Marrakech", country:"Morocco", colour:"#c4622d", tagline:"A city that bargains back.",
+        essentials:{ currency:"Dirham (\u062f.\u0645.)", best_rate:"Change at a bureau in Gueliz, not the airport", temp_range:"12\u201337\u00b0C", best_months:"Mar\u2013May, Sep\u2013Nov", language:"Darija, French widely", water:"Bottled only", power:"Type C/E \u00b7 220V", tipping:"Keep a pocket of small coins for everything." },
+        visa:{ requirement:"Visa-free", duration:"90 days", notes:"Stamped on arrival, no fee." },
+        transport:[ {mode:"On foot", desc:"The medina is a maze with no straight lines. Get lost on purpose \u2014 your riad will send someone."}, {mode:"Petit taxi", desc:"Beige and metered. Insist on the meter. They\u2019re shared, so you may pick up others."}, {mode:"Horse cart", desc:"Touristy, but the only calm way to circle the ramparts."} ],
+        safety:{ overall:"Safe but intense", score:3, tips:["The faux guide who \u2018helps\u2019 when you look lost will demand money. A firm la shukran works.","Photos of people in the souk can trigger a fee demand. Ask first or shoot wide.","Snake charmers and henna women in Jemaa charge hard. Agree everything upfront or keep walking."] },
+        hidden_gems:[ {name:"Le Jardin Secret", type:"Garden", why:"A restored riad garden off the main drag. Cool, quiet, almost no one finds it."}, {name:"Mellah spice souk", type:"Market", why:"The old quarter\u2019s market \u2014 less hassle and better prices than the central souks."}, {name:"Rooftop at sunset", type:"Ritual", why:"Any caf\u00e9 terrace over Jemaa el-Fnaa as the food stalls light up. The whole city exhales."} ],
+        food:{ must_try:[ {name:"Tangia", note:"Marrakech\u2019s own dish \u2014 slow-cooked in the hammam embers. Mechoui Alley."}, {name:"Khlea and eggs", note:"Preserved meat and eggs for breakfast. Heavy, perfect, cheap."}, {name:"Fresh orange juice", note:"Jemaa stalls, four dirham. Watch them squeeze it."} ], budget:"40dh street / 150dh riad dinner", note:"Haggle on goods, never on food. Food prices are mostly fixed." },
+        local_tips:[ "Agree a price before anything changes hands. Anything.", "Friday is couscous day \u2014 many places only serve it then.", "The dawn call to prayer is your alarm whether you like it or not.", "Keep small change. \u2018No change\u2019 is a negotiating tactic." ]
+      }
+    ];
+
+    const discover = [
+      { name:"Amsterdam", country:"Netherlands", colour:"#d4840a" },
+      { name:"Reykjavik", country:"Iceland", colour:"#1a4a8c" },
+      { name:"Mexico City", country:"Mexico", colour:"#6b2d8c" },
+      { name:"Hanoi", country:"Vietnam", colour:"#1a7a6b" },
+      { name:"Porto", country:"Portugal", colour:"#7a1a3c" },
+      { name:"Oaxaca", country:"Mexico", colour:"#2d6b8c" }
+    ];
+
+    const savedItems = [
+      {key:"tokyo-gem-0", city_name:"Tokyo", city_colour:"#2d3a8c", type:"place", name:"Golden Gai", note:"Six alleys of tiny bars. Find the lit lantern."},
+      {key:"tokyo-food-0", city_name:"Tokyo", city_colour:"#2d3a8c", type:"food", name:"Standing sushi", note:"Counter, no reservation, half the price."},
+      {key:"tokyo-tip-1", city_name:"Tokyo", city_colour:"#2d3a8c", type:"tip", name:"Carry cash", note:"The best places still don\u2019t take cards."},
+      {key:"bangkok-gem-2", city_name:"Bangkok", city_colour:"#8c2d2d", type:"place", name:"Bang Krachao", note:"Jungle island across the river. Rent a bike."},
+      {key:"bangkok-food-0", city_name:"Bangkok", city_colour:"#8c2d2d", type:"food", name:"Boat noodles", note:"Tiny bowls, order four. Victory Monument."},
+      {key:"bangkok-gem-1", city_name:"Bangkok", city_colour:"#8c2d2d", type:"neighbourhood", name:"Wang Lang Market", note:"Where Thonburi locals eat. Half the price."},
+      {key:"lisbon-food-0", city_name:"Lisbon", city_colour:"#1a6b3c", type:"food", name:"Pastel de nata", note:"Manteigaria over the Bel\u00e9m queue."},
+      {key:"lisbon-gem-0", city_name:"Lisbon", city_colour:"#1a6b3c", type:"neighbourhood", name:"LX Factory", note:"Old industrial complex under the bridge."},
+      {key:"lisbon-tip-1", city_name:"Lisbon", city_colour:"#1a6b3c", type:"tip", name:"Ginjinha in a chocolate cup", note:"Near S\u00e3o Domingos. One euro."},
+      {key:"marrakech-gem-0", city_name:"Marrakech", city_colour:"#c4622d", type:"place", name:"Le Jardin Secret", note:"Restored riad garden. Cool and quiet."},
+      {key:"marrakech-food-0", city_name:"Marrakech", city_colour:"#c4622d", type:"food", name:"Tangia", note:"Slow-cooked in hammam embers. Mechoui Alley."},
+      {key:"marrakech-gem-2", city_name:"Marrakech", city_colour:"#c4622d", type:"experience", name:"Rooftop at sunset", note:"Any terrace over Jemaa as the stalls light up."}
+    ];
+
+    const trips = [
+      { id:"t1", name:"Japan & Thailand", dates:{from:"14 Sep", to:"28 Sep"}, cities:["tokyo","bangkok"], share_code:["mango","river","temple","rain","silk","seven"], travellers:2,
+        days:[
+          {n:1, date:"14 Sep", city:"tokyo", items:[ {time:"FLT", type:"Flight", name:"LHR \u2192 HND", note:"Land 14:55. Train into the city, don\u2019t faff with a taxi.", from:false}, {time:"EVE", type:"Food", name:"Standing sushi, Shibuya", note:"From your saves \u2014 first night, keep it easy.", from:true} ]},
+          {n:2, date:"15 Sep", city:"tokyo", items:[ {time:"AM", type:"Neighbourhood", name:"Yanaka Ginza", note:"Old Tokyo morning walk before the heat.", from:false}, {time:"PM", type:"Place", name:"Golden Gai", note:"Saved. Find the lantern bar.", from:true} ]},
+          {n:3, date:"16 Sep", city:"tokyo", items:[ {time:"AM", type:"Tip", name:"Sort a Suica card", note:"From your saves. One tap for everything after.", from:true} ]},
+          {n:8, date:"21 Sep", city:"bangkok", items:[ {time:"FLT", type:"Flight", name:"HND \u2192 BKK", note:"Six hours. Aisle seat.", from:false}, {time:"EVE", type:"Food", name:"Boat noodles, Victory Monument", note:"Saved. Order four bowls minimum.", from:true} ]},
+          {n:9, date:"22 Sep", city:"bangkok", items:[ {time:"AM", type:"Escape", name:"Bang Krachao", note:"Saved. Rent bikes, get lost in the green.", from:true} ]}
+        ]
+      },
+      { id:"t2", name:"Lisbon Slow Week", dates:{from:"3 Apr", to:"10 Apr"}, cities:["lisbon"], share_code:["olive","tide","willow","amber","north","quartz"], travellers:1,
+        days:[
+          {n:1, date:"3 Apr", city:"lisbon", items:[ {time:"PM", type:"Food", name:"Pastel de nata, Manteigaria", note:"Saved. Settle the nata debate.", from:true} ]},
+          {n:2, date:"4 Apr", city:"lisbon", items:[ {time:"AM", type:"Neighbourhood", name:"LX Factory", note:"Saved. Sunday market if it lines up.", from:true} ]}
+        ]
+      }
+    ];
+
+    return {
+      tab:"explore",
+      stack:[],
+      sheet:{kind:null, step:"trip", item:null, tripId:null, dayN:null},
+      toast:{show:false, msg:""},
+      passport:{flag:"\ud83c\uddec\ud83c\udde7", nationality:"British"},
+      savedFilter:"all",
+      newTrip:{name:"", from:"", to:"", cities:[]},
+      citiesData:cities, discoverData:discover, savedItems, trips
+    };
+  }
+
+  // ---- nav helpers ----
+  top(){ const s=this.state.stack; return s.length?s[s.length-1]:null; }
+  push(s){ this.setState(st=>({stack:[...st.stack, s]})); }
+  back(){ this.setState(st=>({stack:st.stack.slice(0,-1)})); }
+  setTab(t){ this.setState({tab:t, stack:[]}); }
+
+  showToast(m){
+    this.setState({toast:{show:false, msg:m}});
+    clearTimeout(this._a); clearTimeout(this._b);
+    this._a = setTimeout(()=>{
+      this.setState(s=>({toast:{show:true, msg:m}}));
+      this._b = setTimeout(()=>this.setState(s=>({toast:{show:false, msg:s.toast.msg}})), 2200);
+    }, 30);
+  }
+
+  // ---- lookups ----
+  cityById(id){ return this.state.citiesData.find(c=>c.id===id); }
+  cityByName(n){ return this.state.citiesData.find(c=>c.name===n); }
+  tripById(id){ return this.state.trips.find(t=>t.id===id); }
+  typeLabel(t){ return ({place:"Place", food:"Food", tip:"Tip", neighbourhood:"Neighbourhood", experience:"Experience", flight:"Flight"})[String(t).toLowerCase()] || t; }
+  savedKeys(){ return new Set(this.state.savedItems.map(i=>i.key)); }
+
+  toggleSave(item){
+    const has = this.savedKeys().has(item.key);
+    this.setState(st=>({ savedItems: has ? st.savedItems.filter(i=>i.key!==item.key) : [...st.savedItems, {...item, saved_at:"now"}] }));
+    if(!has) this.showToast("Saved \u2713");
+  }
+  removeSave(key){ this.setState(st=>({savedItems: st.savedItems.filter(i=>i.key!==key)})); this.showToast("Removed"); }
+
+  // ---- sheet ----
+  openSheet(kind, extra){ this.setState({sheet:{kind, step:"trip", item:null, tripId:null, dayN:null, ...(extra||{})}}); }
+  closeSheet(){ this.setState({sheet:{kind:null, step:"trip", item:null, tripId:null, dayN:null}}); }
+  openAddTrip(item){ this.openSheet("addtrip", {item, step:"trip"}); }
+  openAddDay(tripId, dayN){ this.openSheet("addday", {tripId, dayN}); }
+
+  confirmAdd(trip, day){
+    const item = this.state.sheet.item;
+    this.setState(st=>({ trips: st.trips.map(tr => tr.id!==trip.id ? tr : {...tr, days: tr.days.map(d => d.n!==day.n ? d : {...d, items:[...d.items, {time:"TBD", type:this.typeLabel(item.type), name:item.name, note:item.note, from:true}]})}) }));
+    this.closeSheet();
+    this.showToast("Added to " + trip.name + " \u2713");
+  }
+  confirmAddDay(trip, dayN, item){
+    this.setState(st=>({ trips: st.trips.map(tr => tr.id!==trip.id ? tr : {...tr, days: tr.days.map(d => d.n!==dayN ? d : {...d, items:[...d.items, {time:"TBD", type:this.typeLabel(item.type), name:item.name, note:item.note, from:true}]})}) }));
+    this.closeSheet();
+    this.showToast("Added to Day " + dayN + " \u2713");
+  }
+
+  passportList(){
+    return [
+      {flag:"\ud83c\uddec\ud83c\udde7", name:"British"}, {flag:"\ud83c\uddfa\ud83c\uddf8", name:"American"},
+      {flag:"\ud83c\udde6\ud83c\uddfa", name:"Australian"}, {flag:"\ud83c\udde8\ud83c\udde6", name:"Canadian"},
+      {flag:"\ud83c\udde9\ud83c\uddea", name:"German"}, {flag:"\ud83c\uddee\ud83c\uddf3", name:"Indian"}
+    ];
+  }
+
+  // ---- new trip ----
+  setNT(k, v){ this.setState(st=>({newTrip:{...st.newTrip, [k]:v}})); }
+  toggleNewCity(id){ this.setState(st=>{ const has=st.newTrip.cities.includes(id); return {newTrip:{...st.newTrip, cities: has? st.newTrip.cities.filter(x=>x!==id): [...st.newTrip.cities, id]}}; }); }
+  genCode(){
+    const bank=["mango","river","temple","rain","silk","seven","amber","harbor","lantern","dune","willow","tide","ember","north","quartz","olive","reef","sparrow","cobalt","indigo","saffron","basalt"];
+    const pool=[...bank]; const out=[];
+    for(let i=0;i<6;i++){ out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+    return out;
+  }
+  createTrip(){
+    const nt=this.state.newTrip;
+    if(!nt.name.trim() || !nt.cities.length) return;
+    const id="t"+Date.now();
+    const trip={ id, name:nt.name.trim(), dates:{from:nt.from||"TBD", to:nt.to||"TBD"}, cities:[...nt.cities], share_code:this.genCode(), travellers:1, days:[{n:1, date:nt.from||"Day 1", city:nt.cities[0], items:[]}] };
+    this.setState(st=>({ trips:[...st.trips, trip], newTrip:{name:"",from:"",to:"",cities:[]}, stack:[], tab:"trips" }));
+    this.showToast("Trip created \u2713");
+  }
+
+  // ---- style helpers ----
+  pill(col){ return {display:"inline-block", padding:"3px 10px", borderRadius:"999px", background:col, color:"#fff", fontSize:"11px", fontWeight:600, letterSpacing:".01em"}; }
+  chip(active){ return active
+    ? {background:"#0e0e0e", color:"#fff", border:"1px solid #0e0e0e", borderRadius:"999px", padding:"7px 14px", fontSize:"12px", fontWeight:600, whiteSpace:"nowrap", cursor:"pointer", fontFamily:"inherit", flex:"0 0 auto"}
+    : {background:"#fff", color:"#6b6661", border:"1px solid #e2ddd8", borderRadius:"999px", padding:"7px 14px", fontSize:"12px", fontWeight:500, whiteSpace:"nowrap", cursor:"pointer", fontFamily:"inherit", flex:"0 0 auto"}; }
+  saveBtn(saved){ return {display:"inline-flex", alignItems:"center", gap:"6px", background:"transparent", border:"none", cursor:"pointer", fontFamily:"inherit", fontSize:"12px", fontWeight:saved?700:600, color:saved?"#c47a0a":"#9a9590", padding:0, letterSpacing:".01em"}; }
+
+  // ---- decorators ----
+  decorateCard(c){
+    const water = c.essentials.water.toLowerCase().indexOf("tap")>=0 ? "Tap OK" : "Bottled";
+    return {...c,
+      open:()=>this.push({screen:"city", id:c.id}),
+      passStyle:{position:"relative", width:"302px", flex:"0 0 auto", background:c.colour, color:"#fff", borderRadius:"20px", padding:"24px 24px 0", scrollSnapAlign:"start", boxShadow:"0 18px 34px -22px rgba(0,0,0,.65)", cursor:"pointer"},
+      stats:[ {label:"Temp", value:c.essentials.temp_range}, {label:"Visa", value:c.visa.duration}, {label:"Water", value:water} ]
+    };
+  }
+
+  decorateCity(c){
+    const sk = this.savedKeys();
+    const mk = (arr, kind, nameKey, noteKey, ttype) => arr.map((g,j)=>{
+      const key = c.id+"-"+kind+"-"+j;
+      const saved = sk.has(key);
+      return {...g, key, name:g[nameKey], note:g[noteKey], typeText:(g.type||""), saved,
+        saveLabel: saved ? "\u25cf Saved" : "+ Save",
+        saveStyle: this.saveBtn(saved),
+        typeStyle:{fontSize:"10px", letterSpacing:".14em", textTransform:"uppercase", color:c.colour, fontWeight:700},
+        toggle:()=>this.toggleSave({key, city_name:c.name, city_colour:c.colour, type:ttype, name:g[nameKey], note:g[noteKey]}) };
+    });
+    const gems = mk(c.hidden_gems, "gem", "name", "why", "place");
+    const foods = mk(c.food.must_try, "food", "name", "note", "food");
+    const tips = c.local_tips.map((t,j)=>{
+      const key=c.id+"-tip-"+j; const saved=sk.has(key);
+      return {n:j+1, text:t, key, saved, saveLabel: saved?"\u25cf Saved":"+ Save", saveStyle:this.saveBtn(saved),
+        numStyle:{fontFamily:"'DM Serif Display', serif", fontStyle:"italic", fontSize:"28px", color:c.colour, lineHeight:1, minWidth:"34px", flex:"0 0 auto"},
+        toggle:()=>this.toggleSave({key, city_name:c.name, city_colour:c.colour, type:"tip", name:(t.length>40?t.slice(0,40)+"\u2026":t), note:t}) };
+    });
+    const dots = [1,2,3,4,5].map(n=>({ s:{width:"9px", height:"9px", borderRadius:"50%", background: n<=c.safety.score ? c.colour : "#e2ddd8"} }));
+    const essentialList = [
+      {label:"Currency", value:c.essentials.currency},
+      {label:"Best rate", value:c.essentials.best_rate},
+      {label:"Temperature", value:c.essentials.temp_range},
+      {label:"Best months", value:c.essentials.best_months},
+      {label:"Language", value:c.essentials.language},
+      {label:"Water", value:c.essentials.water},
+      {label:"Power", value:c.essentials.power},
+      {label:"Tipping", value:c.essentials.tipping}
+    ];
+    return {...c,
+      heroStyle:{background:c.colour, color:"#fff", padding:"16px 22px 30px"},
+      essentialList, dots, gems, foods, tips,
+      foodBudget:c.food.budget, foodNote:c.food.note,
+      safetyOverall:c.safety.overall, safetyTips:c.safety.tips,
+      transport:c.transport, visa:c.visa,
+      passportNat:this.state.passport.nationality,
+      visaAccent:{width:"4px", alignSelf:"stretch", background:"#c47a0a", flex:"0 0 auto", borderRadius:"2px"}
+    };
+  }
+
+  decorateSaved(){
+    const S=this.state; const f=S.savedFilter;
+    const group = t => { t=String(t).toLowerCase(); return t==="food"?"food":t==="tip"?"tip":"place"; };
+    const all = S.savedItems;
+    const cityNames = all.map(i=>i.city_name).filter((v,i,a)=>a.indexOf(v)===i);
+    const items = all.filter(i => f==="all" ? true : (f==="place"||f==="food"||f==="tip") ? group(i.type)===f : i.city_name===f)
+      .map(i=>({...i,
+        accentStyle:{width:"4px", alignSelf:"stretch", background:i.city_colour, flex:"0 0 auto"},
+        pillStyle:this.pill(i.city_colour),
+        typeLabel:this.typeLabel(i.type),
+        add:()=>this.openAddTrip(i),
+        remove:()=>this.removeSave(i.key) }));
+    const chipDefs = [["all","All"],["place","Places"],["food","Food"],["tip","Tips"]].concat(cityNames.map(n=>[n,n]));
+    const savedChips = chipDefs.map(([k,l])=>({key:k, label:l, active:f===k, go:()=>this.setState({savedFilter:k}), style:this.chip(f===k)}));
+    return { savedItems:items, savedChips, savedHeader: all.length+" saves across "+cityNames.length+" cities", savedEmpty: items.length===0, savedAll: all.length===0 };
+  }
+
+  decorateTrip(t){
+    const cols = t.cities.map(id=>this.cityById(id).colour);
+    const spineStyle = cols.length>1
+      ? {width:"12px", flex:"0 0 auto", background:"linear-gradient(180deg,"+cols[0]+" 0%,"+cols[0]+" 50%,"+cols[1]+" 50%,"+cols[1]+" 100%)"}
+      : {width:"12px", flex:"0 0 auto", background:cols[0]};
+    const pills = t.cities.map(id=>{ const c=this.cityById(id); return {name:c.name, style:this.pill(c.colour)}; });
+    const items = t.days.reduce((a,d)=>a+d.items.length, 0);
+    return {...t, spineStyle, pills, dateLabel:t.dates.from+" \u2013 "+t.dates.to,
+      statDays:t.days.length, statItems:items, statUnplanned:this.unplannedCount(t),
+      showTravellers:t.travellers>1, travellersLabel:t.travellers+" travellers",
+      open:()=>this.push({screen:"trip", id:t.id}) };
+  }
+  unplannedCount(t){
+    const names = t.cities.map(id=>this.cityById(id).name);
+    const saves = this.state.savedItems.filter(i=>names.indexOf(i.city_name)>=0).length;
+    const planned = t.days.reduce((a,d)=>a+d.items.filter(it=>it.from).length, 0);
+    return Math.max(0, saves-planned);
+  }
+
+  decorateTripDetail(t){
+    const base = this.decorateTrip(t);
+    const days = t.days.map(d=>{
+      const c=this.cityById(d.city);
+      return {...d, dayLabel:"Day "+d.n, cityName:c.name,
+        cityBadgeStyle:{display:"inline-block", padding:"2px 9px", borderRadius:"999px", background:c.colour, color:"#fff", fontSize:"10px", fontWeight:600, letterSpacing:".03em"},
+        items: d.items.map(it=>({...it, typeText:it.type,
+          dotStyle:{display:it.from?"block":"none", width:"7px", height:"7px", borderRadius:"50%", background:"#c47a0a", flex:"0 0 auto", marginTop:"6px"} })),
+        add:()=>this.openAddDay(t.id, d.n) };
+    });
+    return {...base, days, openShare:()=>this.push({screen:"share", id:t.id}) };
+  }
+
+  decorateShare(t){
+    const code = t.share_code && t.share_code.length ? t.share_code : this.genCode();
+    return { name:t.name, dateLabel:t.dates.from+" \u2013 "+t.dates.to,
+      words: code.map(w=>({w})), codeString: code.join(" \u00b7 "),
+      travellers:t.travellers, showTravellers:t.travellers>1,
+      copy:()=>{ try{ navigator.clipboard && navigator.clipboard.writeText(code.join(" ")); }catch(e){} this.showToast("Code copied \u2713"); } };
+  }
+
+  decorateNewTrip(){
+    const nt=this.state.newTrip;
+    const cityChips = this.state.citiesData.map(c=>{
+      const active = nt.cities.indexOf(c.id)>=0;
+      return {name:c.name, id:c.id, active, toggle:()=>this.toggleNewCity(c.id),
+        style: active
+          ? {background:c.colour, color:"#fff", border:"1px solid "+c.colour, borderRadius:"999px", padding:"9px 16px", fontSize:"13px", fontWeight:600, cursor:"pointer", fontFamily:"inherit"}
+          : {background:"#fff", color:"#6b6661", border:"1px solid #e2ddd8", borderRadius:"999px", padding:"9px 16px", fontSize:"13px", fontWeight:500, cursor:"pointer", fontFamily:"inherit"} };
+    });
+    const canCreate = !!nt.name.trim() && nt.cities.length>0;
+    return { nt:{name:nt.name, from:nt.from, to:nt.to}, cityChips, canCreate,
+      ntSetName:e=>this.setNT("name", e.target.value),
+      ntSetFrom:e=>this.setNT("from", e.target.value),
+      ntSetTo:e=>this.setNT("to", e.target.value),
+      createTrip:()=>this.createTrip(),
+      createStyle:{width:"100%", background:"#c47a0a", color:"#fff", border:"none", borderRadius:"14px", padding:"16px", fontSize:"15px", fontWeight:700, fontFamily:"inherit", cursor: canCreate?"pointer":"default", opacity: canCreate?1:.4} };
+  }
+
+  decorateSheet(){
+    const sh=this.state.sheet; const open=!!sh.kind;
+    const o={ open, kind:sh.kind, close:()=>this.closeSheet(), stop:e=>e.stopPropagation() };
+    if(sh.kind==="addtrip"){
+      o.itemName = sh.item ? sh.item.name : "";
+      o.tripList = this.state.trips.map(t=>({ name:t.name, id:t.id,
+        go:()=>this.setState(s=>({sheet:{...s.sheet, step:"day", tripId:t.id}})),
+        dateLabel:t.dates.from+" \u2013 "+t.dates.to }));
+      if(sh.tripId){
+        const t=this.tripById(sh.tripId); o.tripName=t.name;
+        o.dayChips = t.days.map(d=>({ label:"Day "+d.n, sub:d.date, go:()=>this.confirmAdd(t,d) }));
+      }
+    }
+    if(sh.kind==="addday"){
+      const t=this.tripById(sh.tripId); o.dayN=sh.dayN;
+      const names=t.cities.map(id=>this.cityById(id).name);
+      o.saveList=this.state.savedItems.filter(i=>names.indexOf(i.city_name)>=0).map(i=>({ name:i.name, note:i.note, city:i.city_name, pillStyle:this.pill(i.city_colour), go:()=>this.confirmAddDay(t, sh.dayN, i) }));
+    }
+    if(sh.kind==="passport"){
+      o.passportOptions=this.passportList().map(p=>({...p, active:p.name===this.state.passport.nationality,
+        go:()=>{ this.setState({passport:{flag:p.flag, nationality:p.name}}); this.closeSheet(); this.showToast(p.name+" passport \u2713"); },
+        style:{display:"flex", alignItems:"center", gap:"12px", width:"100%", textAlign:"left", background: p.name===this.state.passport.nationality?"#f0ede8":"#fff", border:"1px solid #e2ddd8", borderRadius:"14px", padding:"14px 16px", cursor:"pointer", fontFamily:"inherit"} }));
+    }
+    if(sh.kind==="join"){ o.join=()=>{ this.closeSheet(); this.showToast("Trip synced \u2713"); }; }
+    return o;
+  }
+
+  renderVals(){
+    const S=this.state, top=this.top(), tab=S.tab;
+    const isHome = !top;
+    const showExplore = isHome && tab==="explore";
+    const showSaved = isHome && tab==="saved";
+    const showTrips = isHome && tab==="trips";
+    const showCity = !!top && top.screen==="city";
+    const showTrip = !!top && top.screen==="trip";
+    const showShare = !!top && top.screen==="share";
+    const showNewTrip = !!top && top.screen==="newtrip";
+
+    let sbBg="#0e0e0e";
+    if(showCity){ const c=this.cityById(top.id); if(c) sbBg=c.colour; }
+    const statusBarStyle={position:"relative", flex:"0 0 44px", height:"44px", display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 22px", background:sbBg, color:"#fff", zIndex:7};
+
+    const cities = S.citiesData.map(c=>this.decorateCard(c));
+    const discover = S.discoverData.map(d=>({...d,
+      tileStyle:{background:d.colour, borderRadius:"16px", padding:"20px 16px 18px", minHeight:"108px", display:"flex", flexDirection:"column", justifyContent:"flex-end", cursor:"pointer"},
+      add:()=>this.showToast("Added to your guides \u2713") }));
+
+    const nav = [["explore","Explore"],["saved","Saved"],["trips","Trips"]].map(([k,l])=>({ key:k, label:l, active:tab===k, go:()=>this.setTab(k),
+      labelStyle:{fontSize:"13px", fontWeight:tab===k?700:500, color:tab===k?"#0e0e0e":"#9a9590"},
+      dotStyle:{width:"5px", height:"5px", borderRadius:"50%", background:tab===k?"#0e0e0e":"transparent", marginTop:"5px"} }));
+
+    const sh=S.sheet;
+    const out = {
+      isHome, showExplore, showSaved, showTrips, showCity, showTrip, showShare, showNewTrip,
+      statusBarStyle, passport:S.passport, nav, cities, discover,
+      guideCountLabel: S.citiesData.length+" cities",
+      back:()=>this.back(),
+      openPassport:()=>this.openSheet("passport"),
+      openNewTrip:()=>this.push({screen:"newtrip"}),
+      openJoin:()=>this.openSheet("join"),
+      toast:S.toast,
+      sheet:this.decorateSheet(),
+      sheetAddtrip: sh.kind==="addtrip",
+      sheetStepTrip: sh.kind==="addtrip" && sh.step==="trip",
+      sheetStepDay: sh.kind==="addtrip" && sh.step==="day",
+      sheetAddday: sh.kind==="addday",
+      sheetPassport: sh.kind==="passport",
+      sheetJoin: sh.kind==="join"
+    };
+    if(showCity){ out.city=this.decorateCity(this.cityById(top.id)); }
+    if(showSaved){ Object.assign(out, this.decorateSaved()); }
+    if(showTrips){ out.trips=S.trips.map(t=>this.decorateTrip(t)); }
+    if(showTrip){ out.trip=this.decorateTripDetail(this.tripById(top.id)); }
+    if(showShare){ out.share=this.decorateShare(this.tripById(top.id)); }
+    if(showNewTrip){ Object.assign(out, this.decorateNewTrip()); }
+    return out;
+  }
+}
+</script>
+</body>
+</html>

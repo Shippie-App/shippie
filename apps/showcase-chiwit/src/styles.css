@@ -1,0 +1,3296 @@
+/* Chiwit — garden edition.
+   Warm paper palette, Georgia serif voice, 0.5px borders, no shadows,
+   no gradients. Concept A: "Today as a Sentence." */
+
+/* ── Design tokens ─────────────────────────────────────────────────── */
+:root {
+  --coral: #A84136;
+  --coral-pressed: #86352A;
+  --ink: #1C1A17;
+  --paper: #F7F4EF;
+  --card: #FFFDF9;
+  --card-warm: #FFF8F0;
+  --card-warm-border: #EDE4D6;
+  --border: #D3CEC1;
+  --divider: #E2DDD0;
+  --secondary: #797466;
+  --tertiary: #8F8A7C;
+  --muted: #9E988A;
+  --dark-neutral: #2E2B24;
+  --garden-coral-light: #E9A687;
+  --garden-coral-dark: #CC6147;
+  --garden-neutral: #BDB8AC;
+  --plum: #8A5470;
+  --amber: #9A5F30;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, system-ui, BlinkMacSystemFont, sans-serif;
+  --radius-card: 16px;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── Resets ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  background: var(--paper);
+  overscroll-behavior-y: none;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+input, textarea {
+  all: unset;
+  box-sizing: border-box;
+}
+
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────── */
+@keyframes leafIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bloomIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.4); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+@keyframes breathRing {
+  0%   { transform: scale(0.82); opacity: 0.62; }
+  38%  { transform: scale(1); opacity: 1; }
+  58%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.82); opacity: 0.62; }
+}
+
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── App shell ──────────────────────────────────────────────────────── */
+.chiwit-app {
+  min-height: 100svh;
+  background: var(--paper);
+  position: relative;
+}
+
+/* ── Shared screen layout ───────────────────────────────────────────── */
+.chiwit-screen {
+  /* Bottom padding includes the device safe-area so the fixed nav (which adds
+     the same inset) never overlaps the last content / a "begin" CTA. */
+  padding: 110px 36px calc(120px + env(safe-area-inset-bottom));
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Bottom navigation bar ──────────────────────────────────────────── */
+.chiwit-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 0.5px solid var(--border);
+  padding: 14px 24px calc(30px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  z-index: 50;
+}
+
+.chiwit-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.chiwit-nav__label {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+  color: var(--tertiary);
+}
+
+.chiwit-nav__item[aria-current="page"] .chiwit-nav__label {
+  color: var(--coral);
+}
+
+/* ── Today screen ───────────────────────────────────────────────────── */
+.chiwit-today {
+  padding: 110px 36px calc(140px + env(safe-area-inset-bottom));
+}
+
+.chiwit-today__main {
+  max-width: 520px;
+}
+
+.chiwit-today__greeting {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.chiwit-today__date {
+  font-size: 13px;
+  color: var(--secondary);
+  margin: 0 0 32px;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.chiwit-today__date-highlight {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.chiwit-today__date-quiet {
+  color: var(--muted);
+}
+
+/* "Remembers yesterday" — a quiet reflective opener above the sentence. */
+.chiwit-today__yesterday {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: -20px 0 30px;
+}
+
+.chiwit-today__yesterday-notice {
+  color: var(--secondary);
+}
+
+.chiwit-today__plain-intro {
+  max-width: 420px;
+  margin: -10px 0 28px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--secondary);
+}
+
+.chiwit-today__section-kicker {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Mood prose line */
+.chiwit-today__mood-line {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.8;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 8px;
+}
+
+.chiwit-today__mood-word {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--ink);
+  opacity: 0.38;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  transition: opacity 0.15s ease, font-weight 0.15s ease;
+}
+
+.chiwit-today__mood-word.is-selected {
+  font-weight: bold;
+  color: var(--coral);
+  opacity: 1;
+}
+
+.chiwit-today__dot {
+  color: var(--garden-neutral);
+}
+
+.chiwit-today__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -2px 0 14px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+
+.chiwit-today__hint button {
+  width: 44px;
+  height: 44px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--tertiary);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 44px;
+}
+
+/* Habit lines */
+.chiwit-today__habits {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.chiwit-today__prose-line {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.chiwit-today__habit-line {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.6;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  min-height: 44px;
+}
+
+.chiwit-today__habit-line.is-done {
+  color: var(--ink);
+}
+
+.chiwit-today__habit-line.is-pending {
+  color: var(--muted);
+}
+
+.chiwit-today__habit-line.is-skipped {
+  color: var(--muted);
+}
+
+/* Adopted words */
+.chiwit-today__adopted-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chiwit-today__adopted-word {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--secondary);
+  opacity: 0.55;
+  animation: leafIn 0.5s ease both;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.chiwit-today__adopted-word.is-noted {
+  color: var(--coral);
+  opacity: 1;
+  font-style: italic;
+}
+
+/* Mood context chips */
+.chiwit-today__mood-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chiwit-today__context-chip {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--muted);
+  padding: 2px 10px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.chiwit-today__context-chip.is-active {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
+.chiwit-today__coach-reaction {
+  margin: -4px 0 18px;
+  max-width: 52ch;
+  border-left: 2px solid rgba(207, 113, 71, 0.38);
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.55;
+  padding-left: 12px;
+}
+
+.chiwit-today__bad-day {
+  align-self: flex-start;
+  margin: 0 0 18px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.chiwit-today__bad-day.is-done {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
+/* Sleep hours stepper */
+.chiwit-today__sleep-stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 2px 0;
+}
+
+.chiwit-today__stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--secondary);
+  line-height: 1;
+}
+
+.chiwit-today__stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.chiwit-today__stepper-value {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+  min-width: 38px;
+  text-align: center;
+}
+
+.chiwit-today__moment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin: 2px 0 24px;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--divider);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--secondary);
+}
+
+.chiwit-today__moment-row span {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.chiwit-today__moment-row button {
+  min-height: 44px;
+  color: var(--coral);
+  font-family: var(--font-serif);
+  font-size: 16px;
+}
+
+.chiwit-today__moment-row button:hover {
+  color: var(--coral-pressed);
+}
+
+.chiwit-today__custom-things {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 22px;
+}
+
+.chiwit-today__custom-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.chiwit-today__custom-thing {
+  min-height: 44px;
+  padding: 0 10px 0 13px;
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.chiwit-today__custom-thing.is-done {
+  color: var(--coral);
+}
+
+.chiwit-today__custom-remove {
+  width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: center;
+}
+
+.chiwit-today__custom-add {
+  /* Full-width row so the placeholder isn't clipped next to the + button
+     on narrow phones (was inline-flex + fixed 180px input). */
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.chiwit-today__custom-add input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0.5px dashed var(--border);
+  border-radius: 999px 0 0 999px;
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.chiwit-today__custom-add button {
+  flex: 0 0 auto;
+  width: 44px;
+  min-height: 44px;
+  border: 0.5px dashed var(--border);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  color: var(--coral);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* Lanes — soft mind/body/spirit grouping (labels, not tabs) */
+.chiwit-today__lane {
+  margin: 8px 0 20px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--divider);
+}
+
+.chiwit-today__lane-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* Body lane — energy words + symptoms */
+.chiwit-today__energy-line {
+  margin: 0 0 10px;
+}
+
+.chiwit-today__energy-word {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--ink);
+  opacity: 0.38;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: opacity 0.15s ease, font-weight 0.15s ease, color 0.15s ease;
+}
+
+.chiwit-today__energy-word.is-selected {
+  font-weight: bold;
+  color: var(--coral);
+  opacity: 1;
+}
+
+.chiwit-today__symptoms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chiwit-today__symptom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 12px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--plum, #8A5470);
+}
+
+.chiwit-today__symptom-remove {
+  width: 28px;
+  min-height: 28px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.chiwit-today__symptom-add {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.chiwit-today__symptom-add input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0.5px dashed var(--border);
+  border-radius: 999px 0 0 999px;
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.chiwit-today__symptom-add button {
+  flex: 0 0 auto;
+  width: 44px;
+  min-height: 44px;
+  border: 0.5px dashed var(--border);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  color: var(--coral);
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+
+.chiwit-today__more-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 2px 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--coral);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  text-align: left;
+}
+
+.chiwit-today__more-toggle::after {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.chiwit-today__more-toggle[aria-expanded="true"]::after {
+  content: '-';
+}
+
+.chiwit-today__more-panel {
+  margin: 8px 0 20px;
+  padding: 16px 0 4px;
+  border-top: 0.5px solid var(--divider);
+  animation: drawerIn 180ms ease-out both;
+}
+
+.chiwit-today__more-panel .chiwit-today__lane {
+  margin-top: 14px;
+}
+
+/* Spirit lane — practices + gratitude */
+.chiwit-today__practices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chiwit-today__practice {
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--card, #FFFDF9);
+  padding: 8px 14px;
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--secondary);
+  transition: color 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+.chiwit-today__practice.is-done {
+  color: var(--ink);
+  border-color: var(--coral);
+  background: var(--card-warm, #FFF8F0);
+}
+
+.chiwit-today__gratitude {
+  display: block;
+  margin-top: 14px;
+}
+
+.chiwit-today__gratitude-label {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+
+.chiwit-today__gratitude-input {
+  width: 100%;
+  border: none;
+  border-bottom: 0.5px solid var(--divider);
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink);
+  padding: 6px 0;
+  outline: none;
+}
+
+.chiwit-today__gratitude-input:focus {
+  border-bottom-color: var(--coral);
+}
+
+/* Gentle evening prompt */
+.chiwit-today__evening-prompt {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+
+/* One kind question — opt-in, dismissible */
+.chiwit-today__kind-question {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--coral);
+  margin-bottom: 8px;
+}
+
+.chiwit-today__kind-question button {
+  min-height: 28px;
+  min-width: 28px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+/* Journal */
+.chiwit-today__journal {
+  margin-bottom: 16px;
+  border-bottom: 0.5px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.chiwit-today__journal-label {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+
+.chiwit-today__journal-input {
+  display: block;
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 44px;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.chiwit-today__journal-input::placeholder {
+  color: var(--muted);
+}
+
+.chiwit-today__journal-entries {
+  margin-bottom: 16px;
+}
+
+.chiwit-today__journal-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--secondary);
+  line-height: 1.65;
+  padding: 4px 0;
+  border-bottom: 0.5px solid var(--divider);
+}
+
+.chiwit-today__journal-text {
+  flex: 1;
+}
+
+.chiwit-today__journal-remove {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--garden-neutral);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  margin-top: 2px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 150ms, color 150ms;
+}
+
+.chiwit-today__journal-entry:hover .chiwit-today__journal-remove,
+.chiwit-today__journal-remove:focus-visible {
+  opacity: 1;
+}
+
+.chiwit-today__journal-remove:hover {
+  color: var(--coral);
+}
+
+/* Touch devices can't hover — keep the affordance discoverable */
+@media (hover: none) {
+  .chiwit-today__journal-remove {
+    opacity: 0.5;
+  }
+}
+
+/* Footer */
+.chiwit-today__footer {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--secondary);
+  text-align: center;
+  margin: 20px 0 16px;
+}
+
+/* Quiet links */
+.chiwit-today__links {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.chiwit-today__links--drawer {
+  justify-content: flex-start;
+  gap: 18px;
+  margin: 8px 0 10px;
+}
+
+.chiwit-today__context {
+  display: none;
+}
+
+.chiwit-today__context div {
+  display: grid;
+  gap: 5px;
+  padding: 18px 0;
+  border-top: 0.5px solid var(--divider);
+}
+
+.chiwit-today__context div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.chiwit-today__context-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chiwit-today__context strong {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+.chiwit-today__context span:not(.chiwit-today__context-kicker) {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chiwit-today__quiet-link {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--secondary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.chiwit-today__quiet-link:hover {
+  color: var(--coral);
+}
+
+/* ── Mindful moment sheet ───────────────────────────────────────────── */
+.chiwit-moment {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(247, 244, 239, 0.97);
+}
+
+.chiwit-moment__close {
+  position: absolute;
+  top: calc(22px + env(safe-area-inset-top));
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 40px;
+}
+
+.chiwit-moment__body {
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.chiwit-moment__eyebrow {
+  margin: 0 0 8px;
+  color: var(--tertiary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chiwit-moment__title {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.25;
+}
+
+.chiwit-moment__prompt {
+  min-height: 56px;
+  margin: 18px 0 22px;
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.chiwit-moment__primary {
+  min-width: 132px;
+  min-height: 44px;
+  border: 0.5px solid var(--coral);
+  border-radius: 999px;
+  color: var(--coral);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 44px;
+}
+
+.chiwit-breath-ring {
+  position: relative;
+  width: 178px;
+  height: 178px;
+  margin: 4px 0;
+}
+
+.chiwit-breath-ring__circle {
+  position: absolute;
+  inset: 26px;
+  border: 1px solid var(--coral);
+  border-radius: 50%;
+  background: var(--card-warm);
+  transform: scale(0.82);
+  transform-origin: center;
+}
+
+.chiwit-breath-ring.is-running .chiwit-breath-ring__circle {
+  animation: breathRing 7s ease-in-out infinite;
+}
+
+.chiwit-breath-ring__cue {
+  position: absolute;
+  left: 50%;
+  color: var(--tertiary);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  transform: translateX(-50%);
+}
+
+.chiwit-breath-ring__cue--in { top: 7px; }
+.chiwit-breath-ring__cue--hold { top: 50%; transform: translate(-50%, -50%); color: var(--coral); }
+.chiwit-breath-ring__cue--out { bottom: 7px; }
+
+/* ── Stem component ─────────────────────────────────────────────────── */
+.chiwit-stem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px auto;
+  position: relative;
+  width: 60px;
+}
+
+.chiwit-stem__stalk {
+  width: 1.5px;
+  min-height: 80px;
+  background: var(--coral);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chiwit-stem__leaf {
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  animation: leafIn 0.5s ease both;
+}
+
+.chiwit-stem__leaf--right {
+  background: var(--garden-coral-dark);
+  transform: rotate(-45deg);
+  right: -28px;
+  top: 10px;
+  border-radius: 2px;
+}
+
+.chiwit-stem__leaf--left {
+  background: var(--garden-coral-light);
+  transform: rotate(135deg);
+  left: -28px;
+  top: 35px;
+  border-radius: 2px;
+}
+
+.chiwit-stem__bloom {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin-top: 8px;
+}
+
+.chiwit-stem__lotus {
+  position: absolute;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  animation: bloomIn 0.8s ease both;
+}
+
+/* ── Lotus mark — reusable brand bloom (LotusMark) ─────────────────────
+   The coach presence: check-in header, coach guidance, weekly letter, and a
+   quiet bloom on step completion. Uses chiwit's own paper/coral language. */
+.chiwit-lotus {
+  display: block;
+  object-fit: contain;
+}
+.chiwit-lotus--bloom {
+  animation: bloomGentle 0.8s ease both;
+}
+@keyframes bloomGentle {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Garden screen ──────────────────────────────────────────────────── */
+.chiwit-garden__title {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: normal;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.chiwit-garden__subtitle {
+  font-size: 13px;
+  color: var(--secondary);
+  margin: 0 0 28px;
+}
+
+.chiwit-garden__rhythms-line {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--secondary);
+  margin: -16px 0 28px;
+}
+
+/* Arc */
+.chiwit-garden__arc-wrap {
+  margin-bottom: 28px;
+}
+
+.chiwit-garden__arc {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 116px;
+  padding-bottom: 4px;
+}
+
+.chiwit-garden__arc-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 116px;
+}
+
+.chiwit-garden__arc-day--empty {
+  justify-content: center;
+}
+
+.chiwit-garden__arc-bar {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  min-width: 4px;
+}
+
+.chiwit-garden__arc-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--garden-neutral);
+}
+
+.chiwit-garden__arc-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.chiwit-garden__arc-quiet {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.chiwit-garden__arc-hint {
+  margin: 18px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Observations */
+.chiwit-garden__observations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Legend */
+.chiwit-garden__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--secondary);
+  margin-top: 24px;
+}
+
+.chiwit-garden__legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chiwit-garden__legend-ramp {
+  width: 44px;
+  height: 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #B5472E, #CC6147, #E0935F, #E9A687, #E8B860);
+}
+
+/* ── Observation card ───────────────────────────────────────────────── */
+.chiwit-observation {
+  padding: 14px 16px;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.chiwit-observation__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.chiwit-observation__icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.chiwit-observation__text {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.chiwit-observation__dismiss {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.chiwit-observation__evidence {
+  font-size: 13px;
+  color: var(--secondary);
+  margin: 0 0 4px;
+  line-height: 1.5;
+}
+
+.chiwit-observation__microcopy {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Letter screen ──────────────────────────────────────────────────── */
+.chiwit-letter__title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: normal;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.chiwit-letter__subtitle {
+  font-size: 13px;
+  color: var(--secondary);
+  margin: 0 0 24px;
+}
+
+/* Mini arc */
+.chiwit-letter__arc {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 50px;
+  margin-bottom: 20px;
+}
+
+.chiwit-letter__arc-bar {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  min-width: 4px;
+}
+
+.chiwit-letter__arc-dot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--garden-neutral);
+  align-self: center;
+}
+
+/* Letter card */
+.chiwit-letter__card {
+  padding: 20px;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-card);
+  margin-bottom: 16px;
+}
+
+.chiwit-letter__body {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--dark-neutral);
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* Pills */
+.chiwit-letter__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chiwit-letter__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--secondary);
+  background: var(--card);
+}
+
+/* Lock meta */
+.chiwit-letter__lock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Empty state */
+.chiwit-letter__empty {
+  padding: 24px 0;
+}
+
+.chiwit-letter__empty p {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--secondary);
+  margin: 0 0 8px;
+}
+
+.chiwit-letter__empty-hint {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Archive */
+.chiwit-letter__archive {
+  margin-top: 24px;
+  border-top: 0.5px solid var(--divider);
+  padding-top: 20px;
+}
+
+.chiwit-letter__archive-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+}
+
+.chiwit-letter__archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chiwit-letter__archive-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chiwit-letter__archive-date {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.chiwit-letter__archive-pills {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Data screen ────────────────────────────────────────────────────── */
+.chiwit-data__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: normal;
+  color: var(--ink);
+  line-height: 1.35;
+  margin: 0 0 20px;
+  white-space: pre-line;
+}
+
+/* "What's stored" disclosure — keeps the dense inventory tucked away. */
+.chiwit-data__stored {
+  margin-bottom: 8px;
+}
+.chiwit-data__stored-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+}
+.chiwit-data__stored-summary::-webkit-details-marker { display: none; }
+.chiwit-data__stored-summary::after {
+  content: '+';
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 18px;
+  color: var(--muted);
+}
+.chiwit-data__stored[open] > .chiwit-data__stored-summary::after { content: '−'; }
+.chiwit-data__stored[open] > .chiwit-data__stored-summary { color: var(--coral); }
+
+.chiwit-data__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chiwit-data__legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.chiwit-data__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chiwit-data__items {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin-bottom: 24px;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.chiwit-data__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--divider);
+}
+
+.chiwit-data__item:last-child {
+  border-bottom: none;
+}
+
+.chiwit-data__item-label {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.chiwit-data__item-count {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chiwit-data__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  border: 0.5px solid currentColor;
+}
+
+.chiwit-data__badge--coral {
+  color: var(--coral);
+  background: rgba(168, 65, 54, 0.08);
+}
+
+.chiwit-data__badge--plum {
+  color: var(--plum);
+  background: rgba(138, 84, 112, 0.08);
+}
+
+.chiwit-data__badge--amber {
+  color: var(--amber);
+  background: rgba(154, 95, 48, 0.08);
+}
+
+.chiwit-data__export {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.chiwit-data__section-label {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chiwit-export-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chiwit-export-controls label {
+  display: grid;
+  gap: 5px;
+  color: var(--secondary);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chiwit-export-controls input[type='date'] {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.86rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chiwit-export-check {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.chiwit-export-check input {
+  all: revert;
+  accent-color: var(--coral);
+}
+
+.chiwit-export-preview {
+  max-height: 170px;
+  overflow: auto;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.chiwit-data__export-note {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 8px;
+}
+
+.chiwit-data__footer {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.6;
+  margin-top: 24px;
+}
+
+/* Opt-in AI reflection toggle */
+.chiwit-data__ai-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 0.5px solid var(--divider);
+  border-bottom: 0.5px solid var(--divider);
+  margin: 16px 0;
+}
+
+.chiwit-data__ai-copy { flex: 1; }
+
+.chiwit-data__ai-note {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+.chiwit-data__ai-switch {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--card, #FFFDF9);
+  color: var(--secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chiwit-data__ai-switch.is-on {
+  border-color: var(--coral);
+  color: var(--coral);
+  background: var(--card-warm, #FFF8F0);
+}
+
+/* Letter — opt-in AI discoverability offer */
+.chiwit-letter__ai-offer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--secondary);
+  margin: 8px 0 16px;
+}
+
+.chiwit-letter__ai-offer button {
+  min-height: 28px;
+  min-width: 28px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.chiwit-letter__body--loading {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Shared button styles ───────────────────────────────────────────── */
+.chiwit-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--coral);
+  color: var(--paper);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  width: 100%;
+}
+
+.chiwit-btn-primary:active {
+  background: var(--coral-pressed);
+}
+
+.chiwit-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: none;
+  color: var(--secondary);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.chiwit-btn-ghost:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+/* ── Sheet overlay (Voice / Tomorrow / YourWords) ───────────────────── */
+.chiwit-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: end center;
+  padding: 0.75rem;
+  background: rgba(28, 26, 23, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.chiwit-sheet {
+  position: relative;
+  width: min(540px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 20px 20px 8px 8px;
+  padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chiwit-sheet__close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 22px;
+  border-radius: 999px;
+  min-height: 0;
+}
+
+.chiwit-sheet__close:hover {
+  background: var(--divider);
+}
+
+/* ── Voice sheet ────────────────────────────────────────────────────── */
+.chiwit-voice__mic-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px solid var(--coral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.chiwit-voice__textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  background: var(--paper);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+}
+
+.chiwit-voice__textarea::placeholder {
+  color: var(--muted);
+}
+
+.chiwit-voice__results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chiwit-voice__heard {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.chiwit-voice__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chiwit-voice__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+}
+
+.chiwit-voice__check {
+  width: 24px;
+  height: 24px;
+  border: 0.5px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--muted);
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.chiwit-voice__check.is-checked {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--paper);
+}
+
+.chiwit-voice__item-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.chiwit-voice__item-phrase {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.chiwit-voice__item-detail {
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.chiwit-voice__mood-change {
+  font-size: 11px;
+  color: var(--coral);
+  border: 0.5px solid var(--coral);
+  border-radius: 999px;
+  padding: 2px 8px;
+  min-height: 0;
+}
+
+.chiwit-voice__footer {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+
+.chiwit-voice__nothing {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Tomorrow sheet ─────────────────────────────────────────────────── */
+.chiwit-tomorrow__title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0;
+}
+
+.chiwit-tomorrow__mood-line,
+.chiwit-tomorrow__walk-line,
+.chiwit-tomorrow__words-line {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+
+.chiwit-tomorrow__intention-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.chiwit-tomorrow__options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chiwit-tomorrow__option {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--muted);
+  /* Quiet but clearly tappable — 0.35 read as disabled. */
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+  text-align: left;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.chiwit-tomorrow__option.is-selected {
+  font-weight: bold;
+  color: var(--coral);
+  opacity: 1;
+}
+
+.chiwit-tomorrow__hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.chiwit-tomorrow__nav {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  border-top: 0.5px solid var(--divider);
+  padding-top: 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.chiwit-tomorrow__nav button {
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.chiwit-tomorrow__nav button:hover {
+  color: var(--coral);
+}
+
+.chiwit-tomorrow__nav-active {
+  font-weight: bold;
+  color: var(--ink);
+}
+
+/* ── YourWords sheet ────────────────────────────────────────────────── */
+.chiwit-yourwords__title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: normal;
+  color: var(--ink);
+  margin: 0;
+}
+
+.chiwit-yourwords__subtitle {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.chiwit-yourwords__category {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chiwit-yourwords__cat-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.chiwit-yourwords__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chiwit-yourwords__word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--muted);
+  padding: 6px 14px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  min-height: 0;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.chiwit-yourwords__word.is-adopted {
+  color: var(--coral);
+  border-color: var(--coral);
+  font-style: normal;
+}
+
+.chiwit-yourwords__add {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 0.5px solid var(--divider);
+}
+
+.chiwit-yourwords__input {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink);
+  background: none;
+  border-bottom: 0.5px solid var(--border);
+  padding: 4px 0;
+  outline: none;
+}
+
+.chiwit-yourwords__input::placeholder {
+  color: var(--muted);
+}
+
+.chiwit-yourwords__footer {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ───────────────────────────────────────────────────────────────────── *
+ * Showcase-kit-v2 — Chiwit skin (warm paper palette)                    *
+ * Selectors live in the kit; we paint them in Chiwit's voice (coral on  *
+ * warm paper, Georgia for titles, no shadows, 0.5px borders).           *
+ * ─────────────────────────────────────────────────────────────────────── */
+
+/* ── Onboarding ──────────────────────────────────────────────────── */
+.shippie-onboarding {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(28, 26, 23, 0.38);
+  backdrop-filter: blur(10px);
+  animation: shippie-onboarding-fade 220ms ease both;
+}
+@keyframes shippie-onboarding-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.shippie-onboarding__surface {
+  width: min(520px, 100%);
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem 1.6rem 1.4rem;
+}
+.shippie-onboarding__progress {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.shippie-onboarding__dot {
+  display: block;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--divider);
+}
+.shippie-onboarding__dot.is-current {
+  background: var(--coral);
+}
+.shippie-onboarding__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: clamp(1.4rem, 4vw, 1.85rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.shippie-onboarding__body {
+  font-family: var(--font-sans);
+  color: var(--secondary);
+  line-height: 1.5;
+  font-size: 1rem;
+  margin-bottom: 1.4rem;
+}
+.shippie-onboarding__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.shippie-onboarding__skip {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.shippie-onboarding__skip:hover {
+  color: var(--secondary);
+}
+.shippie-onboarding__next {
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  border: 0.5px solid var(--coral);
+  color: var(--coral);
+  font-weight: 600;
+}
+
+/* ── Intent toast ────────────────────────────────────────────────── */
+.shippie-intent-toast {
+  position: fixed;
+  z-index: 90;
+  inset-inline: 0.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-left: 3px solid var(--coral);
+  border-radius: 10px;
+  cursor: pointer;
+  animation: shippie-intent-toast-in 240ms ease both;
+}
+.shippie-intent-toast--top    { top: max(0.75rem, env(safe-area-inset-top)); }
+.shippie-intent-toast--bottom { bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+@media (min-width: 561px) {
+  .shippie-intent-toast {
+    inset-inline: auto;
+    right: 1rem;
+    width: min(420px, 100% - 2rem);
+  }
+}
+@keyframes shippie-intent-toast-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.shippie-intent-toast__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--divider);
+  font-size: 1.15rem;
+}
+.shippie-intent-toast__text {
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.shippie-intent-toast__text strong {
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.shippie-intent-toast__text span {
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.shippie-intent-toast__close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shippie-intent-toast__close:hover {
+  background: var(--divider);
+  color: var(--ink);
+}
+
+/* ── Empty state ─────────────────────────────────────────────────── */
+.shippie-empty-state {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.4rem 1.2rem;
+  background: var(--card);
+  border: 0.5px dashed var(--border);
+  border-radius: 10px;
+  text-align: left;
+}
+.shippie-empty-state__eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.shippie-empty-state__headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.shippie-empty-state__headline em {
+  font-style: italic;
+  color: var(--coral);
+}
+.shippie-empty-state__body {
+  margin: 0;
+  color: var(--secondary);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+.shippie-empty-state__cta {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 0.5px solid var(--coral);
+  color: var(--coral);
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── QR share sheet ──────────────────────────────────────────────── */
+.shippie-qr-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: end center;
+  padding: 0.75rem;
+  background: rgba(28, 26, 23, 0.38);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 561px) {
+  .shippie-qr-sheet { place-items: center; }
+}
+.shippie-qr-sheet__surface {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 1.4rem 1.3rem 1.2rem;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 14px 14px 6px 6px;
+  display: grid;
+  gap: 0.8rem;
+}
+.shippie-qr-sheet__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+.shippie-qr-sheet__body {
+  margin: 0;
+  color: var(--secondary);
+  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+.shippie-qr-sheet__qr {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: white;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+}
+.shippie-qr-sheet__qr svg {
+  width: 100%;
+  height: auto;
+  max-width: 280px;
+}
+.shippie-qr-sheet__url {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  background: var(--divider);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  color: var(--secondary);
+  word-break: break-all;
+  line-height: 1.35;
+}
+.shippie-qr-sheet__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.shippie-qr-sheet__actions button {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 0.5px solid var(--border);
+  background: var(--card);
+  color: var(--secondary);
+  font-weight: 600;
+}
+.shippie-qr-sheet__actions button.primary {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--paper);
+}
+.shippie-qr-sheet__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shippie-qr-sheet__close:hover {
+  background: var(--divider);
+  color: var(--ink);
+}
+
+.wipe-confirm-sheet {
+  border-color: rgba(134, 53, 42, 0.22);
+}
+
+.wipe-confirm-sheet__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.wipe-confirm-sheet__stats span {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem;
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--divider);
+}
+
+.wipe-confirm-sheet__stats strong {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: normal;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.wipe-confirm-sheet__stats small {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Quiet bridge from the Garden back to Today (keeps the prose tone). */
+.chiwit-garden__bridge {
+  align-self: flex-start;
+  margin-top: 28px;
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--coral);
+  cursor: pointer;
+}
+.chiwit-garden__bridge:hover { color: var(--coral-pressed); }
+
+@media (min-width: 900px) {
+  .chiwit-today {
+    display: grid;
+    grid-template-columns: minmax(360px, 520px) minmax(240px, 330px);
+    align-items: start;
+    justify-content: space-between;
+    gap: 80px;
+    padding-right: max(72px, 8vw);
+  }
+
+  .chiwit-today__main {
+    max-width: none;
+  }
+
+  .chiwit-today__context {
+    display: grid;
+    gap: 0;
+    margin-top: 8px;
+    padding-top: 2px;
+  }
+
+  .chiwit-data,
+  .chiwit-letter,
+  .chiwit-garden {
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  /* Data: inventory on the left, export + backup on the right. */
+  .chiwit-data__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* Cluster the nav into a centred band instead of spreading it wide. */
+  .chiwit-nav {
+    justify-content: center;
+    gap: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chiwit-breath-ring.is-running .chiwit-breath-ring__circle,
+  .chiwit-stem__leaf,
+  .chiwit-stem__lotus,
+  .chiwit-lotus--bloom {
+    animation: none;
+  }
+}
+
+/* ── Path — the growth-coach spine ──────────────────────────────────────
+   Warm paper, serif voice, 0.5px borders, no shadows. Each card and the
+   grow-picker accent off --guide-accent (life=coral, craft=amber, spirit=
+   plum), set inline per guide; falls back to coral. */
+.chiwit-path {
+  --guide-accent: var(--coral);
+}
+
+.chiwit-path__main {
+  max-width: 540px;
+}
+
+.chiwit-path__greeting {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.chiwit-path__title {
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.chiwit-path__intro {
+  max-width: 440px;
+  margin: 0 0 26px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+
+/* Coaching line — the guide's voice for today. */
+.chiwit-path__guidance {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 30px;
+  padding-left: 16px;
+  border-left: 2px solid var(--coral);
+}
+
+.chiwit-path__guidance.is-ai {
+  border-left-color: var(--plum);
+}
+
+/* Path cards */
+.chiwit-path__cards {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.chiwit-path__card {
+  border: 0.5px solid var(--border);
+  border-left: 3px solid var(--guide-accent);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  padding: 20px 20px 16px;
+}
+
+.chiwit-path__card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 16px;
+}
+
+.chiwit-path__guide-name {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--guide-accent);
+  font-weight: 600;
+}
+
+.chiwit-path__aspiration {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* The hero step — a single small action with a satisfying check. */
+.chiwit-path__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 4px 0 14px;
+}
+
+.chiwit-path__check {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--guide-accent);
+  transition: transform 0.15s ease, background 0.15s ease;
+  margin-top: -3px;
+}
+
+.chiwit-path__check:active {
+  transform: scale(0.92);
+}
+
+.chiwit-path__step.is-done .chiwit-path__check {
+  background: var(--guide-accent);
+  color: var(--card);
+}
+
+.chiwit-path__step-text {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 7px 0 0;
+}
+
+.chiwit-path__step.is-done .chiwit-path__step-text {
+  color: var(--secondary);
+}
+
+.chiwit-path__step.is-skipped .chiwit-path__step-text {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.chiwit-path__card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--divider);
+  flex-wrap: wrap;
+}
+
+.chiwit-path__streak {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.chiwit-path__card-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.chiwit-path__quiet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--secondary);
+  padding: 6px 2px;
+  min-height: 32px;
+}
+
+.chiwit-path__quiet:active { color: var(--coral); }
+.chiwit-path__quiet--remove { color: var(--muted); }
+
+/* Add-another + check-in actions */
+.chiwit-path__add {
+  display: block;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--secondary);
+  padding: 12px 0;
+  margin-bottom: 8px;
+}
+.chiwit-path__add:active { color: var(--coral); }
+
+.chiwit-path__add-panel {
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-warm);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.chiwit-path__checkin {
+  display: block;
+  width: fit-content;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--card);
+  background: var(--coral);
+  border-radius: 999px;
+  padding: 13px 22px;
+  margin-top: 6px;
+  min-height: 44px;
+}
+.chiwit-path__checkin:active { background: var(--coral-pressed); }
+
+/* Context aside (desktop) — mirrors Today's. */
+.chiwit-path__context { display: none; }
+.chiwit-path__context div {
+  display: grid;
+  gap: 5px;
+  padding: 18px 0;
+  border-top: 0.5px solid var(--divider);
+}
+.chiwit-path__context div:first-child { border-top: 0; padding-top: 0; }
+.chiwit-path__context-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.chiwit-path__context strong {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.35;
+}
+.chiwit-path__context span:not(.chiwit-path__context-kicker) {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ── Grow picker — declare a growth area ────────────────────────────────── */
+.chiwit-grow { --guide-accent: var(--coral); }
+
+.chiwit-grow__prompt {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.chiwit-grow__guides {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.chiwit-grow__guide {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  border: 0.5px solid var(--border);
+  border-left: 3px solid var(--guide-accent);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  padding: 14px 16px;
+  transition: background 0.15s ease;
+}
+
+.chiwit-grow__guide.is-chosen {
+  background: var(--card-warm);
+  border-color: var(--guide-accent);
+}
+
+.chiwit-grow__guide-name {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--guide-accent);
+}
+
+.chiwit-grow__guide-tagline {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.chiwit-grow__aspiration {
+  animation: drawerIn 0.2s ease;
+  margin-bottom: 8px;
+}
+
+.chiwit-grow__sub {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 4px 0 10px;
+}
+
+.chiwit-grow__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chiwit-grow__chip {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--secondary);
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 36px;
+  transition: all 0.15s ease;
+}
+
+.chiwit-grow__chip.is-active {
+  color: var(--card);
+  background: var(--guide-accent);
+  border-color: var(--guide-accent);
+}
+
+.chiwit-grow__form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.chiwit-grow__input {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink);
+  border-bottom: 0.5px solid var(--border);
+  padding: 10px 2px;
+}
+.chiwit-grow__input::placeholder { color: var(--muted); }
+
+.chiwit-grow__begin {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--card);
+  background: var(--guide-accent);
+  border-radius: 999px;
+  padding: 0 20px;
+  min-height: 44px;
+}
+.chiwit-grow__begin:disabled { opacity: 0.4; cursor: default; }
+
+.chiwit-grow__cancel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  padding: 10px 0;
+}
+
+/* Desktop two-column, matching Today. */
+@media (min-width: 900px) {
+  .chiwit-path {
+    display: grid;
+    grid-template-columns: minmax(360px, 540px) minmax(240px, 330px);
+    align-items: start;
+    justify-content: space-between;
+    gap: 80px;
+    padding-right: max(72px, 8vw);
+  }
+  .chiwit-path--onboard { display: block; }
+  .chiwit-path__main { max-width: none; }
+  .chiwit-path__context {
+    display: grid;
+    gap: 0;
+    margin-top: 8px;
+    padding-top: 2px;
+  }
+}
+
+/* ── Coach persona picker (onboarding) ──────────────────────────────────── */
+.chiwit-persona__prompt {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink);
+  margin: 4px 0 14px;
+}
+.chiwit-persona__list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.chiwit-persona__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  border: 0.5px solid var(--border);
+  border-left: 3px solid var(--muted);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  padding: 14px 16px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.chiwit-persona__card.is-chosen {
+  background: var(--card-warm);
+  border-left-color: var(--coral);
+}
+.chiwit-persona__name {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--coral);
+}
+.chiwit-persona__blurb {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+.chiwit-persona__sample {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ── Daily mood check-in on the Path ────────────────────────────────────── */
+.chiwit-path__mood {
+  margin: 0 0 26px;
+  padding: 0 0 22px;
+  border-bottom: 0.5px solid var(--divider);
+}
+.chiwit-path__mood-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.chiwit-path__mood-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.6;
+}
+.chiwit-path__mood-word {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--ink);
+  opacity: 0.4;
+  padding: 2px 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.chiwit-path__mood-word:hover { opacity: 0.7; }
+.chiwit-path__mood-word.is-selected {
+  opacity: 1;
+  color: var(--coral);
+  font-weight: bold;
+}
+.chiwit-path__mood-mirror {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  border: 1px solid var(--divider);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.48);
+  color: var(--ink);
+  padding: 12px 14px;
+  text-align: left;
+}
+.chiwit-path__mood-mirror strong {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 600;
+}
+.chiwit-path__mood-mirror span {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ── Check-in deepens ───────────────────────────────────────────────────── */
+/* Collapsed, optional sections below the mood check-in.                    */
+
+.chiwit-deepens {
+  margin: 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.chiwit-deepen {
+  border-top: 0.5px solid var(--divider);
+}
+
+.chiwit-deepen:last-child {
+  border-bottom: 0.5px solid var(--divider);
+}
+
+.chiwit-deepen__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.chiwit-deepen__toggle.is-open .chiwit-deepen__label {
+  color: var(--coral);
+}
+
+.chiwit-deepen__label {
+  font-style: italic;
+  transition: color 0.15s ease;
+}
+
+/* Collapsed-state summary: shows what's already saved, sits before the caret. */
+.chiwit-deepen__summary {
+  margin-left: auto;
+  margin-right: 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-style: normal;
+  color: var(--tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+
+.chiwit-deepen__caret {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.chiwit-deepen__toggle.is-open .chiwit-deepen__caret {
+  color: var(--coral);
+}
+
+.chiwit-deepen__panel {
+  padding: 0 0 20px;
+  animation: chiwit-slide-in 0.18s ease;
+}
+
+.chiwit-deepen__persona-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+@keyframes chiwit-slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Coach moment ───────────────────────────────────────────────────────── */
+/* Shown post-mood. Guidance line + embedded path step.                      */
+
+.chiwit-coach-moment {
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 0.5px solid var(--divider);
+}
+
+.chiwit-coach-moment__guidance {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink);
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.chiwit-coach-moment__step {
+  padding: 14px 16px;
+  border: 0.5px solid var(--border);
+  border-left: 3px solid var(--guide-accent, var(--coral));
+  border-radius: var(--radius-card);
+  background: var(--card);
+  margin-bottom: 4px;
+}
+
+.chiwit-coach-moment__step.is-done {
+  border-left-color: var(--muted);
+  opacity: 0.65;
+}
+
+.chiwit-coach-moment__step.is-skipped {
+  opacity: 0.5;
+}
+
+.chiwit-coach-moment__step-guide {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--guide-accent, var(--coral));
+  margin-bottom: 6px;
+}
+
+.chiwit-coach-moment__step-text {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.chiwit-coach-moment__step-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.chiwit-coach-moment__step-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 5px 12px;
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.chiwit-coach-moment__step-btn--done.is-active,
+.chiwit-coach-moment__step-btn--done:hover {
+  color: var(--coral);
+  border-color: var(--coral);
+  background: rgba(168,65,54,0.06);
+}
+
+.chiwit-coach-moment__no-path {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.chiwit-coach-moment__path-link {
+  color: var(--coral);
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: rgba(168,65,54,0.4);
+}
+
+/* Coach presence — lotus beside the guidance line */
+.chiwit-coach-moment__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.chiwit-coach-moment__lotus {
+  flex: none;
+  margin-top: 3px;
+  opacity: 0.85;
+}
+.chiwit-coach-moment__header .chiwit-coach-moment__guidance {
+  flex: 1 1 auto;
+}
+
+/* Gentle bloom when a step is marked done */
+.chiwit-coach-moment__bloom {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* No-focus action — one gentle, persisting offer */
+.chiwit-coach-moment__offer {
+  margin-top: 2px;
+}
+.chiwit-coach-moment__action {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--coral);
+  padding: 6px 14px;
+  border: 0.5px solid var(--coral);
+  border-radius: 20px;
+  background: rgba(168,65,54,0.04);
+  transition: background 0.15s ease;
+}
+.chiwit-coach-moment__action:hover {
+  background: rgba(168,65,54,0.08);
+}
+.chiwit-coach-moment__note {
+  margin-bottom: 8px;
+}
+.chiwit-coach-moment__note-input {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.chiwit-coach-moment__note-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.chiwit-coach-moment__noted {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+/* ── Check-in mood wrapper ──────────────────────────────────────────────── */
+.chiwit-checkin-mood {
+  margin: 0;
+}
+.chiwit-checkin-mood__header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.chiwit-checkin-mood__lotus {
+  flex: none;
+  opacity: 0.8;
+}
+.chiwit-checkin-mood__header .chiwit-today__plain-intro {
+  margin: 0;
+}
+
+/* ── Letter header — lotus beside the title ─────────────────────────────── */
+.chiwit-letter__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chiwit-letter__head .chiwit-letter__title {
+  margin: 0;
+}
+.chiwit-letter__lotus {
+  flex: none;
+  opacity: 0.85;
+}
+
+/* ── Today quiet settings surface (data & export) ───────────────────────── */
+.chiwit-today__settings-link {
+  display: inline-block;
+  margin: 16px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--divider);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+.chiwit-today__settings-link:hover {
+  color: var(--coral);
+}
+
+/* ── Today footer persona line ──────────────────────────────────────────── */
+.chiwit-today__footer-persona {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* ── Garden patterns micro-copy ─────────────────────────────────────────── */
+.chiwit-garden__patterns-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 10px 0 18px;
+  line-height: 1.55;
+}

@@ -1,0 +1,184 @@
+{
+  "lastSeason": {
+    "label": "Premier League · 2025/26 · Champions",
+    "row": {
+      "p": 38,
+      "w": 26,
+      "d": 7,
+      "l": 5,
+      "pts": 85
+    },
+    "headline": "First since 2004. The wait is over.",
+    "headlineStats": [
+      {
+        "v": "85",
+        "l": "Pts"
+      },
+      {
+        "v": "71",
+        "l": "Goals"
+      },
+      {
+        "v": "19",
+        "l": "Clean Sheets"
+      },
+      {
+        "v": "+44",
+        "l": "Goal Difference"
+      }
+    ],
+    "last10": [],
+    "keyMetrics": [
+      {
+        "l": "Record",
+        "v": "26-7-5",
+        "s": "Premier League"
+      },
+      {
+        "l": "Goals For",
+        "v": "71",
+        "s": "Final table"
+      },
+      {
+        "l": "Goals Against",
+        "v": "27",
+        "s": "Final table"
+      },
+      {
+        "l": "Clean Sheets",
+        "v": "19",
+        "s": "Raya Golden Glove"
+      }
+    ],
+    "scorers": {
+      "goals": [
+        {
+          "n": "Gyökeres",
+          "v": 14
+        },
+        {
+          "n": "Saka",
+          "v": 7
+        },
+        {
+          "n": "Eze",
+          "v": 7
+        },
+        {
+          "n": "Trossard",
+          "v": 6
+        }
+      ],
+      "assists": []
+    },
+    "results": []
+  },
+  "trophies": [
+    {
+      "year": "1989",
+      "title": "Division One Champions",
+      "note": "Thomas. One minute to go. Anfield.",
+      "gold": true
+    },
+    {
+      "year": "1991",
+      "title": "Division One Champions",
+      "note": "Lost only once. The forgotten title.",
+      "gold": false
+    },
+    {
+      "year": "1998",
+      "title": "The Double",
+      "note": "Wenger's first. Vieira, Bergkamp, Overmars.",
+      "gold": true
+    },
+    {
+      "year": "2002",
+      "title": "The Double",
+      "note": "The most complete side before the Invincibles.",
+      "gold": true
+    },
+    {
+      "year": "2004",
+      "title": "Premier League Unbeaten",
+      "note": "26W 12D 0L. The Invincibles. Never been done.",
+      "gold": true
+    },
+    {
+      "year": "2014",
+      "title": "FA Cup",
+      "note": "The drought ends. 3–2 vs Hull. Extra time.",
+      "gold": false
+    },
+    {
+      "year": "2020",
+      "title": "FA Cup",
+      "note": "The Arteta era begins. Chelsea 2–1.",
+      "gold": false
+    },
+    {
+      "year": "2026",
+      "title": "Premier League Champions",
+      "note": "First since 2004. The title is home.",
+      "gold": true
+    }
+  ],
+  "thisDay": {
+    "04-25": {
+      "year": "2004",
+      "text": "Champions at White Hart Lane. A 2–2 draw seals the title with games to spare — the Invincibles on their way to going unbeaten across all 38. Henry. Bergkamp. Vieira. Football had never seen anything like it.",
+      "entryId": "trophy:pl-2003-04"
+    },
+    "05-08": {
+      "year": "1971",
+      "text": "Charlie George lies flat on the Wembley turf. His extra-time winner against Liverpool seals the first League and Cup Double in the club's history.",
+      "entryId": "person:charlie-george"
+    },
+    "07-01": {
+      "year": "2011",
+      "text": "Gervinho becomes the first signing of a rebuilding summer. The Emirates project enters its hardest decade."
+    },
+    "08-25": {
+      "year": "2004",
+      "text": "The unbeaten run reaches a record 43 league games with a 3–0 win over Blackburn — bettering Nottingham Forest's mark of 42 that had stood since the 1970s.",
+      "entryId": "trophy:pl-2003-04"
+    },
+    "08-22": {
+      "year": "1886",
+      "text": "Dial Square FC is founded by munitions workers in Woolwich. Fifteen men, one football, and the start of everything."
+    },
+    "05-03": {
+      "year": "1998",
+      "text": "Tony Adams strides out of defence and Steve Bould lifts the pass over the top. THAT goal against Everton, the title sealed at Highbury."
+    },
+    "10-04": {
+      "year": "2009",
+      "text": "Fabregas dismantles Blackburn 6–2 with a hat-trick of assists. Peak pass-them-to-death era."
+    },
+    "11-01": {
+      "year": "2003",
+      "text": "Rooney ends the 49. Old Trafford, a penalty that wasn't, and the ugliest pizza in football history follows in the tunnel."
+    },
+    "12-26": {
+      "year": "1963",
+      "text": "A 6–1 Boxing Day win over Sheffield United in front of a frozen Highbury. The fixture computer has loved Boxing Day ever since."
+    },
+    "02-01": {
+      "year": "2011",
+      "text": "Wenger's 1,000th game in charge approaches as Arsenal put four past Everton. Longevity nobody will repeat."
+    },
+    "03-08": {
+      "year": "2006",
+      "text": "Henry scores at the Bernabéu and Arsenal knock out Real Madrid en route to the Paris final. The away end never sat down."
+    },
+    "04-26": {
+      "year": "2026",
+      "text": "Two-nil at the Etihad. The first league win there in over a decade, and the day the title race tilted for good."
+    },
+    "05-24": {
+      "year": "2026",
+      "text": "Final-day celebrations after Crystal Palace: Arsenal champions again, first since 2004. The Arteta project, complete.",
+      "entryId": "trophy:pl-2025-26"
+    }
+  }
+}

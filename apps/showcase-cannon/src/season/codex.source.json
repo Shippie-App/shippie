@@ -1,0 +1,3342 @@
+{
+  "entries": [
+    {
+      "id": "trophy:div1-1988-89",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "Anfield '89",
+      "subtitle": "Division One 1988/89",
+      "hero": {
+        "stat": "0-2",
+        "label": "Result at Anfield"
+      },
+      "lede": "Few title finishes in English football have matched the drama of 26 May 1989, when Arsenal travelled to Anfield needing to win by two clear goals to take the championship from Liverpool's grasp. Michael Thomas settled it in the dying seconds, and a long wait for the league was over.",
+      "chapters": [
+        {
+          "title": "Two goals or nothing",
+          "text": "The equation was brutal in its simplicity. Arsenal had to beat the reigning champions Liverpool by two clear goals at Anfield, where Liverpool had not lost by such a margin all season. George Graham's side, drilled, disciplined and fearless, took an early second-half lead through Alan Smith. As the clock ran down, the title still belonged to Liverpool on the night's arithmetic. Then, deep into stoppage time, Michael Thomas surged through the middle, took a touch and slid the ball past Bruce Grobbelaar. The final score was 0-2, and the championship had swung to North London.",
+          "claim": "c1"
+        },
+        {
+          "title": "Decided on goals scored",
+          "text": "Arsenal and Liverpool finished the season level on points and on goal difference, leaving the title to be decided by goals scored. Arsenal had found the net more often across the campaign, and so the trophy was theirs by the narrowest measure the table could offer. It was the club's first league title since 1971, the reward for George Graham's relentless rebuilding and a back line marshalled by a young Tony Adams. The night entered folklore, immortalised later in print and on screen as the most dramatic conclusion to any English league season.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1989",
+          "event": "Arsenal go to Anfield needing to win by two goals",
+          "claim": "c1"
+        },
+        {
+          "year": "1989",
+          "event": "Alan Smith heads Arsenal in front early in the second half",
+          "claim": "c1"
+        },
+        {
+          "year": "1989",
+          "event": "Michael Thomas scores in stoppage time for 0-2",
+          "claim": "c1"
+        },
+        {
+          "year": "1989",
+          "event": "Title decided on goals scored, level on points and goal difference",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "George Graham",
+          "claim": "c2"
+        },
+        {
+          "label": "Decider",
+          "value": "Michael Thomas, stoppage time",
+          "claim": "c1"
+        },
+        {
+          "label": "Final score",
+          "value": "0-2 at Anfield",
+          "claim": "c1"
+        }
+      ],
+      "links": [
+        {
+          "id": "season:1988-89",
+          "label": "1988/89"
+        },
+        {
+          "id": "person:tony-adams",
+          "label": "Tony Adams"
+        }
+      ],
+      "tags": [
+        "anfield-89",
+        "graham",
+        "michael-thomas"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "On 26 May 1989 Arsenal beat Liverpool 0-2 at Anfield, with Alan Smith scoring in the second half and Michael Thomas scoring in stoppage time.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal won the Division One 1988/89 title in 1989 under George Graham, level with Liverpool on points and goal difference but ahead on goals scored; it was their first league title since 1971.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:div1-1990-91",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "Champions, Once Beaten",
+      "subtitle": "Division One 1990/91",
+      "hero": {
+        "stat": "1",
+        "label": "League defeats"
+      },
+      "lede": "Two years on from Anfield, George Graham's Arsenal returned to the summit with a season of remarkable resilience, losing only one league game all campaign and reclaiming the Division One title despite a points deduction that might have undone a lesser side.",
+      "chapters": [
+        {
+          "title": "Beaten only once",
+          "text": "Arsenal's 1990/91 championship was built on a foundation of almost impregnable defence. Across the entire Division One season the club lost just one league match, the meanness of George Graham's back four becoming the defining feature of the campaign. David Seaman, signed that summer, kept goal behind Tony Adams and his fellow defenders, and the goals against column stayed reassuringly low week after week. Where the Anfield title had been won on the final night, this one was a steady accumulation, a side that simply refused to be beaten and ground out the points that mattered.",
+          "claim": "c1"
+        },
+        {
+          "title": "Two points docked, title kept",
+          "text": "The season was not without controversy. After a confrontation at Old Trafford, the Football Association deducted Arsenal two points, a punishment that in a tighter campaign could have cost them everything. Instead, the margin Graham's side built was wide enough to absorb the blow. They finished clear at the top, champions for the second time in three seasons, and confirmed the early 1990s as a period of genuine dominance for the club. It was Graham's second league title as Arsenal manager and the platform for the European success that would soon follow.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1990",
+          "event": "David Seaman signs to keep goal for the campaign",
+          "claim": "c1"
+        },
+        {
+          "year": "1991",
+          "event": "Arsenal lose only one league game all season",
+          "claim": "c1"
+        },
+        {
+          "year": "1991",
+          "event": "Football Association deducts Arsenal two points",
+          "claim": "c2"
+        },
+        {
+          "year": "1991",
+          "event": "Arsenal crowned champions for the second time in three seasons",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "George Graham",
+          "claim": "c2"
+        },
+        {
+          "label": "League defeats",
+          "value": "1",
+          "claim": "c1"
+        },
+        {
+          "label": "Points deducted",
+          "value": "2",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "season:1990-91",
+          "label": "1990/91"
+        },
+        {
+          "id": "person:david-seaman",
+          "label": "David Seaman"
+        }
+      ],
+      "tags": [
+        "graham",
+        "defence",
+        "champions"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal lost only 1 (one) league game during the 1990/91 Division One season, with David Seaman signed that summer to keep goal.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal won the 1991 Division One title under George Graham despite the Football Association deducting 2 (two) points after an on-field confrontation; it was their second championship in three seasons.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:double-1997-98",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "Wenger's First Double",
+      "subtitle": "The Double 1997/98",
+      "hero": {
+        "stat": "2",
+        "label": "Trophies"
+      },
+      "lede": "In his first full season in English football, Arsène Wenger transformed Arsenal and delivered a League and FA Cup Double, beating Newcastle United 2-0 at Wembley to complete the set and announce a new era at Highbury.",
+      "chapters": [
+        {
+          "title": "A new way of playing",
+          "text": "Arsène Wenger had arrived in late 1996 with ideas about diet, training and recovery that were new to English football. In 1997/98, his first full season, those ideas bore fruit. He blended the seasoned defence inherited from the George Graham years, with Tony Adams a commanding captain, and the flair of Dennis Bergkamp and the energy of Patrick Vieira in midfield. Arsenal overhauled Manchester United in the run-in, a sustained surge of form carrying them to the summit. The League title was the first half of a famous Double and the beginning of one of the great managerial reigns in the English game.",
+          "claim": "c1"
+        },
+        {
+          "title": "Wembley, and the set complete",
+          "text": "To seal the Double, Arsenal met Newcastle United in the FA Cup final at Wembley. Marc Overmars and Nicolas Anelka scored the goals in a 2-0 victory, completing only the second Double in the club's history and Wenger's first major honours in England. Dennis Bergkamp's vision and Patrick Vieira's drive had run through both competitions, and the partnership between Wenger's continental methods and Arsenal's defensive backbone proved irresistible. It was a triumph that reshaped expectations at the club and set the standard for the years that followed.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1996",
+          "event": "Arsène Wenger arrives as Arsenal manager",
+          "claim": "c1"
+        },
+        {
+          "year": "1998",
+          "event": "Arsenal overhaul Manchester United to win the league",
+          "claim": "c1"
+        },
+        {
+          "year": "1998",
+          "event": "Arsenal beat Newcastle United 2-0 in the FA Cup final",
+          "claim": "c2"
+        },
+        {
+          "year": "1998",
+          "event": "Wenger completes his first Double in England",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "FA Cup final",
+          "value": "2-0 v Newcastle United",
+          "claim": "c2"
+        },
+        {
+          "label": "Scorers",
+          "value": "Overmars, Anelka",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "season:1997-98",
+          "label": "1997/98"
+        },
+        {
+          "id": "person:dennis-bergkamp",
+          "label": "Dennis Bergkamp"
+        },
+        {
+          "id": "person:patrick-vieira",
+          "label": "Patrick Vieira"
+        }
+      ],
+      "tags": [
+        "wenger",
+        "double",
+        "highbury"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "In 1997/98, Arsène Wenger's first full season, Arsenal won the Premier League by overhauling Manchester United in the run-in, having arrived as manager in 1996.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal completed the 1998 Double by beating Newcastle United 2-0 in the FA Cup final, with goals from Marc Overmars and Nicolas Anelka.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:double-2001-02",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "Sealed at Old Trafford",
+      "subtitle": "The Double 2001/02",
+      "hero": {
+        "stat": "2",
+        "label": "Trophies"
+      },
+      "lede": "Arsène Wenger's second Double was confirmed in the most pointed of settings, as Arsenal won the league title at Old Trafford against their great rivals Manchester United, having already lifted the FA Cup days earlier.",
+      "chapters": [
+        {
+          "title": "A team in full flow",
+          "text": "The 2001/02 Arsenal were a side brimming with attacking talent and steel. Thierry Henry led the line, Robert Pires supplied the artistry until injury, and Patrick Vieira drove the team from midfield, with Sol Campbell and Ashley Cole anchoring a renewed defence. Arsenal scored in every league game that season and won their final run of matches to overhaul the chasing pack. It was football of pace and conviction, a team that attacked relentlessly and defended with discipline, carrying Wenger's principles to a second championship in five seasons.",
+          "claim": "c1"
+        },
+        {
+          "title": "Wembley first, then enemy territory",
+          "text": "Arsenal lifted the FA Cup first, beating Chelsea 2-0 with goals from Ray Parlour and Freddie Ljungberg. Days later they travelled to Old Trafford and won 1-0 through Sylvain Wiltord, sealing the league title on the home turf of Manchester United. To clinch a championship in such a place gave the achievement an extra edge, and completed the second Double of Wenger's reign. The combination of cup and league, and the manner of the title's confirmation, made 2001/02 one of the most satisfying campaigns in the club's modern history.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2002",
+          "event": "Arsenal score in every league game across the season",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Arsenal beat Chelsea 2-0 in the FA Cup final",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Parlour and Ljungberg score at the Millennium Stadium",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Arsenal win 1-0 at Old Trafford to seal the title",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "FA Cup final",
+          "value": "2-0 v Chelsea",
+          "claim": "c2"
+        },
+        {
+          "label": "Title sealed",
+          "value": "1-0 at Old Trafford",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        },
+        {
+          "id": "person:thierry-henry",
+          "label": "Thierry Henry"
+        },
+        {
+          "id": "person:patrick-vieira",
+          "label": "Patrick Vieira"
+        }
+      ],
+      "tags": [
+        "wenger",
+        "double",
+        "old-trafford"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "In 2001/02 Arsenal scored in every league game of the season on their way to the Premier League title under Arsène Wenger.",
+          "sources": [
+            "the historical record",
+            "Premier League records"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal completed the 2002 Double by beating Chelsea 2-0 in the FA Cup final, with goals from Ray Parlour and Freddie Ljungberg, then winning 1-0 at Old Trafford to seal the league title.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:pl-2003-04",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "The Invincibles",
+      "subtitle": "Premier League 2003/04",
+      "hero": {
+        "stat": "26-12-0",
+        "label": "W–D–L"
+      },
+      "lede": "Arsenal went through the entire 2003/04 Premier League season without losing a single match, an achievement unmatched in the modern English game, winning the title as a team that earned a name destined to last: The Invincibles.",
+      "chapters": [
+        {
+          "title": "An unbeaten season",
+          "text": "Arsenal completed all 38 league games of the 2003/04 season without defeat, finishing with 26 wins, 12 draws and 0 losses. No side had gone through a 38-game top-flight campaign unbeaten before, and the feat earned Arsène Wenger's team the enduring title of The Invincibles. Thierry Henry was the talisman, scoring goals of pace and precision, while Patrick Vieira drove the team and Robert Pires and Dennis Bergkamp wove the football together. Behind them, Sol Campbell and a settled defence held firm, conceding sparingly across a season of remarkable consistency.",
+          "claim": "c1"
+        },
+        {
+          "title": "A name that endured",
+          "text": "The title was sealed away at Tottenham Hotspur, a 2-2 draw at White Hart Lane confirming the championship in the most charged of venues. Yet the lasting legacy was the unbeaten record itself, completed at Highbury and later commemorated with a golden trophy from the Premier League. Henry's goals and Vieira's leadership carried a side that combined artistry with resilience, never beaten across 38 matches. The achievement set a benchmark that, more than two decades on, no other club has matched, and the name Invincibles became part of football's permanent vocabulary.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2003",
+          "event": "Arsenal begin a Premier League season they will not lose",
+          "claim": "c1"
+        },
+        {
+          "year": "2004",
+          "event": "Title sealed with a 2-2 draw at Tottenham Hotspur",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Arsenal finish 26 wins, 12 draws, 0 losses",
+          "claim": "c1"
+        },
+        {
+          "year": "2004",
+          "event": "The Invincibles complete all 38 games unbeaten",
+          "claim": "c1"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "Record",
+          "value": "26-12-0 across 38 games",
+          "claim": "c1"
+        },
+        {
+          "label": "Title sealed",
+          "value": "2-2 at Tottenham",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        },
+        {
+          "id": "person:thierry-henry",
+          "label": "Thierry Henry"
+        },
+        {
+          "id": "person:patrick-vieira",
+          "label": "Patrick Vieira"
+        }
+      ],
+      "tags": [
+        "invincibles",
+        "wenger",
+        "unbeaten"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal went unbeaten across all 38 Premier League games in 2003/04, finishing with 26 wins, 12 draws and 0 losses (a 26-12-0 record) to earn the name The Invincibles under Arsène Wenger. The unbeaten run spanned all 38 games of the league season.",
+          "sources": [
+            "Premier League records",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal sealed the 2004 Premier League title with a 2-2 draw at Tottenham Hotspur.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:fa-2013-14",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "End of the Wait",
+      "subtitle": "FA Cup 2013/14",
+      "hero": {
+        "stat": "3-2",
+        "label": "Final score"
+      },
+      "lede": "After a nine-year wait for silverware, Arsenal came from two goals down to beat Hull City 3-2 after extra time in the 2014 FA Cup final, ending a long drought and reigniting the trophy tradition at the club.",
+      "chapters": [
+        {
+          "title": "Two down, and rising",
+          "text": "The 2014 FA Cup final began as a nightmare for Arsenal. Hull City scored twice inside the opening ten minutes at Wembley, and the long wait for a trophy seemed set to stretch further. But Arsène Wenger's side rallied. Santi Cazorla curled in a free kick before the interval, Laurent Koscielny bundled in an equaliser after it, and the match was dragged into extra time. The comeback was a test of nerve as much as quality, a side that had carried the weight of nine years without silverware refusing to let the moment slip away in front of their own supporters.",
+          "claim": "c1"
+        },
+        {
+          "title": "Drought ended",
+          "text": "Aaron Ramsey settled it in extra time, his finish completing a 3-2 victory and ending Arsenal's nine-year trophy drought, their first major honour since the 2005 FA Cup. The relief around Wembley was tangible. For Arsène Wenger, long criticised for the barren years, it was vindication, and it proved the first of three FA Cups in four seasons. The win restored a winning habit to the club and reminded a new generation of supporters what it felt like to watch their team lift a trophy in May.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2014",
+          "event": "Hull City score twice in the opening ten minutes",
+          "claim": "c1"
+        },
+        {
+          "year": "2014",
+          "event": "Cazorla and Koscielny bring Arsenal level",
+          "claim": "c1"
+        },
+        {
+          "year": "2014",
+          "event": "Aaron Ramsey wins it in extra time for 3-2",
+          "claim": "c2"
+        },
+        {
+          "year": "2014",
+          "event": "Arsenal end a nine-year trophy drought",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "Final score",
+          "value": "3-2 after extra time",
+          "claim": "c2"
+        },
+        {
+          "label": "Winner",
+          "value": "Aaron Ramsey",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "person:thierry-henry",
+          "label": "Arsenal legends"
+        }
+      ],
+      "tags": [
+        "fa-cup",
+        "wenger",
+        "comeback"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "In the 2014 FA Cup final Hull City scored twice in the opening ten minutes before Santi Cazorla (first half) and Laurent Koscielny (second half) brought Arsenal level to force extra time.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal beat Hull City 3-2 after extra time in the FA Cup 2013/14 final (the 2014 final), with Aaron Ramsey scoring the winner, ending a nine-year trophy drought that stretched back to the 2005 FA Cup.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:fa-2019-20",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "Arteta's First",
+      "subtitle": "FA Cup 2019/20",
+      "hero": {
+        "stat": "2-1",
+        "label": "Final score"
+      },
+      "lede": "In a final played behind closed doors, Arsenal beat Chelsea 2-1 to win the 2020 FA Cup, with Pierre-Emerick Aubameyang scoring both goals and delivering Mikel Arteta his first trophy as a manager.",
+      "chapters": [
+        {
+          "title": "An empty stadium, a full performance",
+          "text": "The 2020 FA Cup final was played at an empty Wembley, the season having resumed behind closed doors. Chelsea took an early lead, but Arsenal grew into the game. Pierre-Emerick Aubameyang levelled from the penalty spot before half time and then struck again in the second half, his finish settling a 2-1 victory. Mikel Arteta, only months into his first job as a manager, had organised a side that defended with discipline and struck with precision. The strange silence of the stadium did nothing to diminish the achievement of beating Chelsea on the biggest domestic stage.",
+          "claim": "c1"
+        },
+        {
+          "title": "A trophy for a new era",
+          "text": "The win gave Mikel Arteta his first trophy as a manager and confirmed Arsenal as the most successful club in the history of the FA Cup. Pierre-Emerick Aubameyang's two goals, the second a curling finish past the goalkeeper, capped a remarkable individual final and an emotional season. For a club rebuilding after the Wenger years, the trophy offered proof that Arteta's methods could deliver. It set the tone for the project he would go on to build, and gave supporters reason to believe brighter days were coming.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2020",
+          "event": "Final played behind closed doors at an empty Wembley",
+          "claim": "c1"
+        },
+        {
+          "year": "2020",
+          "event": "Aubameyang equalises from the penalty spot",
+          "claim": "c1"
+        },
+        {
+          "year": "2020",
+          "event": "Aubameyang scores again to make it 2-1",
+          "claim": "c1"
+        },
+        {
+          "year": "2020",
+          "event": "Arteta lifts his first trophy as a manager",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Mikel Arteta",
+          "claim": "c2"
+        },
+        {
+          "label": "Final score",
+          "value": "2-1 v Chelsea",
+          "claim": "c1"
+        },
+        {
+          "label": "Scorer",
+          "value": "Aubameyang (2)",
+          "claim": "c1"
+        }
+      ],
+      "links": [
+        {
+          "id": "person:thierry-henry",
+          "label": "Arsenal legends"
+        }
+      ],
+      "tags": [
+        "fa-cup",
+        "arteta",
+        "aubameyang"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal beat Chelsea 2-1 in the 2020 FA Cup final, played behind closed doors, with Pierre-Emerick Aubameyang scoring both goals.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "The FA Cup 2019/20 win, the 2020 final, was Mikel Arteta's first trophy as a manager and confirmed Arsenal as the most successful club in FA Cup history.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trophy:pl-2025-26",
+      "kind": "trophy",
+      "continuity": "historical",
+      "title": "First Since 2004",
+      "subtitle": "Premier League 2025/26",
+      "hero": {
+        "stat": "85",
+        "label": "Points"
+      },
+      "lede": "Arsenal finished the 2025/26 Premier League season on 85 points, their first league title since 2004. The title was confirmed on 19 May 2026 with one match still to play, then celebrated after the final-day win at Crystal Palace on 24 May 2026.",
+      "chapters": [
+        {
+          "title": "First since 2004",
+          "text": "Not since the Invincibles had Arsenal lifted the league championship. Mikel Arteta's side closed the 2025/26 Premier League on 85 points, with 26 wins, 7 draws, 5 defeats, 71 goals for and 27 against. It reads clean because it has to: this slot is for checked numbers, not terrace inflation.",
+          "claim": "c1"
+        },
+        {
+          "title": "Confirmed, then lifted",
+          "text": "The title was confirmed on 19 May 2026 when Manchester City dropped points, leaving Arsenal clear with one match still to play. The trophy moment came after the 2-1 win at Crystal Palace on 24 May 2026: away shirts, away end, and a whole fanbase finally allowed to say it out loud again.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2025",
+          "event": "Arsenal begin the 2025/26 Premier League campaign",
+          "claim": "c1"
+        },
+        {
+          "year": "2026",
+          "event": "Gyokeres, Saka, Eze and Trossard form the checked league scorer line",
+          "claim": "c1"
+        },
+        {
+          "year": "2026",
+          "event": "Title confirmed on 19 May with one match still to play",
+          "claim": "c2"
+        },
+        {
+          "year": "2026",
+          "event": "Final table closes at 85 points",
+          "claim": "c1"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Mikel Arteta",
+          "claim": "c1"
+        },
+        {
+          "label": "Points",
+          "value": "85",
+          "claim": "c1"
+        },
+        {
+          "label": "Record",
+          "value": "26-7-5",
+          "claim": "c1"
+        },
+        {
+          "label": "Title confirmed",
+          "value": "19 May 2026",
+          "claim": "c2"
+        },
+        {
+          "label": "Trophy lifted",
+          "value": "24 May 2026, Crystal Palace",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "season:2025-26",
+          "label": "2025/26"
+        },
+        {
+          "id": "person:bukayo-saka",
+          "label": "Bukayo Saka"
+        },
+        {
+          "id": "person:martin-odegaard",
+          "label": "Martin Ødegaard"
+        },
+        {
+          "id": "person:declan-rice",
+          "label": "Declan Rice"
+        },
+        {
+          "id": "person:william-saliba",
+          "label": "William Saliba"
+        }
+      ],
+      "tags": [
+        "champions",
+        "arteta",
+        "emirates"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal won the 2025/26 Premier League title on 85 points with a 26-7-5 record, 71 goals for and 27 against, their first league title since 2004.",
+          "sources": [
+            "Premier League final table",
+            "2025-26 Arsenal F.C. season"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal were confirmed as 2025/26 Premier League champions on 19 May 2026 and celebrated after a 2-1 win at Crystal Palace on 24 May 2026.",
+          "sources": [
+            "2025-26 Arsenal F.C. season"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season:1988-89",
+      "kind": "season",
+      "continuity": "historical",
+      "title": "1988/89: The Anfield Season",
+      "subtitle": "Division One 1988/89",
+      "hero": {
+        "stat": "0-2",
+        "label": "Anfield result"
+      },
+      "lede": "George Graham's Arsenal won the Division One title in the most dramatic fashion, taking the championship from Liverpool with a stoppage-time goal at Anfield on the final night of the season.",
+      "chapters": [
+        {
+          "title": "The run to Anfield",
+          "text": "Arsenal had led the Division One table for much of the 1988/89 season, only for a late wobble to hand the initiative back to Liverpool. It set up a final, decisive meeting between the top two at Anfield, with Arsenal needing to win by two clear goals. George Graham had assembled a young, hungry side, captained by Tony Adams and given drive by Michael Thomas. The wait between matches, caused by the calendar of the time, only heightened the tension as the country prepared for a title decider of rare significance.",
+          "claim": "c1"
+        },
+        {
+          "title": "Thomas, and history",
+          "text": "Alan Smith put Arsenal ahead, but with the clock ticking the title still belonged to Liverpool on the night's count. Then, in stoppage time, Michael Thomas broke through to make it 0-2, and the championship swung to North London on goals scored. Ian Wright would arrive soon after to lead the line in the years that followed, but this title belonged to the side Graham had built, with Tony Adams its defensive heart. It was Arsenal's first league championship since 1971, and the most dramatic in the club's history.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1988",
+          "event": "Arsenal lead Division One for much of the season",
+          "claim": "c1"
+        },
+        {
+          "year": "1989",
+          "event": "Alan Smith puts Arsenal ahead at Anfield",
+          "claim": "c2"
+        },
+        {
+          "year": "1989",
+          "event": "Michael Thomas scores in stoppage time for 0-2",
+          "claim": "c2"
+        },
+        {
+          "year": "1989",
+          "event": "Title taken on goals scored, first since 1971",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "George Graham",
+          "claim": "c1"
+        },
+        {
+          "label": "Captain",
+          "value": "Tony Adams",
+          "claim": "c1"
+        },
+        {
+          "label": "Anfield result",
+          "value": "0-2",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:div1-1988-89",
+          "label": "Anfield '89"
+        },
+        {
+          "id": "person:tony-adams",
+          "label": "Tony Adams"
+        },
+        {
+          "id": "person:david-seaman",
+          "label": "David Seaman"
+        }
+      ],
+      "tags": [
+        "anfield-89",
+        "graham",
+        "michael-thomas"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal, captained by Tony Adams and managed by George Graham, led Division One for much of the 1988/89 season before the title came down to a final game at Anfield.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal beat Liverpool 0-2 at Anfield in 1989 with Alan Smith and a stoppage-time Michael Thomas goal, taking the title on goals scored, their first league championship since 1971.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season:1990-91",
+      "kind": "season",
+      "continuity": "historical",
+      "title": "1990/91: Beaten Only Once",
+      "subtitle": "Division One 1990/91",
+      "hero": {
+        "stat": "1",
+        "label": "League defeats"
+      },
+      "lede": "Arsenal reclaimed the Division One title with a season of extraordinary defensive resilience, losing only one league game and shrugging off a two-point deduction to finish clear at the top.",
+      "chapters": [
+        {
+          "title": "An immovable defence",
+          "text": "The 1990/91 season belonged to George Graham's defence. Arsenal lost only one league match all campaign, a record of consistency that few champions in any era have bettered. David Seaman, signed that summer, gave the team a commanding presence in goal, while Tony Adams led a back line that conceded with miserly reluctance. The football was not always spectacular, but it was relentlessly effective, a side that knew how to win and how, above all, to avoid defeat across a long and demanding season.",
+          "claim": "c1"
+        },
+        {
+          "title": "Punished, but unmoved",
+          "text": "The season's defining controversy was a two-point deduction handed down by the Football Association after a confrontation on the pitch. In a tighter campaign it might have proved costly, but Arsenal's margin was wide enough to absorb it, and they finished as champions for the second time in three seasons. Tony Adams remained the heartbeat of the side, with Ian Wright soon to join and add firepower to the attack. The title confirmed George Graham's Arsenal as the dominant force of the era and laid the ground for European nights to come.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1990",
+          "event": "David Seaman signs to keep goal",
+          "claim": "c1"
+        },
+        {
+          "year": "1991",
+          "event": "Arsenal lose only one league game",
+          "claim": "c1"
+        },
+        {
+          "year": "1991",
+          "event": "Football Association deducts two points",
+          "claim": "c2"
+        },
+        {
+          "year": "1991",
+          "event": "Champions for the second time in three seasons",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "George Graham",
+          "claim": "c2"
+        },
+        {
+          "label": "League defeats",
+          "value": "1",
+          "claim": "c1"
+        },
+        {
+          "label": "Points deducted",
+          "value": "2",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:div1-1990-91",
+          "label": "Champions 1990/91"
+        },
+        {
+          "id": "person:david-seaman",
+          "label": "David Seaman"
+        },
+        {
+          "id": "person:tony-adams",
+          "label": "Tony Adams"
+        },
+        {
+          "id": "person:ian-wright",
+          "label": "Ian Wright"
+        }
+      ],
+      "tags": [
+        "graham",
+        "defence",
+        "champions"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal lost only 1 (one) league game during the 1990/91 Division One season, with David Seaman signed that summer and Tony Adams leading the defence.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal won the 1991 title under George Graham despite a 2 (two) point deduction from the Football Association, finishing as champions for the second time in three seasons.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season:1997-98",
+      "kind": "season",
+      "continuity": "historical",
+      "title": "1997/98: Wenger's First Double",
+      "subtitle": "Premier League and FA Cup 1997/98",
+      "hero": {
+        "stat": "2",
+        "label": "Trophies"
+      },
+      "lede": "Arsène Wenger's first full season produced a League and FA Cup Double, the team surging past Manchester United to win the title before beating Newcastle United 2-0 at Wembley.",
+      "chapters": [
+        {
+          "title": "The surge",
+          "text": "Manchester United had built a commanding lead by the turn of the year, but Arsène Wenger's Arsenal produced a remarkable run of form to overhaul them. The Frenchman blended the seasoned defence of the George Graham era, with Tony Adams as captain, and the imagination of Dennis Bergkamp and the youthful power of Patrick Vieira. Wenger's methods around fitness and diet were beginning to transform English football, and the results spoke for themselves as Arsenal won the Premier League in his first full season in charge.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Double sealed",
+          "text": "With the league won, Arsenal turned to the FA Cup final against Newcastle United at Wembley. Marc Overmars and Nicolas Anelka scored in a 2-0 victory to complete the Double, only the second in the club's history. Dennis Bergkamp's brilliance had lit up the season, while Patrick Vieira gave the midfield its drive and Tony Adams its leadership. It was the foundation of a golden period under Wenger, and proof that his continental approach, married to Arsenal's defensive tradition, could conquer English football.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1996",
+          "event": "Arsène Wenger arrives as manager",
+          "claim": "c1"
+        },
+        {
+          "year": "1998",
+          "event": "Arsenal overhaul Manchester United to win the league",
+          "claim": "c1"
+        },
+        {
+          "year": "1998",
+          "event": "Arsenal beat Newcastle United 2-0 in the FA Cup final",
+          "claim": "c2"
+        },
+        {
+          "year": "1998",
+          "event": "Only the second Double in the club's history",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "Captain",
+          "value": "Tony Adams",
+          "claim": "c1"
+        },
+        {
+          "label": "FA Cup final",
+          "value": "2-0 v Newcastle United",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-1997-98",
+          "label": "The Double 1997/98"
+        },
+        {
+          "id": "person:dennis-bergkamp",
+          "label": "Dennis Bergkamp"
+        },
+        {
+          "id": "person:patrick-vieira",
+          "label": "Patrick Vieira"
+        },
+        {
+          "id": "person:tony-adams",
+          "label": "Tony Adams"
+        }
+      ],
+      "tags": [
+        "wenger",
+        "double",
+        "highbury"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "In 1997/98, Arsène Wenger's first full season after arriving in 1996, Arsenal overhauled Manchester United to win the Premier League, captained by Tony Adams.",
+          "sources": [
+            "the historical record",
+            "Arsenal.com history"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal completed only the second Double in the club's history in 1998 by beating Newcastle United 2-0 in the FA Cup final, with goals from Marc Overmars and Nicolas Anelka.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season:2001-02",
+      "kind": "season",
+      "continuity": "historical",
+      "title": "2001/02: Sealed at Old Trafford",
+      "subtitle": "Premier League and FA Cup 2001/02",
+      "hero": {
+        "stat": "2",
+        "label": "Trophies"
+      },
+      "lede": "Arsène Wenger's second Double was confirmed at Old Trafford, Arsenal winning the league on Manchester United's ground after lifting the FA Cup against Chelsea days earlier.",
+      "chapters": [
+        {
+          "title": "Goals in every game",
+          "text": "The 2001/02 Arsenal were irresistible going forward. Thierry Henry led the line with pace and finishing, Robert Pires provided the artistry before injury, and Patrick Vieira drove the midfield, with Sol Campbell and Ashley Cole strengthening the defence. The team scored in every league game across the season, a mark of relentless attacking intent. A long winning run in the closing weeks carried Arsenal clear of their rivals and set up the chance to seal the title in the most pointed of settings.",
+          "claim": "c1"
+        },
+        {
+          "title": "Cup first, then Old Trafford",
+          "text": "Arsenal beat Chelsea 2-0 in the FA Cup final, Ray Parlour and Freddie Ljungberg scoring the goals. Days later they travelled to Old Trafford and won 1-0 through Sylvain Wiltord to clinch the Premier League title on Manchester United's own pitch. Thierry Henry's goals and Patrick Vieira's leadership had defined the season, with Robert Pires and the renewed defence completing a balanced and formidable side. It was Wenger's second Double in five seasons, and one of the most satisfying campaigns in the club's modern history.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2002",
+          "event": "Arsenal score in every league game of the season",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Arsenal beat Chelsea 2-0 in the FA Cup final",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Parlour and Ljungberg score in the cup final",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Arsenal win 1-0 at Old Trafford to seal the title",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "FA Cup final",
+          "value": "2-0 v Chelsea",
+          "claim": "c2"
+        },
+        {
+          "label": "Title sealed",
+          "value": "1-0 at Old Trafford",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The Double 2001/02"
+        },
+        {
+          "id": "person:thierry-henry",
+          "label": "Thierry Henry"
+        },
+        {
+          "id": "person:robert-pires",
+          "label": "Robert Pirès"
+        },
+        {
+          "id": "person:sol-campbell",
+          "label": "Sol Campbell"
+        },
+        {
+          "id": "person:ashley-cole",
+          "label": "Ashley Cole"
+        }
+      ],
+      "tags": [
+        "wenger",
+        "double",
+        "old-trafford"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "In 2001/02 Arsenal scored in every league game of the season, led by Thierry Henry, Robert Pires, Patrick Vieira, Sol Campbell and Ashley Cole, on their way to the title under Arsène Wenger.",
+          "sources": [
+            "the historical record",
+            "Premier League records"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal completed the 2002 Double by beating Chelsea 2-0 in the FA Cup final through Ray Parlour and Freddie Ljungberg, then winning 1-0 at Old Trafford to seal the league title.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season:2003-04",
+      "kind": "season",
+      "continuity": "historical",
+      "title": "2003/04: The Invincibles",
+      "subtitle": "Premier League 2003/04",
+      "hero": {
+        "stat": "26-12-0",
+        "label": "W–D–L"
+      },
+      "lede": "Arsenal went the entire 2003/04 Premier League season unbeaten, finishing with 26 wins, 12 draws and 0 losses across 38 games to win the title and earn the immortal name The Invincibles.",
+      "chapters": [
+        {
+          "title": "Unbeaten across 38 games",
+          "text": "Arsène Wenger's Arsenal completed all 38 league games of the 2003/04 season without a single defeat, ending with 26 wins, 12 draws and 0 losses. No club had achieved such a feat across a 38-game top-flight season, and it earned the team the enduring title of The Invincibles. Thierry Henry was the inspiration in attack, Patrick Vieira commanded midfield, and Robert Pires and Dennis Bergkamp supplied the craft, while Sol Campbell anchored a defence that conceded sparingly throughout the campaign.",
+          "claim": "c1"
+        },
+        {
+          "title": "A record that stands",
+          "text": "The title was confirmed with a 2-2 draw at Tottenham Hotspur, the championship sealed in the most charged of venues. Yet it was the unbeaten record, completed at Highbury and later marked with a specially commissioned golden trophy, that defined the season. Thierry Henry's goals, Patrick Vieira's drive, and the contributions of Robert Pires, Dennis Bergkamp and Sol Campbell built a team for the ages. More than two decades on, no other side has gone unbeaten across a 38-game Premier League season, and the name Invincibles endures.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2003",
+          "event": "Arsenal begin a season they will not lose",
+          "claim": "c1"
+        },
+        {
+          "year": "2004",
+          "event": "Title sealed with a 2-2 draw at Tottenham",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Arsenal finish 26 wins, 12 draws, 0 losses",
+          "claim": "c1"
+        },
+        {
+          "year": "2004",
+          "event": "All 38 games completed unbeaten",
+          "claim": "c1"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Arsène Wenger",
+          "claim": "c1"
+        },
+        {
+          "label": "Record",
+          "value": "26-12-0 across 38 games",
+          "claim": "c1"
+        },
+        {
+          "label": "Title sealed",
+          "value": "2-2 at Tottenham",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "person:thierry-henry",
+          "label": "Thierry Henry"
+        },
+        {
+          "id": "person:patrick-vieira",
+          "label": "Patrick Vieira"
+        },
+        {
+          "id": "person:robert-pires",
+          "label": "Robert Pirès"
+        },
+        {
+          "id": "person:dennis-bergkamp",
+          "label": "Dennis Bergkamp"
+        }
+      ],
+      "tags": [
+        "invincibles",
+        "wenger",
+        "unbeaten"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal went unbeaten across all 38 Premier League games in 2003/04, finishing with 26 wins, 12 draws and 0 losses (a 26-12-0 record) to earn the name The Invincibles under Arsène Wenger, with Thierry Henry, Patrick Vieira, Robert Pires, Dennis Bergkamp and Sol Campbell central to the side. The unbeaten run spanned all 38 games of the league season.",
+          "sources": [
+            "Premier League records",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal sealed the 2004 Premier League title with a 2-2 draw at Tottenham Hotspur.",
+          "sources": [
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season:2025-26",
+      "kind": "season",
+      "continuity": "historical",
+      "title": "2025/26: Champions Again",
+      "subtitle": "Premier League 2025/26",
+      "hero": {
+        "stat": "85",
+        "label": "Points"
+      },
+      "lede": "Arsenal won the Premier League in 2025/26, finishing on 85 points to claim a first league title since 2004. The title was confirmed on 19 May 2026 and the trophy moment followed after the final-day win at Crystal Palace.",
+      "chapters": [
+        {
+          "title": "The project comes good",
+          "text": "After several seasons of growth and near misses, Mikel Arteta's Arsenal finally reached the summit in 2025/26. The team finished on 85 points, with 26 wins, 7 draws, 5 defeats, 71 goals for and 27 against. Gyokeres led Arsenal's checked league scorers with 14; Saka and Eze finished on 7; Trossard finished on 6.",
+          "claim": "c1"
+        },
+        {
+          "title": "Confirmed, then lifted",
+          "text": "The title was confirmed on 19 May 2026 when Manchester City drew and Arsenal became unreachable with one match still to play. The trophy moment came after the 2-1 win at Crystal Palace on 24 May 2026, which is exactly the sort of detail this archive should protect instead of smoothing into myth.",
+          "claim": "c2"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2025",
+          "event": "Arsenal begin the 2025/26 Premier League campaign",
+          "claim": "c1"
+        },
+        {
+          "year": "2026",
+          "event": "Gyokeres leads the checked Arsenal league scorer line with 14",
+          "claim": "c1"
+        },
+        {
+          "year": "2026",
+          "event": "Title confirmed on 19 May with one match still to play",
+          "claim": "c2"
+        },
+        {
+          "year": "2026",
+          "event": "Final table closes at 85 points",
+          "claim": "c1"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Manager",
+          "value": "Mikel Arteta",
+          "claim": "c1"
+        },
+        {
+          "label": "Points",
+          "value": "85",
+          "claim": "c1"
+        },
+        {
+          "label": "Record",
+          "value": "26-7-5",
+          "claim": "c1"
+        },
+        {
+          "label": "Title confirmed",
+          "value": "19 May 2026",
+          "claim": "c2"
+        },
+        {
+          "label": "Trophy lifted",
+          "value": "24 May 2026, Crystal Palace",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2025-26",
+          "label": "Premier League 2025/26"
+        },
+        {
+          "id": "person:bukayo-saka",
+          "label": "Bukayo Saka"
+        },
+        {
+          "id": "person:martin-odegaard",
+          "label": "Martin Ødegaard"
+        },
+        {
+          "id": "person:declan-rice",
+          "label": "Declan Rice"
+        },
+        {
+          "id": "person:william-saliba",
+          "label": "William Saliba"
+        }
+      ],
+      "tags": [
+        "champions",
+        "arteta",
+        "emirates"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Arsenal won the 2025/26 Premier League title on 85 points with a 26-7-5 record, 71 goals for and 27 against, their first league title since 2004; Gyokeres scored 14 league goals, Saka 7, Eze 7 and Trossard 6.",
+          "sources": [
+            "Premier League final table",
+            "2025-26 Arsenal F.C. season"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Arsenal were confirmed as 2025/26 Premier League champions on 19 May 2026 and celebrated after a 2-1 win at Crystal Palace on 24 May 2026.",
+          "sources": [
+            "2025-26 Arsenal F.C. season"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:thierry-henry",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Thierry Henry",
+      "subtitle": "Forward · 1999–2007, 2012",
+      "hero": {
+        "stat": "228",
+        "label": "Arsenal goals"
+      },
+      "lede": "The greatest goalscorer in Arsenal's history. A flying winger remade into a forward of impossible grace, Thierry Henry gave the Highbury years their swagger, ran defences ragged for the better part of a decade and left as a two-time League champion, an FA Cup winner and an Invincible.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Henry came through Monaco's celebrated academy under Arsène Wenger, breaking into the side as a teenager and winning the French league. A starring role in France's 1998 World Cup triumph took him to Juventus, where he was deployed wide and largely misfired. He had scored just three league goals in Turin when, in 1999, Wenger brought him to north London — many doubted that a struggling winger could become a centre-forward.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Converted into a striker by Wenger, Henry became unstoppable. He won the Premier League in 2001/02 and 2003/04 — the unbeaten Invincibles season — plus FA Cups, and was twice voted FWA Footballer of the Year, in 2003 and 2006. He left for Barcelona in 2007 as Arsenal's record scorer with 228 goals, returning briefly on loan in 2012 and marking it, inevitably, with a winner against Leeds.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Pace, balance and a low centre of gravity let him drift in from the left and arrow shots into the far corner — the signature finish of a generation. Two-footed, generous with assists and capable of the outrageous, he combined a sprinter's speed with a craftsman's touch."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1999",
+          "event": "Signs from Juventus",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Title and Double under Wenger",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Champion with the Invincibles",
+          "claim": "c2"
+        },
+        {
+          "year": "2007",
+          "event": "Leaves for Barcelona as record scorer",
+          "claim": "c2"
+        },
+        {
+          "year": "2012",
+          "event": "Returns on loan",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1999, from Juventus",
+          "claim": "c1"
+        },
+        {
+          "label": "Arsenal goals",
+          "value": "228",
+          "claim": "c2"
+        },
+        {
+          "label": "Honours",
+          "value": "2 League titles, 3 FA Cups",
+          "claim": "c2"
+        },
+        {
+          "label": "Individual",
+          "value": "FWA Footballer of the Year 2003 & 2006",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "henry",
+        "striker",
+        "invincibles",
+        "record-scorer"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Thierry Henry signed for Arsenal from Juventus in 1999, having previously played for Monaco and won the 1998 World Cup with France.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Henry is Arsenal's record goalscorer with 228 goals; he won the Premier League in 2001/02 and 2003/04 (the unbeaten Invincibles), was twice voted FWA Footballer of the Year in 2003 and 2006, left for Barcelona in 2007 and returned on loan in 2012.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:dennis-bergkamp",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Dennis Bergkamp",
+      "subtitle": "Forward · 1995–2006",
+      "hero": {
+        "stat": "1995",
+        "label": "The year he changed Arsenal"
+      },
+      "lede": "The non-flying Dutchman. Dennis Bergkamp arrived as Bruce Rioch's marquee signing and stayed to become the artist of Arsenal's golden age — a second striker of sublime touch and vision whose goals were not so much scored as composed.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Bergkamp was schooled in the Ajax of Johan Cruyff's philosophy, winning the UEFA Cup and earning a reputation as one of Europe's finest forwards. A move to Inter Milan in Serie A proved an unhappy fit for his game. In 1995 Arsenal paid £7.5m to bring him to Highbury — then a club-record fee — a statement of ambition that would help reshape the team's identity.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Bergkamp flourished under Arsène Wenger, the perfect foil for a succession of strikers. He won the Double in 1997/98 and again in 2001/02, and was an ever-present presence behind the Invincibles of 2003/04. His goal against Newcastle in 2002 — the flick, the spin, the finish in one impossible motion — is among the most replayed in the club's history. His fear of flying became part of the legend.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A deep-lying forward with a first touch that bordered on telepathy, Bergkamp killed the ball dead and saw passes others could not. Equal parts provider and finisher, he turned the awkward into the beautiful and gave Arsenal a brain at the top of the pitch."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1995",
+          "event": "Signs from Inter for £7.5m",
+          "claim": "c1"
+        },
+        {
+          "year": "1998",
+          "event": "Wins the Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "The goal vs Newcastle; second Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "An Invincible",
+          "claim": "c2"
+        },
+        {
+          "year": "2006",
+          "event": "Retires after testimonial",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1995, from Inter Milan",
+          "claim": "c1"
+        },
+        {
+          "label": "Fee",
+          "value": "£7.5m",
+          "claim": "c1"
+        },
+        {
+          "label": "Honours",
+          "value": "3 League titles, 4 FA Cups",
+          "claim": "c2"
+        },
+        {
+          "label": "Nickname",
+          "value": "The non-flying Dutchman",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-1997-98",
+          "label": "The 1998 Double"
+        },
+        {
+          "id": "season:1997-98",
+          "label": "1997/98"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        },
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        }
+      ],
+      "tags": [
+        "bergkamp",
+        "forward",
+        "invincibles",
+        "ajax"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Dennis Bergkamp signed for Arsenal from Inter Milan in 1995 for £7.5m, a club-record fee at the time, having previously played for Ajax.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Bergkamp won League titles in 1997/98, 2001/02 and was part of the 2003/04 Invincibles, completing the Double in 1998 and 2002; his famous goal against Newcastle came in 2002 and he was known as the non-flying Dutchman for his fear of flying, retiring in 2006.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:patrick-vieira",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Patrick Vieira",
+      "subtitle": "Midfielder · 1996–2005",
+      "hero": {
+        "stat": "1996",
+        "label": "The year he arrived"
+      },
+      "lede": "The midfield general and the heartbeat of Arsène Wenger's first great Arsenal side. Tall, combative and astonishingly elegant, Patrick Vieira drove the team from box to box, captained the Invincibles and bowed out with the last kick of a Cup final.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Vieira began at Cannes before a move to AC Milan in Serie A, where first-team chances were scarce. In 1996 the largely unknown Frenchman arrived at Arsenal for around £3.5m — a signing that effectively heralded the arrival of Arsène Wenger before the manager himself had officially taken charge. Few knew him; within months he was the most influential midfielder in the league.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Vieira anchored the engine room through the club's most decorated era, winning the Double in 1997/98 and 2001/02 and captaining the unbeaten Invincibles of 2003/04. His famous battles with Roy Keane defined an age of English midfield play. He left for Juventus in 2005, but not before his final act in red and white: striking the decisive penalty to win the 2005 FA Cup, the very last kick of his Arsenal career.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A complete midfielder — long legs eating up the ground, a tackler's bite and a passer's calm. He won the ball, carried it and arrived late in the box, marrying physical dominance with technical poise in a way English football had rarely seen."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1996",
+          "event": "Signs from Milan",
+          "claim": "c1"
+        },
+        {
+          "year": "1998",
+          "event": "Wins the Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Second Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Captains the Invincibles",
+          "claim": "c2"
+        },
+        {
+          "year": "2005",
+          "event": "Wins FA Cup with last kick, then leaves",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1996, from AC Milan",
+          "claim": "c1"
+        },
+        {
+          "label": "Role",
+          "value": "Captain, central midfield",
+          "claim": "c2"
+        },
+        {
+          "label": "Honours",
+          "value": "3 League titles, 4 FA Cups",
+          "claim": "c2"
+        },
+        {
+          "label": "Departure",
+          "value": "2005, to Juventus",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-1997-98",
+          "label": "The 1998 Double"
+        },
+        {
+          "id": "season:1997-98",
+          "label": "1997/98"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        },
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        }
+      ],
+      "tags": [
+        "vieira",
+        "midfielder",
+        "captain",
+        "invincibles"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Patrick Vieira signed for Arsenal from AC Milan in 1996 for around £3.5m, having begun his career at Cannes.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Vieira captained Arsenal, winning the Double in 1997/98 and 2001/02 and leading the 2003/04 Invincibles; he scored the winning penalty to win the 2005 FA Cup — the last kick of his Arsenal career — before leaving for Juventus in 2005.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:tony-adams",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Tony Adams",
+      "subtitle": "Defender · 1983–2002",
+      "hero": {
+        "stat": "1",
+        "label": "One club, one captain"
+      },
+      "lede": "Mr Arsenal. A one-club man who captained the side across three decades, Tony Adams embodied the spirit of the club through changing eras — leading title-winning teams under George Graham and then Arsène Wenger, and scoring one of Highbury's most iconic goals.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "There was no before Arsenal. A local boy, Adams joined the club as a schoolboy and made his first-team debut in 1983 as a teenager. He was handed the captaincy by George Graham at just 21 and never let go — becoming the youngest skipper in the club's modern history and the figure around whom every side was built for the next two decades.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Adams captained League title sides in two distinct eras: the resolute Graham teams that won the championship in 1990/91, and the free-flowing Wenger sides that took the Double in 1997/98 and 2001/02. He overcame well-documented personal battles to reinvent himself under Wenger. The defining image is his goal against Everton in 1998 — surging onto Steve Bould's pass to seal the title — captured forever by the commentary line about a man who would have thought it.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A born leader and organiser of the famous back four, Adams marshalled the offside line and read danger before it formed. Commanding in the air and ferocious in the tackle, he led by deed as much as word — the captain every defence wished it had."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1983",
+          "event": "First-team debut as a teenager",
+          "claim": "c1"
+        },
+        {
+          "year": "1991",
+          "event": "Captains the title win under Graham",
+          "claim": "c2"
+        },
+        {
+          "year": "1998",
+          "event": "Double, and the goal vs Everton",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Final Double under Wenger",
+          "claim": "c2"
+        },
+        {
+          "year": "2002",
+          "event": "Retires a one-club man",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Debut",
+          "value": "1983",
+          "claim": "c1"
+        },
+        {
+          "label": "Role",
+          "value": "Captain, centre-back",
+          "claim": "c2"
+        },
+        {
+          "label": "Titles",
+          "value": "4 League titles across two eras",
+          "claim": "c2"
+        },
+        {
+          "label": "Loyalty",
+          "value": "One club, his whole career",
+          "claim": "c1"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:div1-1990-91",
+          "label": "1990/91 Champions"
+        },
+        {
+          "id": "season:1990-91",
+          "label": "1990/91"
+        },
+        {
+          "id": "trophy:double-1997-98",
+          "label": "The 1998 Double"
+        },
+        {
+          "id": "season:1997-98",
+          "label": "1997/98"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "adams",
+        "captain",
+        "defender",
+        "mr-arsenal"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Tony Adams was a one-club man who joined Arsenal as a schoolboy and made his first-team debut in 1983 as a teenager, being made captain by George Graham at the age of 21.",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Adams captained Arsenal to League titles under George Graham, including 1990/91, and under Arsène Wenger won the Double in 1997/98 and 2001/02; he scored a famous goal against Everton in 1998 to seal the title, and retired in 2002.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:ian-wright",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Ian Wright",
+      "subtitle": "Forward · 1991–1998",
+      "hero": {
+        "stat": "1997",
+        "label": "Broke the scoring record"
+      },
+      "lede": "Wright, Wright, Wright. A late starter who arrived as a record signing and left a record breaker, Ian Wright lit up Highbury with a striker's hunger and a showman's joy — and toppled a goalscoring record that had stood for more than half a century.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Wright came to the professional game late, signing his first contract at Crystal Palace as he approached his twenties after years in non-league football. He starred at Selhurst Park, famously scoring twice as a substitute in the 1990 FA Cup Final. In 1991 Arsenal paid £2.5m to bring him to Highbury — a club-record fee — and he repaid it almost instantly with goals.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Wright was a goal machine across seven seasons, top-scoring season after season. In 1997 he broke Cliff Bastin's club goalscoring record, a mark that had stood since the 1930s, ripping off his shirt to reveal an undervest counting down the milestone. He won the League title and Double in 1997/98 in his final season, beloved by supporters as few have been before or since.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Pure penalty-box predator — quick, sharp and gleefully opportunistic, alive to every half-chance and rebound. What he gave beyond the goals was passion: a player who celebrated like a fan and made the crowd feel he was one of them."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1991",
+          "event": "Signs from Crystal Palace for £2.5m",
+          "claim": "c1"
+        },
+        {
+          "year": "1997",
+          "event": "Breaks Cliff Bastin's scoring record",
+          "claim": "c2"
+        },
+        {
+          "year": "1998",
+          "event": "Wins the Double",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1991, from Crystal Palace",
+          "claim": "c1"
+        },
+        {
+          "label": "Fee",
+          "value": "£2.5m",
+          "claim": "c1"
+        },
+        {
+          "label": "Milestone",
+          "value": "Broke Cliff Bastin's record in 1997",
+          "claim": "c2"
+        },
+        {
+          "label": "Honours",
+          "value": "League title and Double 1997/98",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-1997-98",
+          "label": "The 1998 Double"
+        },
+        {
+          "id": "season:1997-98",
+          "label": "1997/98"
+        },
+        {
+          "id": "person:cliff-bastin",
+          "label": "Cliff Bastin"
+        }
+      ],
+      "tags": [
+        "wright",
+        "striker",
+        "goalscorer",
+        "record"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Ian Wright signed for Arsenal from Crystal Palace in 1991 for £2.5m, a club-record fee at the time, having come to professional football late after non-league football. Before joining Arsenal, Wright scored twice as a substitute for Crystal Palace in the 1990 FA Cup Final.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "In 1997 Wright broke Cliff Bastin's Arsenal goalscoring record, which had stood since the 1930s, and he won the League title and Double in 1997/98.",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:robert-pires",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Robert Pirès",
+      "subtitle": "Midfielder · 2000–2006",
+      "hero": {
+        "stat": "2002",
+        "label": "FWA Footballer of the Year"
+      },
+      "lede": "The silk on the left of Arsène Wenger's greatest team. Robert Pirès glided through the Premier League with a deceptive, gangling grace, weighing in with goals and assists, and was a cornerstone of the Invincibles.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Pirès made his name at Metz and then Marseille in France, and was part of the France squad that won the 1998 World Cup and Euro 2000. In 2000 he signed for Arsenal for around £6m as Wenger's replacement for Marc Overmars. A slow start gave way to brilliance once he adapted to the pace and physicality of the English game.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Pirès became one of the league's most decisive attacking players, voted FWA Footballer of the Year in 2002 — a campaign cut short by a serious knee injury just as Arsenal closed on the Double. He returned to play a central role in the unbeaten Invincibles of 2003/04, winning the title without losing a match, before leaving in 2006. His understanding with Thierry Henry was telepathic.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A left-sided creator who drifted infield to devastating effect, all loping strides and clever angles. He scored crucial goals, slid in perfectly weighted passes and possessed the rare gift of arriving in the box unseen — elegance with an end product."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2000",
+          "event": "Signs from Marseille",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "FWA Footballer of the Year",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "An Invincible",
+          "claim": "c2"
+        },
+        {
+          "year": "2006",
+          "event": "Leaves Arsenal",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "2000, from Marseille",
+          "claim": "c1"
+        },
+        {
+          "label": "Fee",
+          "value": "around £6m",
+          "claim": "c1"
+        },
+        {
+          "label": "Individual",
+          "value": "FWA Footballer of the Year 2002",
+          "claim": "c2"
+        },
+        {
+          "label": "Honours",
+          "value": "League titles incl. the Invincibles",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        },
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        }
+      ],
+      "tags": [
+        "pires",
+        "midfielder",
+        "invincibles",
+        "creator"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Robert Pirès signed for Arsenal from Marseille in 2000 for around £6m, having previously played for Metz and Marseille and won the 1998 World Cup and Euro 2000 with France.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Pirès was voted FWA Footballer of the Year in 2002, was part of the unbeaten 2003/04 Invincibles who won the title, and left Arsenal in 2006.",
+          "sources": [
+            "Arsenal.com",
+            "Premier League"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:david-seaman",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "David Seaman",
+      "subtitle": "Goalkeeper · 1990–2003",
+      "hero": {
+        "stat": "1990",
+        "label": "The year he arrived"
+      },
+      "lede": "Safe hands and a famous ponytail. David Seaman gave Arsenal more than a decade of assurance between the posts, the last line of multiple title-winning sides and the author of one of the great FA Cup saves.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Seaman built his reputation at QPR after spells lower down the divisions, establishing himself as one of England's most reliable goalkeepers. In 1990 Arsenal paid £1.3m to make him their number one — then a British record fee for a goalkeeper. He went on to become a fixture for both club and country, winning a long line of England caps.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Seaman was the calm foundation behind George Graham's title side of 1990/91 and Arsène Wenger's Doubles of 1997/98 and 2001/02. His defining moment came late: an astonishing, twisting save in the 2003 FA Cup semi-final against Sheffield United, clawing away a header that seemed certain to score, in what proved one of his final acts before leaving the club.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A goalkeeper of positional intelligence and unflappable temperament, rarely beaten by anything he could see. Commanding his area, strong on crosses and capable of the spectacular when it mattered most — the dependable presence every great defence is built upon."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1990",
+          "event": "Signs from QPR for £1.3m",
+          "claim": "c1"
+        },
+        {
+          "year": "1991",
+          "event": "League champion under Graham",
+          "claim": "c2"
+        },
+        {
+          "year": "1998",
+          "event": "Wins the Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2003",
+          "event": "The FA Cup semi save vs Sheffield United",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1990, from QPR",
+          "claim": "c1"
+        },
+        {
+          "label": "Fee",
+          "value": "£1.3m",
+          "claim": "c1"
+        },
+        {
+          "label": "Honours",
+          "value": "3 League titles, FA Cups",
+          "claim": "c2"
+        },
+        {
+          "label": "Iconic moment",
+          "value": "2003 FA Cup semi save",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:div1-1990-91",
+          "label": "1990/91 Champions"
+        },
+        {
+          "id": "season:1990-91",
+          "label": "1990/91"
+        },
+        {
+          "id": "trophy:double-1997-98",
+          "label": "The 1998 Double"
+        },
+        {
+          "id": "season:1997-98",
+          "label": "1997/98"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "seaman",
+        "goalkeeper",
+        "england",
+        "back-four"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "David Seaman signed for Arsenal from QPR in 1990 for £1.3m, a British record fee for a goalkeeper at the time, and became a long-serving England international.",
+          "sources": [
+            "Arsenal.com",
+            "England Football"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Seaman was the goalkeeper for Arsenal's title side of 1990/91 under George Graham and the Doubles of 1997/98 and 2001/02 under Wenger, and made a famous save in the 2003 FA Cup semi-final against Sheffield United.",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:freddie-ljungberg",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Freddie Ljungberg",
+      "subtitle": "Winger · 1998–2007",
+      "hero": {
+        "stat": "2002",
+        "label": "Scored in the FA Cup final"
+      },
+      "lede": "A blur of red hair and direct running, Fredrik Ljungberg arrived from Sweden as a relative unknown and became one of the most distinctive Gunners of the Wenger era. Quick, brave and at his most dangerous arriving late into the box, he was a constant menace from the right flank and a fully fledged Invincible.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Born in Vittsjo, Ljungberg made his name at Halmstads BK in his native Sweden, where his pace and willingness to attack defenders marked him out as a talent for the future. Arsene Wenger famously moved for him in 1998 having watched him play for Sweden against England, signing the young winger before many Arsenal supporters had even seen him kick a ball. It was a typically bold piece of recruitment.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Ljungberg grew into a totem of the side, his runs from deep proving decisive in the biggest matches. He scored in the 2002 FA Cup final win over Chelsea, capping the season in which Arsenal claimed the Double. He was a key part of the Invincibles squad that went unbeaten in the league in 2003/04, and his late charges into the box brought a stream of crucial goals across nine seasons in red and white.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Tireless and fearless, Ljungberg was the archetypal Wenger wide man: he could hug the touchline or ghost inside, and his timing of runs beyond the centre-forward was exceptional. Strong in the tackle for a winger and utterly committed, he combined Scandinavian discipline with a real eye for a decisive goal."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1998",
+          "event": "Signs from Halmstads BK",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Scores in the FA Cup final and wins the Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Invincible league title",
+          "claim": "c2"
+        },
+        {
+          "year": "2007",
+          "event": "Departs Arsenal",
+          "claim": "c3"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1998, from Halmstads BK",
+          "claim": "c1"
+        },
+        {
+          "label": "Position",
+          "value": "Winger"
+        },
+        {
+          "label": "Honours",
+          "value": "Invincible, Double 2002",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "2007",
+          "claim": "c3"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "freddie-ljungberg",
+        "winger",
+        "invincibles",
+        "sweden"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Signed from Halmstads BK in 1998 after Wenger watched him face England",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Scored in the 2002 FA Cup final against Chelsea, won the 2002 Double, and was an Invincible in the unbeaten 2003/04 league season",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c3",
+          "text": "Left Arsenal in 2007",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:ashley-cole",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Ashley Cole",
+      "subtitle": "Left-back · 1999–2006",
+      "hero": {
+        "stat": "2003/04",
+        "label": "Invincible left-back"
+      },
+      "lede": "A product of the Hale End academy, Ashley Cole emerged as the finest English left-back of his generation. Rapid, tenacious and tactically sharp, he overlapped with the best of them and defended with a ferocity that belied his slight frame. For several seasons he was simply the standard at left-back in the English game.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Cole came through the Arsenal academy at Hale End, the club's famed youth setup, having joined as a boy. Originally a forward-thinking player, he was reshaped into a full-back and broke into the first team during the 2000-01 season, quickly displacing more experienced rivals. His emergence was a triumph for the club's youth development and for Arsene Wenger's faith in homegrown talent.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Cole became a cornerstone of one of the great Arsenal sides, an ever-present force down the left. He was a key member of the Invincibles squad that went through the 2003/04 league season unbeaten, his stamina and pace allowing Arsenal to attack and defend in numbers on his flank. After a series of contract disputes, he left for Chelsea in 2006, a move that soured his standing with many supporters despite his on-pitch brilliance.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Cole was the prototype modern full-back: explosive going forward, relentless tracking back, and a brilliant one-on-one defender who rarely lost his man. He read danger early, recovered ground others could not, and his overlapping runs gave Arsenal an extra dimension down the left for years."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2000",
+          "event": "Breaks through in the 2000-01 season",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Wins the Double",
+          "claim": "c3"
+        },
+        {
+          "year": "2004",
+          "event": "Invincible league title",
+          "claim": "c2"
+        },
+        {
+          "year": "2006",
+          "event": "Leaves for Chelsea",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Academy",
+          "value": "Hale End"
+        },
+        {
+          "label": "Broke through",
+          "value": "2000-01 season",
+          "claim": "c1"
+        },
+        {
+          "label": "Honours",
+          "value": "Invincible 2003/04",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "2006, to Chelsea",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "ashley-cole",
+        "left-back",
+        "invincibles",
+        "hale-end"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "A Hale End academy product who broke through in the 2000-01 season",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "An Invincible in the unbeaten 2003/04 league season who left for Chelsea in 2006",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c3",
+          "text": "Won the 2002 Double with Arsenal",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:lauren",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Lauren",
+      "subtitle": "Right-back · 2000–2007",
+      "hero": {
+        "stat": "2003/04",
+        "label": "Invincible right-back"
+      },
+      "lede": "Calm, composed and deceptively tough, Lauren was the steady presence at right-back for one of Arsenal's greatest sides. A Cameroon international converted from his earlier life as a midfielder and winger, he brought positional intelligence and a reliable penalty-taker's nerve to the Invincibles back four.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Born in Cameroon and raised in Spain, Lauren built his career in La Liga, arriving at Arsenal from Mallorca in 2000. He had played further forward as a winger and midfielder, but Arsene Wenger saw in him the athleticism and reading of the game to thrive at full-back. It proved an inspired conversion, turning a versatile attacker into a dependable international right-back.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Lauren settled into the right-back berth and became part of the Invincibles, ever-present in the back four that went the 2003/04 league season unbeaten. Cool under pressure, he was also trusted from the penalty spot and tucked away important kicks. A Cameroon international throughout his time in north London, he gave the side balance and quiet authority before his Arsenal career wound down by 2007.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Lauren defended with a midfielder's poise, picking the right moment to step out and the right moment to hold. Strong, quick and unflustered, he rarely dived into challenges and seldom lost his head. His composure made him the ideal partner for a back line that prized control as much as steel."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2000",
+          "event": "Signs from Mallorca",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Wins the Double",
+          "claim": "c3"
+        },
+        {
+          "year": "2004",
+          "event": "Invincible league title",
+          "claim": "c2"
+        },
+        {
+          "year": "2007",
+          "event": "Departs Arsenal",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "2000, from Mallorca",
+          "claim": "c1"
+        },
+        {
+          "label": "Nation",
+          "value": "Cameroon"
+        },
+        {
+          "label": "Honours",
+          "value": "Invincible 2003/04",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "2007",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "lauren",
+        "right-back",
+        "invincibles",
+        "cameroon"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Signed from Mallorca in 2000 and converted from winger/midfielder to right-back",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "A Cameroon international and penalty taker who was an Invincible in the unbeaten 2003/04 season and departed by 2007",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c3",
+          "text": "Won the 2002 Double with Arsenal",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:sol-campbell",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Sol Campbell",
+      "subtitle": "Centre-back · 2001–2006",
+      "hero": {
+        "stat": "2001",
+        "label": "Free transfer from Tottenham"
+      },
+      "lede": "Few signings in Arsenal history caused a stir like Sol Campbell. A commanding England centre-half who crossed north London's great divide, he answered the controversy with imperious defending. Powerful, quick and dominant in the air, he anchored the back line through the club's finest modern era.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "Campbell rose through the ranks at Tottenham Hotspur, captaining the club and establishing himself as one of England's premier defenders. His decision to join Arsenal on a free transfer in 2001 remains the most controversial transfer in the club's history, inflaming the rivalry between the two north London sides. For Arsenal supporters, though, it was a coup that landed a centre-back at the peak of his powers.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Campbell delivered immediately, winning the Double in 2002 in his first season and forming a formidable defensive partnership. He was a pillar of the Invincibles, marshalling the back line through the unbeaten 2003/04 league campaign. He saved one of his biggest moments for last, scoring in the 2006 Champions League final in Paris, before leaving Arsenal that summer. Authoritative throughout, he embodied defensive leadership.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Campbell combined raw power with surprising pace, allowing him to defend on the front foot and recover when caught high. Dominant in aerial duels and physically imposing, he relished the battle with the league's best forwards and rarely came off second best. A natural leader, he organised those around him with presence alone."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2001",
+          "event": "Free transfer from Tottenham",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Wins the Double in his first season",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Invincible league title",
+          "claim": "c2"
+        },
+        {
+          "year": "2006",
+          "event": "Scores in the Champions League final, then departs",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "2001, free from Tottenham",
+          "claim": "c1"
+        },
+        {
+          "label": "Honours",
+          "value": "Double 2002, Invincible 2003/04",
+          "claim": "c2"
+        },
+        {
+          "label": "Big moment",
+          "value": "Scored in the 2006 Champions League final",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "2006",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        },
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        }
+      ],
+      "tags": [
+        "sol-campbell",
+        "centre-back",
+        "invincibles",
+        "england"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Joined on a free transfer from Tottenham in 2001, the most controversial signing in Arsenal's history",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Won the 2002 Double, was an Invincible in the unbeaten 2003/04 season, scored in the 2006 Champions League final and left Arsenal in 2006",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:ray-parlour",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Ray Parlour",
+      "subtitle": "Midfielder · 1989–2004",
+      "hero": {
+        "stat": "2002",
+        "label": "Screamer in the FA Cup final"
+      },
+      "lede": "The Romford Pele, as he was affectionately known, Ray Parlour was the heartbeat of midfield across two distinct Arsenal eras. A homegrown grafter who ran all day, he bridged the George Graham years and the Arsene Wenger revolution, and produced one of the great FA Cup final goals when it mattered most.",
+      "chapters": [
+        {
+          "title": "Before Arsenal",
+          "text": "An Essex boy through and through, Parlour came up through the Arsenal youth system and broke into the first team under George Graham. He was a one-club man at the top level, learning his trade in a side built on discipline and steel before adapting seamlessly to the more expansive football that arrived with Arsene Wenger. Few players spanned both eras with such reliability.",
+          "claim": "c1"
+        },
+        {
+          "title": "The Arsenal years",
+          "text": "Parlour gave Arsenal energy, work rate and a knack for the big occasion. His crowning moment came in the 2002 FA Cup final, when he unleashed a thunderous long-range strike against Chelsea to help win the Double. A trusted servant through trophy-laden seasons, he embodied the selfless midfield runner whose graft allowed the more celebrated names around him to shine. He left in 2004 after fifteen years of service.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Parlour was the engine: box to box, tireless, and tactically diligent. He covered ground others could not, did the unglamorous work, and chipped in with the odd spectacular goal. Honest and dependable, he was the kind of midfielder every great side needs and every manager trusts."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1989",
+          "event": "Comes through the youth ranks",
+          "claim": "c1"
+        },
+        {
+          "year": "2002",
+          "event": "Scores a screamer in the FA Cup final and wins the Double",
+          "claim": "c2"
+        },
+        {
+          "year": "2004",
+          "event": "Leaves Arsenal after fifteen years",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Nickname",
+          "value": "The Romford Pele"
+        },
+        {
+          "label": "Position",
+          "value": "Midfielder"
+        },
+        {
+          "label": "Big moment",
+          "value": "Screamer in the 2002 FA Cup final",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "2004",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:double-2001-02",
+          "label": "The 2002 Double"
+        },
+        {
+          "id": "season:2001-02",
+          "label": "2001/02"
+        },
+        {
+          "id": "trophy:pl-2003-04",
+          "label": "The Invincibles"
+        },
+        {
+          "id": "season:2003-04",
+          "label": "2003/04"
+        }
+      ],
+      "tags": [
+        "ray-parlour",
+        "midfielder",
+        "one-club-man",
+        "romford-pele"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "A homegrown one-club midfielder who broke through under George Graham before the Wenger era",
+          "sources": [
+            "Arsenal.com"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Scored a long-range screamer in the 2002 FA Cup final against Chelsea on the way to the Double and left Arsenal in 2004",
+          "sources": [
+            "Arsenal.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:charlie-george",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Charlie George",
+      "subtitle": "Forward · 1968–1975",
+      "hero": {
+        "stat": "1971",
+        "label": "Double-winning hero"
+      },
+      "lede": "The local boy who sealed the club's first Double. Charlie George was an Islington-born forward of swagger and flair who grew up on the North Bank and lived out every supporter's dream, scoring the extra-time winner in the 1971 FA Cup final and lying flat on the Wembley turf in the most famous celebration in the club's history.",
+      "chapters": [
+        {
+          "title": "One of our own",
+          "text": "Born in Islington, a stone's throw from the ground, Charlie George supported Arsenal from the North Bank before joining the club as an apprentice. Long-haired and fearless, he broke into the first team at the end of the 1960s as a forward of rare natural talent, equally capable of a thunderous shot or a moment of improvisation. To the supporters he was one of their own made good, a genuine terrace idol in an age before football's modern distances.",
+          "claim": "c1"
+        },
+        {
+          "title": "The 1971 Double",
+          "text": "George's defining moment came in 1971. With the league title already secured at Tottenham days earlier, Arsenal met Liverpool in the FA Cup final at Wembley. After Liverpool led in extra time and Eddie Kelly equalised, George struck a fierce shot from around twenty yards past Ray Clemence to win it 2-1 and complete the club's first League and FA Cup Double. He sank to the turf on his back, arms outstretched, waiting to be lifted by his team-mates — an image burned into the club's folklore. He left Arsenal in 1975.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A forward of touch, vision and ferocious shooting, George combined the cool of a creator with the instincts of a finisher. He played with a swagger that thrilled the terraces, never more than when the stage was biggest, and remains one of the most beloved figures of the club's first Double-winning era."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1968",
+          "event": "Joins the club he grew up supporting",
+          "claim": "c1"
+        },
+        {
+          "year": "1971",
+          "event": "Scores the extra-time winner in the FA Cup final to seal the Double",
+          "claim": "c2"
+        },
+        {
+          "year": "1975",
+          "event": "Leaves Arsenal",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Born",
+          "value": "Islington, a local boy",
+          "claim": "c1"
+        },
+        {
+          "label": "Defining moment",
+          "value": "1971 FA Cup final winner",
+          "claim": "c2"
+        },
+        {
+          "label": "Honour",
+          "value": "1971 Double",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "1975",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "person:frank-mclintock",
+          "label": "Frank McLintock"
+        }
+      ],
+      "tags": [
+        "charlie-george",
+        "forward",
+        "double-1971",
+        "north-bank"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Charlie George was an Islington-born forward and lifelong Arsenal supporter who joined the club he grew up watching, breaking into the first team as a forward of flair around 1968.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Charlie George scored the extra-time winner in the 1971 FA Cup final, a fierce shot past Liverpool's Ray Clemence to win it 2-1 and complete Arsenal's first League and FA Cup Double, then lay flat on the Wembley turf in his famous celebration; he left Arsenal in 1975.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:frank-mclintock",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Frank McLintock",
+      "subtitle": "Defender · 1964–1973",
+      "hero": {
+        "stat": "1971",
+        "label": "Double-winning captain"
+      },
+      "lede": "The captain who lifted the club's first Double. A Scottish wing-half remade into a commanding centre-half, Frank McLintock led the 1970/71 side to the League and FA Cup Double and was crowned Footballer of the Year, the inspirational heart of one of the great Arsenal teams.",
+      "chapters": [
+        {
+          "title": "Before the captaincy",
+          "text": "McLintock arrived from Leicester City in 1964, a combative and intelligent Scot who had already tasted Wembley heartbreak in cup finals. Converted from wing-half to centre-half, he found his finest form at the back, where his reading of the game and force of personality marked him out as a leader. He was made captain and became the figure around whom manager Bertie Mee built his side.",
+          "claim": "c1"
+        },
+        {
+          "title": "The 1971 Double",
+          "text": "McLintock captained Arsenal to the League and FA Cup Double in 1970/71, the title sealed with a win at Tottenham and the cup won 2-1 after extra time against Liverpool at Wembley. It was the crowning achievement of his career and one of the proudest moments in the club's history. He was voted Footballer of the Year in 1971, recognition of his leadership and consistency, before leaving Arsenal in 1973.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A born leader, McLintock combined a tackler's bite with the composure to organise those around him. Strong, brave and tactically sharp, he drove his team-mates on by example and word alike — the captain every great side is built around."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1964",
+          "event": "Signs from Leicester City",
+          "claim": "c1"
+        },
+        {
+          "year": "1971",
+          "event": "Captains the League and FA Cup Double and is voted Footballer of the Year",
+          "claim": "c2"
+        },
+        {
+          "year": "1973",
+          "event": "Leaves Arsenal",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Signed",
+          "value": "1964, from Leicester City",
+          "claim": "c1"
+        },
+        {
+          "label": "Role",
+          "value": "Captain, centre-half",
+          "claim": "c1"
+        },
+        {
+          "label": "Honour",
+          "value": "1971 Double; Footballer of the Year 1971",
+          "claim": "c2"
+        },
+        {
+          "label": "Left",
+          "value": "1973",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "person:charlie-george",
+          "label": "Charlie George"
+        }
+      ],
+      "tags": [
+        "mclintock",
+        "captain",
+        "defender",
+        "double-1971"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Frank McLintock signed for Arsenal from Leicester City in 1964 and was converted from wing-half to centre-half, becoming the club's captain.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Frank McLintock captained Arsenal to the 1970/71 League and FA Cup Double, the cup won 2-1 after extra time against Liverpool, and was voted Footballer of the Year in 1971; he left Arsenal in 1973.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:david-oleary",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "David O'Leary",
+      "subtitle": "Defender · 1975–1993",
+      "hero": {
+        "stat": "722",
+        "label": "Appearances — a club record"
+      },
+      "lede": "The club's record appearance holder. A graceful, unflappable centre-half who served Arsenal across three decades, David O'Leary made a record 722 appearances and bridged two great eras — from the late-1970s cup runs to George Graham's title-winning sides.",
+      "chapters": [
+        {
+          "title": "A career of service",
+          "text": "O'Leary came through the Arsenal ranks and made his debut in 1975 as a teenager, beginning a relationship with the club that would last almost two decades. Elegant and composed for a defender, he read the game beautifully and rarely needed to resort to the rugged. Over eighteen years he became a fixture in the heart of the defence, the dependable constant through changing managers and changing styles.",
+          "claim": "c1"
+        },
+        {
+          "title": "Records and titles",
+          "text": "O'Leary went on to make 722 appearances for Arsenal, a club record that still stands. He won the League title in 1989 and again in 1991 under George Graham, having played in the 1979 FA Cup final win earlier in his career, and added the FA Cup and League Cup Double in 1993 towards the end of his time at the club. Few players have given Arsenal such long and loyal service.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "O'Leary defended with calm and class, an intelligent reader of danger who preferred to intercept rather than dive in. Comfortable in possession and assured under pressure, he was the unhurried presence at the back that allowed others to play, a model of consistency across an exceptionally long career."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1975",
+          "event": "Makes his debut as a teenager",
+          "claim": "c1"
+        },
+        {
+          "year": "1989",
+          "event": "League champion under George Graham",
+          "claim": "c2"
+        },
+        {
+          "year": "1991",
+          "event": "League champion again",
+          "claim": "c2"
+        },
+        {
+          "year": "1993",
+          "event": "Wins the FA Cup and League Cup Double",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Debut",
+          "value": "1975",
+          "claim": "c1"
+        },
+        {
+          "label": "Appearances",
+          "value": "722 — a club record",
+          "claim": "c2"
+        },
+        {
+          "label": "Honours",
+          "value": "League titles 1989 & 1991; FA Cup",
+          "claim": "c2"
+        },
+        {
+          "label": "Loyalty",
+          "value": "Eighteen years at the club",
+          "claim": "c1"
+        }
+      ],
+      "links": [
+        {
+          "id": "trophy:div1-1988-89",
+          "label": "Anfield '89"
+        },
+        {
+          "id": "season:1988-89",
+          "label": "1988/89"
+        },
+        {
+          "id": "trophy:div1-1990-91",
+          "label": "1990/91 Champions"
+        },
+        {
+          "id": "season:1990-91",
+          "label": "1990/91"
+        },
+        {
+          "id": "person:tony-adams",
+          "label": "Tony Adams"
+        }
+      ],
+      "tags": [
+        "oleary",
+        "defender",
+        "record-appearances",
+        "graham"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "David O'Leary came through the Arsenal ranks and made his debut in 1975 as a teenager, going on to serve the club as a centre-half for eighteen years.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "David O'Leary holds Arsenal's appearance record with 722 appearances; he won the League title in 1989 and 1991 under George Graham, played in the 1979 FA Cup final win, and won the FA Cup and League Cup Double in 1993.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:liam-brady",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Liam Brady",
+      "subtitle": "Midfielder · 1973–1980",
+      "hero": {
+        "stat": "1979",
+        "label": "FA Cup winner and Footballer of the Year"
+      },
+      "lede": "Chippy. A midfielder of the most beautiful left foot of his generation, Liam Brady was the creative heartbeat of the late-1970s Arsenal, the man who made the team tick, won the 1979 FA Cup and was crowned Footballer of the Year before taking his talents to Italy.",
+      "chapters": [
+        {
+          "title": "The left foot",
+          "text": "Brady came through the Arsenal youth system as a Dublin-born teenager and broke into the side in the mid-1970s, quickly becoming its most influential player. Blessed with vision, balance and a wand of a left foot, he dictated games from midfield with passes others could not see. By the end of the decade he was widely regarded as one of the finest midfielders in Europe and the undisputed star of the team.",
+          "claim": "c1"
+        },
+        {
+          "title": "1979 and Italy",
+          "text": "Brady's signature moment came in the 1979 FA Cup final against Manchester United, when his run and pass set up Alan Sunderland's late winner in a 3-2 victory remembered as the Five-Minute Final. He was voted PFA Players' Player of the Year for that 1978/79 season, recognition of his brilliance. In 1980 he left Arsenal for Juventus in Italy, where he won the Serie A title, his departure leaving a creative void the club took years to fill.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "A pure playmaker, Brady glided across the pitch and stroked passes with an ease that bordered on the contemptuous. He carried the team's attacking burden almost single-handed in his pomp, a footballer of grace and intelligence whose left foot is still spoken of with reverence."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1973",
+          "event": "Joins the Arsenal youth system",
+          "claim": "c1"
+        },
+        {
+          "year": "1979",
+          "event": "Sets up the winner in the FA Cup final and is voted Players' Player of the Year",
+          "claim": "c2"
+        },
+        {
+          "year": "1980",
+          "event": "Leaves for Juventus",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "From",
+          "value": "Dublin, via the youth ranks",
+          "claim": "c1"
+        },
+        {
+          "label": "Defining moment",
+          "value": "Assist in the 1979 FA Cup final",
+          "claim": "c2"
+        },
+        {
+          "label": "Individual",
+          "value": "PFA Players' Player of the Year 1978/79",
+          "claim": "c2"
+        },
+        {
+          "label": "Departure",
+          "value": "1980, to Juventus",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "person:david-oleary",
+          "label": "David O'Leary"
+        }
+      ],
+      "tags": [
+        "brady",
+        "midfielder",
+        "playmaker",
+        "chippy"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Liam Brady, born in Dublin, came through the Arsenal youth system and broke into the team in the mid-1970s as its most influential midfielder, a creative playmaker celebrated for his left foot.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Liam Brady set up Alan Sunderland's winner in Arsenal's 3-2 win over Manchester United in the 1979 FA Cup final and was voted PFA Players' Player of the Year for the 1978/79 season; he left Arsenal for Juventus in 1980, where he won the Serie A title.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person:cliff-bastin",
+      "kind": "legend",
+      "continuity": "historical",
+      "title": "Cliff Bastin",
+      "subtitle": "Forward · 1929–1947",
+      "hero": {
+        "stat": "178",
+        "label": "Goals — a record for nearly 60 years"
+      },
+      "lede": "Boy Bastin. A prodigious wide forward of Herbert Chapman's all-conquering 1930s side, Cliff Bastin scored 178 goals for Arsenal — a club record that stood for nearly sixty years until Ian Wright finally surpassed it in 1997.",
+      "chapters": [
+        {
+          "title": "The Chapman era",
+          "text": "Bastin made his Arsenal debut in 1929 as a teenager, earning the nickname Boy Bastin for his precocious talent. Operating as an outside-left in Herbert Chapman's revolutionary side, he cut inside to score with remarkable regularity for a wide player. Across the 1930s he was a central figure in the most dominant Arsenal team of the pre-war age, winning a succession of League titles and FA Cups.",
+          "claim": "c1"
+        },
+        {
+          "title": "A record that endured",
+          "text": "Bastin finished his Arsenal career with 178 goals, almost all of them scored before the Second World War interrupted the game. It was a club goalscoring record that would stand for close to sixty years, until Ian Wright surpassed it in 1997. That longevity speaks to the scale of his achievement: a winger out-scoring centre-forwards across a glittering decade for one of English football's first great teams.",
+          "claim": "c2"
+        },
+        {
+          "title": "How he played",
+          "text": "Bastin played wide but thought like a striker, drifting infield to arrive in the box and finishing with a calm beyond his years. Quick, composed and deadly, he turned the outside-left position into a goalscoring one and set a standard that defined the club for generations."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1929",
+          "event": "Makes his Arsenal debut as a teenager",
+          "claim": "c1"
+        },
+        {
+          "year": "1930",
+          "event": "Central to Chapman's title-winning and cup-winning side",
+          "claim": "c1"
+        },
+        {
+          "year": "1947",
+          "event": "Ends his Arsenal career with 178 goals",
+          "claim": "c2"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Debut",
+          "value": "1929, as a teenager",
+          "claim": "c1"
+        },
+        {
+          "label": "Goals",
+          "value": "178 — a club record for nearly 60 years",
+          "claim": "c2"
+        },
+        {
+          "label": "Era",
+          "value": "Herbert Chapman's 1930s side",
+          "claim": "c1"
+        },
+        {
+          "label": "Record broken by",
+          "value": "Ian Wright, 1997",
+          "claim": "c2"
+        }
+      ],
+      "links": [
+        {
+          "id": "person:ian-wright",
+          "label": "Ian Wright"
+        }
+      ],
+      "tags": [
+        "bastin",
+        "forward",
+        "chapman",
+        "goalscorer"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Cliff Bastin made his Arsenal debut in 1929 as a teenager, nicknamed Boy Bastin, and was a central figure as an outside-left in Herbert Chapman's title-winning and cup-winning Arsenal side of the 1930s.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        },
+        {
+          "id": "c2",
+          "text": "Cliff Bastin scored 178 goals for Arsenal, a club record that stood for nearly sixty years until Ian Wright surpassed it in 1997.",
+          "sources": [
+            "Arsenal.com",
+            "the historical record"
+          ]
+        }
+      ]
+    }
+  ],
+  "redirects": {}
+}

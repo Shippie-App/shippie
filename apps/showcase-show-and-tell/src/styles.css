@@ -1,0 +1,216 @@
+/* Canonical Shippie tokens. Show and Tell uses marigold for the
+   ephemeral "look at this" beat — distinct from sunset's "do this". */
+@import "@shippie/design-tokens/tokens.css";
+
+:root {
+  color-scheme: light;
+  --bg: var(--cream-bg);
+  --fg: var(--cream-text);
+  --muted: var(--cream-secondary);
+  --line: var(--cream-border);
+  --accent: var(--marigold);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 20px 40px; }
+header h1 { margin: 0 0 4px; font-size: 28px; font-weight: 600; color: var(--accent); }
+header p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+
+.mesh {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.mesh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.mesh-controls span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.mesh-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0 14px;
+  font-size: 13px;
+  color: inherit;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mesh-controls button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #14120f;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mesh-live {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mesh-live strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(224, 179, 69, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.mesh-live span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.mesh-live .ghost {
+  margin-left: auto;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.error {
+  color: #d65a3a;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.compose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.compose input {
+  flex: 1 1 160px;
+  min-width: 0;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0 16px;
+  font-size: 14px;
+  color: inherit;
+}
+.compose button {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #14120f;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.compose button:disabled { opacity: 0.5; cursor: not-allowed; }
+.compose input:disabled { background: rgba(0, 0, 0, 0.04); }
+
+.feed ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.feed li {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.feed li small { color: var(--muted); font-size: 11px; display: block; margin-bottom: 4px; }
+.feed li p { margin: 0; font-size: 14px; }
+.feed li a { color: var(--accent); word-break: break-all; }
+.empty { color: var(--muted); font-size: 14px; }
+
+/* ── Shippie pattern moves: Fraunces · eyebrow · big numeric · code ── */
+
+:root {
+  --font-display: var(--font-heading, 'Fraunces', 'Iowan Old Style', Georgia, serif);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.item-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+  color: var(--accent);
+}
+.item-numeric .unit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 0.35em;
+  margin-left: 0.2em;
+}
+
+.room-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+}
+.page-hero h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.compose-help {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.room-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.room-badge-live {
+  background: rgba(116, 165, 127, 0.18);
+  color: #2f6a3f;
+}
+.room-badge-off {
+  background: rgba(120, 120, 120, 0.14);
+  color: var(--muted);
+}

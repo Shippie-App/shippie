@@ -1,0 +1,29 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Invaders",
+  "slug": "invaders",
+  "description": "Fixed-shooter arcade. 11x5 alien formation, eroding bunkers, boss every 5 waves, 3 ship types, synthwave skin.",
+  "icon": "/icon.svg",
+  "theme_color": "#15131F",
+  "background_color": "#15131F",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "arcade-cabinet"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-invaders",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "invaders",
+    "schema": "invaders.v1"
+  }
+}

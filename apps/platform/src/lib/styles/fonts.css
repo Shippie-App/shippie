@@ -1,0 +1,58 @@
+/* Shippie brand fonts — self-hosted, platform-owned.
+ *
+ * Files live in apps/platform/static/__shippie/fonts/ (NOT symlinked from the
+ * showcase __shippie-run bake dirs — those get cleaned by prepare-showcases).
+ * All three are variable fonts, so a single file covers the weight range the
+ * tokens use:
+ *   Source Serif 4  --font-heading  (display)   300–900  font-display: optional
+ *   Geist           --font-body     (body)      300–700  font-display: swap
+ *   JetBrains Mono  --font-mono     (eyebrow)   400–700  font-display: swap
+ *
+ * Source Serif 4 uses `optional`: it is display-only, so if it isn't cached by first
+ * paint we never block or swap the heading — avoiding the worst CLS source.
+ * Body + mono use `swap` so text is always readable immediately.
+ *
+ * The size-adjust / *-override metrics align each web font's box with its
+ * system fallback so the swap (or non-swap) does not reflow line boxes.
+ */
+
+/* Source Serif 4 — display / headings (variable, roman) */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: optional;
+  src: url('/__shippie/fonts/source-serif-4-var.woff2') format('woff2');
+  /* Aligns Source Serif 4 box to the Georgia/serif fallback to minimise CLS. */
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Geist — body / UI (variable) */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/__shippie/fonts/geist-var.woff2') format('woff2');
+  /* Tuned against the system-ui / -apple-system fallback. */
+  size-adjust: 100%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+/* JetBrains Mono — eyebrows / captions / code (variable) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/__shippie/fonts/jetbrains-mono-var.woff2') format('woff2');
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}

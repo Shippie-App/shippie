@@ -1,0 +1,108 @@
+/* ── Shippie showcase typography handshake ───────────────────────── */
+:root {
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --line: rgba(230, 237, 243, 0.12);
+  --accent: #59D98E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button { font: inherit; cursor: pointer; }
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* ── Thin top bar ─────────────────────────────────────────────────── */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  height: 44px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+}
+.bar-title {
+  font-family: 'Press Start 2P', var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.bar-actions {
+  display: flex;
+  gap: 4px;
+}
+.bar-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.bar-btn:active { background: rgba(89, 217, 142, 0.15); }
+
+/* ── Canvas wrapper — fills remaining height, letterboxes canvas ───── */
+.canvas-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060a0f;
+  touch-action: none;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  /* CSS size set by JS */
+}
+
+/* ── Hint line ────────────────────────────────────────────────────── */
+/* On portrait phones the canvas fills the full wrapper; the hint sits
+   over the bottom-band grass continuation via absolute positioning.   */
+.hint {
+  position: absolute;
+  bottom: max(8px, env(safe-area-inset-bottom, 8px));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  pointer-events: none;
+  transition: opacity 600ms ease;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.hint.faded { opacity: 0; }
+
+/* ── Safe-area padding for bar ────────────────────────────────────── */
+.bar {
+  padding-left: max(12px, env(safe-area-inset-left, 12px));
+  padding-right: max(12px, env(safe-area-inset-right, 12px));
+}

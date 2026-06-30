@@ -1,0 +1,254 @@
+/* ── Shippie showcase typography handshake ───────────────────────── */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F8F1E0;
+  --fg: #2A1F16;
+  --muted: #6B5C4A;
+  --line: rgba(42, 31, 22, 0.16);
+  --accent: #C97B2D;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+button { font: inherit; }
+
+.app {
+  min-height: 100%;
+  padding: 16px 20px 80px;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h1 { margin: 0; font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.muted { color: var(--muted); font-size: 13px; }
+.muted.small { font-size: 12px; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+.ghost {
+  height: 36px; padding: 0 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.mode-row { display: flex; gap: 6px; }
+.tab {
+  height: auto; padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.grid-wrap {
+  position: relative;
+}
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: rgba(42, 31, 22, 0.06);
+  aspect-ratio: 1 / 1;
+}
+
+.gem {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: gem-spawn 220ms ease-out;
+}
+.gem:active { transform: scale(0.94); }
+.gem.selected {
+  outline: 3px solid var(--fg);
+  outline-offset: -2px;
+  transform: scale(1.06);
+  z-index: 1;
+  filter: brightness(1.1);
+}
+.gem.special {
+  font-size: 22px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7), 0 0 12px rgba(255, 255, 255, 0.45);
+  animation: special-pulse 1.4s ease-in-out infinite, gem-spawn 220ms ease-out;
+}
+.gem.special.special-bomb { animation: special-spin 2.5s linear infinite, gem-spawn 220ms ease-out; }
+.gem.special.special-rainbow { animation: special-rainbow 2s linear infinite; }
+
+@keyframes gem-spawn {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+@keyframes special-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7), 0 0 8px rgba(255, 255, 255, 0.4); }
+  50%      { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.75); }
+}
+@keyframes special-spin {
+  from { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 0 14px rgba(255, 100, 50, 0.5); transform: rotate(0deg); }
+  to   { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 0 14px rgba(255, 100, 50, 0.5); transform: rotate(360deg); }
+}
+@keyframes special-rainbow {
+  0%   { filter: hue-rotate(0deg)   brightness(1.1); }
+  100% { filter: hue-rotate(360deg) brightness(1.1); }
+}
+
+.score-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 4;
+  animation: score-rise 700ms ease-out forwards;
+}
+@keyframes score-rise {
+  0%   { transform: translateY(0)    scale(0.8); opacity: 0; }
+  20%  { transform: translateY(-6px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(-32px) scale(1);  opacity: 0; }
+}
+
+.combo-banner {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  background: linear-gradient(135deg, var(--accent), #E84A2D);
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 6;
+  pointer-events: none;
+  animation: banner-in 260ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
+             banner-out 240ms ease-in 760ms forwards;
+}
+@keyframes banner-in {
+  from { transform: translate(20px, -10px) scale(0.7); opacity: 0; }
+  to   { transform: translate(0, 0) scale(1);          opacity: 1; }
+}
+@keyframes banner-out {
+  from { opacity: 1; transform: translate(0, 0); }
+  to   { opacity: 0; transform: translate(20px, -10px); }
+}
+
+.overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  background: rgba(248, 241, 224, 0.94);
+  border: 1px solid var(--line);
+}
+.finish-line { margin: 0; font-family: 'Fraunces', serif; font-size: 20px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button.primary, button.ghost {
+  height: 42px; padding: 0 18px;
+  border: 1px solid var(--fg); background: transparent; color: var(--fg);
+  cursor: pointer; border-radius: 0;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.ghost { border-color: var(--line); color: var(--muted); }
+.footer { display: flex; justify-content: center; margin-top: auto; }
+
+.shake-once {
+  animation: lustre-shake 360ms ease;
+}
+@keyframes lustre-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 2px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-4px, 4px); }
+  80% { transform: translate(4px, -2px); }
+}
+
+.cascade-announce {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #F4B860, #E84A2D);
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(232, 74, 45, 0.45);
+  animation: announce-in 200ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
+             announce-out 240ms ease-in 0.85s forwards;
+}
+@keyframes announce-in {
+  from { transform: translateX(-50%) translateY(8px) scale(0.6); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0)   scale(1);   opacity: 1; }
+}
+@keyframes announce-out {
+  from { opacity: 1; }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-12px) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake-once, .cascade-announce { animation: none !important; }
+}
+
+/* ── Shippie showcase shared moves: eyebrow / numeric / code / hero ── */
+.eyebrow { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.score-numeric, .move-count, .time-left { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.018em; line-height: 0.95; }
+.score-numeric.size-hero, .move-count.size-hero, .time-left.size-hero { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+.score-numeric.size-card, .move-count.size-card, .time-left.size-card { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.score-numeric .unit, .move-count .unit, .time-left .unit { font-size: 0.45em; font-weight: 600; color: var(--muted); vertical-align: 0.35em; margin-left: 0.2em; }
+.game-code, .level-code { font-family: var(--font-mono); font-style: italic; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent, currentColor); text-transform: uppercase; }
+.title-hero { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.022em; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 0.95; }
+.title-hero em { font-style: italic; color: var(--accent, currentColor); }

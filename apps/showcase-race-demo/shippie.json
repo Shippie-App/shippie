@@ -1,0 +1,68 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Hackney Half Marathon 2026",
+  "slug": "race-demo",
+  "description": "Race guide. GPS works offline. No signal needed.",
+  "icon": "/icon.svg",
+  "theme_color": "#00D4AA",
+  "background_color": "#0A0A0A",
+  "visibility": "private",
+  "owner": "hello@shippie.app",
+  "shareableLink": true,
+  "offline": true,
+  "display": "standalone",
+  "orientation": "portrait",
+  "permissions": {
+    "auth": false,
+    "storage": "rw",
+    "files": false,
+    "analytics": false,
+    "external_network": false
+  },
+  "requested_permissions": ["geolocation", "haptics"],
+  "intents": {
+    "provides": ["race.finished", "race.cutoff-risk", "race.gps-fix"],
+    "consumes": []
+  },
+  "data": {
+    "mode": "shippie-documents",
+    "documents": ["race-telemetry", "race-progress"],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited",
+    "localStorage": {
+      "keys": ["race-demo.telemetry", "race-demo.finish"],
+      "prefixes": ["race-demo."]
+    }
+  },
+  "data_schemas": {
+    "race_telemetry": {
+      "id": "text primary key",
+      "covered_km": "real",
+      "pace_seconds_per_km": "integer",
+      "recorded_at": "datetime"
+    },
+    "race_finish": {
+      "id": "text primary key",
+      "bib": "text",
+      "chip_time_seconds": "integer",
+      "finished_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "archived",
+    "category": "health-fitness",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-race-demo",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "race-demo",
+    "schema": "race-demo.v1"
+  },
+  "entry": "index.html"
+}

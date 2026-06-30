@@ -1,0 +1,803 @@
+/* Canonical Shippie tokens — sunset/sage/marigold, Fraunces, sharp corners.
+   Journal inherits the dark default and remaps its sentiment palette to
+   canonical tones (sage for positive, sunset-dim for negative). The blue
+   --accent of the old build is gone; everything's sunset now. */
+@import "@shippie/design-tokens/tokens.css";
+
+/* ── Shippie typography handshake — Fraunces 4-weight ─────────── */
+
+:root {
+  --font-display: var(--font-heading);
+  /* Journal-specific aliases on top of canonical tokens. --bg / --surface
+     flow from canonical (no local override). The remaining names stay so
+     the existing 400+ lines downstream don't need a global rename. */
+  --fg: var(--text);
+  --muted: var(--text-light);
+  --line: var(--border-light);
+  --accent: var(--sunset);
+  --positive: var(--sage-leaf);
+  --neutral: var(--text-light);
+  --negative: var(--sunset-dim);
+  --safe-top: env(safe-area-inset-top, 0);
+  --safe-bottom: env(safe-area-inset-bottom, 0);
+  /* Patina: 0 = brand-new, 1 = a year of use. Dark theme warms toward
+     deep amber as it climbs — barely perceptible by design. */
+  --shippie-patina-warmth: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* Solid fallback for browsers without color-mix() (<85% support). */
+  background: var(--bg);
+  background: color-mix(
+    in oklab,
+    var(--bg) calc(100% - var(--shippie-patina-warmth) * 14%),
+    #1a0e08 calc(var(--shippie-patina-warmth) * 14%)
+  );
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background 1.2s ease-out;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app {
+  min-height: 100%;
+  padding-top: var(--safe-top);
+  padding-bottom: calc(72px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.banner {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.page {
+  padding: 16px 20px 40px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-header h1 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+button {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.muted.small,
+.small {
+  font-size: 13px;
+}
+
+.title-input,
+.body-input,
+.search-input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--fg);
+  padding: 12px 14px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.title-input {
+  font-size: 18px;
+}
+
+.body-input {
+  resize: vertical;
+  min-height: 240px;
+  line-height: 1.6;
+  /* 2px radius smooths the resize-handle bevel without softening the
+     overall sharp-corner brand language. */
+  border-radius: 2px;
+}
+
+.analysis-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.topic-pill {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1px solid;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mood-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.mood-score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.entry-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entry-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.entry-card-share {
+  margin-left: auto;
+  height: 44px;
+  width: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.entry-card-share:hover { background: rgba(232, 96, 60, 0.12); }
+
+.entry-card-date {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.entry-card-topic {
+  background: rgba(232, 96, 60, 0.15);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 0;
+}
+
+.entry-card-title {
+  font-size: 16px;
+  margin: 0;
+}
+
+.entry-card-body {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.entry-card-highlight {
+  margin: 0;
+  font-size: 12px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.filter-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 6px 14px;
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pill-count {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  padding: 0 6px;
+  line-height: 1.7;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-form .search-input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.chart-figure {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 12px 6px;
+  margin: 0;
+}
+
+.sentiment-chart {
+  width: 100%;
+  height: auto;
+}
+
+.chart-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-area {
+  fill: rgba(232, 96, 60, 0.18);
+  stroke: none;
+}
+
+.chart-dot {
+  fill: var(--accent);
+}
+
+.chart-dot-positive {
+  fill: var(--positive);
+}
+
+.chart-dot-negative {
+  fill: var(--negative);
+}
+
+.chart-dot-neutral {
+  fill: var(--neutral);
+}
+
+.chart-tick,
+.chart-axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.bottom-tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + var(--safe-bottom));
+  display: flex;
+  justify-content: space-around;
+  z-index: 5;
+}
+
+.tab {
+  flex: 1;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  height: 40px;
+  font-size: 13px;
+}
+
+.tab-active {
+  color: var(--fg);
+  background: rgba(232, 96, 60, 0.15);
+}
+
+/* P3 — three-tap quick entry. */
+.quick-entry {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.quick-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.quick-stepper li {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.quick-stepper li.active {
+  background: rgba(232, 96, 60, 0.2);
+  border-color: rgba(232, 96, 60, 0.5);
+  color: #fff;
+}
+.quick-stepper li.done {
+  background: rgba(232, 96, 60, 0.4);
+  color: #fff;
+  border-color: rgba(232, 96, 60, 0.6);
+}
+.quick-entry .step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quick-entry .step h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+.quick-entry input[type='range'] {
+  width: 100%;
+  accent-color: rgba(232, 96, 60, 0.7);
+}
+.mood-readout {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  color: rgba(232, 96, 60, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+.prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.prompt-chips .chip {
+  background: rgba(232, 96, 60, 0.1);
+  border: 1px dashed rgba(232, 96, 60, 0.4);
+  color: rgba(232, 96, 60, 0.95);
+  border-radius: 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.prompt-chips .chip:hover {
+  background: rgba(232, 96, 60, 0.18);
+}
+.quick-entry textarea {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  padding: 12px;
+  font: inherit;
+  resize: vertical;
+}
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.quick-summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.quick-body {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 14px;
+  color: var(--fg);
+  white-space: pre-wrap;
+}
+
+/* P5 — sentiment sparkline above the entry textarea. Hides when the
+   AI worker reports unavailable; the writing flow keeps working. */
+.sentiment-sparkline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  background: rgba(232, 96, 60, 0.08);
+  border: 1px solid rgba(232, 96, 60, 0.25);
+  border-radius: 0;
+  color: rgba(232, 96, 60, 0.9);
+}
+.sentiment-sparkline svg {
+  width: 100%;
+  height: 56px;
+  flex: 1;
+}
+.sentiment-sparkline figcaption {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.sentiment-sparkline[data-polarity='positive'] {
+  border-color: rgba(94, 167, 119, 0.35);
+  background: rgba(94, 167, 119, 0.08);
+  color: rgba(94, 167, 119, 1);
+}
+.sentiment-sparkline[data-polarity='negative'] {
+  border-color: rgba(214, 90, 58, 0.35);
+  background: rgba(214, 90, 58, 0.08);
+  color: rgba(214, 90, 58, 1);
+}
+
+/* ── Share sheet + Import card ───────────────────────────────── */
+.share-sheet-overlay,
+.import-card-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  animation: share-fade 200ms ease-out;
+}
+.import-card-overlay {
+  align-items: center;
+  padding: 16px;
+  z-index: 60;
+}
+.share-sheet,
+.import-card {
+  background: var(--surface);
+  color: var(--fg);
+  width: 100%;
+  max-width: 460px;
+  padding: 20px 20px calc(28px + var(--safe-bottom));
+  border-top: 3px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.32);
+  animation: share-rise 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.import-card {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 20px 20px 24px;
+}
+.share-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.share-sheet-header h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+}
+.share-sheet-close {
+  height: 32px;
+  width: 32px;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+.share-sheet-blurb {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.share-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.share-qr-frame {
+  width: 240px;
+  height: 240px;
+  background: #FAF7EF;
+  padding: 10px;
+  box-sizing: content-box;
+}
+.share-qr-frame svg { width: 100%; height: 100%; display: block; }
+.share-qr-fallback {
+  border: 1px dashed var(--line);
+  padding: 14px;
+  text-align: center;
+}
+.share-url-row {
+  display: flex;
+  align-items: center;
+  background: rgba(232, 96, 60, 0.10);
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+}
+.share-url {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+  flex: 1;
+  min-width: 0;
+  color: var(--accent);
+}
+.share-sheet-actions {
+  display: flex;
+  gap: 8px;
+}
+.share-sheet-actions button {
+  flex: 1;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.share-author {
+  text-align: center;
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.share-pin {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share-pin button {
+  align-self: flex-start;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 0;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.share-pin button:hover { background: rgba(232, 96, 60, 0.08); }
+.share-pin button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Import card — shared structure with the share sheet but centered */
+.import-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.import-card-header h2 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.import-badge {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.import-badge-ok { color: var(--accent); }
+.import-badge-warn { color: var(--marigold, #C28A2D); }
+.import-badge-err { color: var(--negative, #d65a3a); }
+.import-fingerprint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+.import-card-section {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.import-notes {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.import-error { margin: 0; color: var(--negative, #d65a3a); }
+.import-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.import-card-actions button {
+  flex: 1;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@keyframes share-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes share-rise {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-sheet-overlay,
+  .import-card-overlay,
+  .share-sheet,
+  .import-card { animation: none; }
+}
+
+/* ── Shippie design-pattern primitives (4-move handshake) ───────
+   Journal edition: entry-numeric for streaks / word counts,
+   entry-code for date stamps. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page-hero h1,
+.app-header h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+}
+.page-hero h1 em,
+.app-header h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.entry-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+}
+.entry-numeric.size-card { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.entry-numeric .unit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 0.35em;
+  margin-left: 0.2em;
+}
+
+.entry-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}

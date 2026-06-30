@@ -1,0 +1,30 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Tab",
+  "slug": "tab",
+  "description": "Split a bill across nearby phones. No accounts. The room code lives only on these phones.",
+  "icon": "/icon.svg",
+  "theme_color": "#E8C547",
+  "background_color": "#FBF5E8",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "tab-item-added",
+      "tab-settled"
+    ]
+  },
+  "curation": {
+    "surface": "featured",
+    "category": "social",
+    "tier": "public-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-tab",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "tab",
+    "schema": "tab.v1"
+  }
+}

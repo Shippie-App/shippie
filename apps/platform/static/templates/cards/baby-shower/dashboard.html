@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{PARENTS}} — Baby shower RSVP dashboard</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fffdfa" />
+
+    <!--
+      Shippie Cards — baby-shower RSVP dashboard (collects RSVP + advice).
+      Self-contained. Reads the collection with the collector read token and
+      mirrors the summarise / CSV logic from src/lib/cards/rsvp.ts.
+      Setup fills {{PARENTS}} {{COLLECTION_ID}}.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #fffdfa;
+        --ink: #3a342f;
+        --ink-soft: #807468;
+        --sage: #8a9a78;
+        --sage-deep: #5f7050;
+        --blush: #d9a6a0;
+        --blush-deep: #c07d77;
+        --honey: #d4a24a;
+        --hair: #ece4d8;
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body: 'EB Garamond', Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1.2rem, 5vw, 2.4rem) 3rem;
+      }
+
+      header.head {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      header.head .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--blush-deep);
+        margin: 0 0 0.6rem;
+      }
+      header.head h1 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: clamp(2rem, 7vw, 3rem);
+        margin: 0;
+      }
+
+      .card {
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        padding: clamp(1.3rem, 4vw, 2rem);
+        background: #fff;
+      }
+
+      /* token gate */
+      .gate label {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.5rem;
+      }
+      .gate .row {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      input[type='password'],
+      input[type='text'] {
+        flex: 1;
+        min-width: 200px;
+        font-family: var(--body);
+        font-size: 1rem;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.7rem 0.8rem;
+        color: var(--ink);
+      }
+      input:focus {
+        outline: none;
+        border-color: var(--blush);
+      }
+      button {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        cursor: pointer;
+        border-radius: 3px;
+        border: 1px solid var(--blush-deep);
+        background: var(--blush-deep);
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        transition: background 0.2s ease;
+      }
+      button:hover {
+        background: #a96860;
+      }
+      button.ghost {
+        background: #fff;
+        color: var(--blush-deep);
+      }
+      button.ghost:hover {
+        background: #fcf2f0;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: progress;
+      }
+      .gate .hint {
+        margin: 0.8rem 0 0;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+      }
+      .gate .err {
+        color: #9a3b2f;
+        margin: 0.8rem 0 0;
+        font-size: 0.9rem;
+      }
+
+      /* counts */
+      .counts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        margin-bottom: 1.6rem;
+      }
+      .stat {
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        text-align: center;
+        padding: 1.1rem 0.6rem;
+        background: #fff;
+      }
+      .stat .n {
+        font-family: var(--display);
+        font-size: 2.4rem;
+        line-height: 1;
+        color: var(--sage-deep);
+      }
+      .stat .l {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.4rem;
+      }
+      .stat.declined .n {
+        color: var(--blush-deep);
+      }
+      .stat.awaiting .n {
+        color: var(--honey);
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 1.2rem;
+      }
+      .toolbar .spacer {
+        flex: 1;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.7rem 0.6rem;
+        border-bottom: 1px solid var(--hair);
+        vertical-align: top;
+      }
+      th {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+      td .pill {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid var(--hair);
+        color: var(--ink-soft);
+      }
+      td .pill.yes {
+        color: var(--sage-deep);
+        border-color: var(--sage);
+      }
+      td .pill.no {
+        color: var(--blush-deep);
+        border-color: var(--blush);
+      }
+      td .pill.review {
+        color: var(--honey);
+        border-color: var(--honey);
+      }
+      td .name {
+        font-family: var(--display);
+        font-size: 1.1rem;
+      }
+      td .muted {
+        color: var(--ink-soft);
+      }
+
+      .state {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 2.4rem 1rem;
+      }
+      .state .big {
+        font-family: var(--display);
+        font-size: 1.4rem;
+        color: var(--ink);
+        margin-bottom: 0.4rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      footer.attr {
+        text-align: center;
+        margin-top: 2.6rem;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      footer.attr b {
+        font-family: var(--display);
+        font-weight: 500;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow">Baby shower RSVP dashboard</p>
+        <h1>{{PARENTS}}</h1>
+      </header>
+
+      <!-- token gate -->
+      <section class="card gate" id="gate">
+        <form id="gateForm">
+          <label for="token">Collector read token</label>
+          <div class="row">
+            <input
+              type="password"
+              id="token"
+              autocomplete="off"
+              placeholder="Paste your read token"
+            />
+            <button type="submit" id="loadBtn">View replies</button>
+          </div>
+          <p class="hint">
+            This token came with your invite. It stays in this browser and is sent only to load your
+            guest list.
+          </p>
+          <p class="err hidden" id="gateErr"></p>
+        </form>
+      </section>
+
+      <!-- dashboard (revealed after a successful load) -->
+      <section class="hidden" id="board">
+        <div class="counts">
+          <div class="stat confirmed">
+            <div class="n" id="cConfirmed">0</div>
+            <div class="l">Attending</div>
+          </div>
+          <div class="stat declined">
+            <div class="n" id="cDeclined">0</div>
+            <div class="l">Declined</div>
+          </div>
+          <div class="stat awaiting">
+            <div class="n" id="cAwaiting">0</div>
+            <div class="l">Needs review</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="ghost" id="refreshBtn">Refresh</button>
+          <span class="spacer"></span>
+          <button id="csvBtn">Export CSV</button>
+        </div>
+
+        <div class="card" id="tableCard">
+          <div class="state" id="emptyState">
+            <div class="big">No replies yet</div>
+            <div>When guests RSVP, they’ll appear here.</div>
+          </div>
+          <table class="hidden" id="rsvpTable">
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Attending</th>
+                <th>Dietary</th>
+                <th>Advice</th>
+              </tr>
+            </thead>
+            <tbody id="rsvpBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- loading overlay -->
+      <section class="card hidden" id="loadingCard">
+        <div class="state"><div class="big">Loading replies…</div></div>
+      </section>
+
+      <footer class="attr">
+        Made by <b>Acme</b> · hosted on <b>Shippie</b>
+      </footer>
+    </div>
+
+    <script>
+      'use strict';
+
+      var COLLECTION_ID = '{{COLLECTION_ID}}';
+      var ENDPOINT = ''; // same-origin
+
+      var gate = document.getElementById('gate');
+      var board = document.getElementById('board');
+      var loadingCard = document.getElementById('loadingCard');
+      var gateErr = document.getElementById('gateErr');
+      var loadBtn = document.getElementById('loadBtn');
+      var tokenInput = document.getElementById('token');
+
+      var currentRows = [];
+      var currentToken = '';
+
+      // --- mirror of src/lib/cards/rsvp.ts summarise + CSV ---
+      function coerce(v) {
+        return v == null ? '' : String(v).trim();
+      }
+
+      function summarise(submissions) {
+        var rows = [];
+        var confirmed = 0,
+          declined = 0,
+          awaiting = 0;
+        for (var i = 0; i < submissions.length; i++) {
+          var parsed = null;
+          try {
+            parsed = JSON.parse(submissions[i].blob);
+          } catch (e) {
+            parsed = null;
+          }
+          if (!parsed || typeof parsed !== 'object') {
+            awaiting++;
+            continue;
+          }
+          var a = coerce(parsed.attending).toLowerCase();
+          var attending;
+          if (a === 'accept') {
+            attending = 'accept';
+            confirmed++;
+          } else if (a === 'decline') {
+            attending = 'decline';
+            declined++;
+          } else {
+            attending = 'unknown';
+            awaiting++;
+          }
+          rows.push({
+            name: coerce(parsed.name),
+            attending: attending,
+            dietary: coerce(parsed.dietary),
+            advice: coerce(parsed.advice),
+          });
+        }
+        return { confirmed: confirmed, declined: declined, awaiting: awaiting, rows: rows };
+      }
+
+      function csvField(v) {
+        return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }
+      var ATTENDING_LABEL = {
+        accept: 'Attending',
+        decline: 'Not attending',
+        unknown: 'Awaiting',
+      };
+      function rsvpsToCsv(rows) {
+        var lines = ['Name,Attending,Dietary,Advice'];
+        for (var i = 0; i < rows.length; i++) {
+          lines.push(
+            [
+              csvField(rows[i].name),
+              csvField(ATTENDING_LABEL[rows[i].attending]),
+              csvField(rows[i].dietary),
+              csvField(rows[i].advice),
+            ].join(','),
+          );
+        }
+        return lines.join('\r\n');
+      }
+
+      // --- load ---
+      function show(el) {
+        el.classList.remove('hidden');
+      }
+      function hide(el) {
+        el.classList.add('hidden');
+      }
+
+      async function load(token) {
+        hide(gateErr);
+        hide(gate);
+        hide(board);
+        show(loadingCard);
+
+        var url =
+          ENDPOINT.replace(/\/$/, '') + '/api/collections/' + encodeURIComponent(COLLECTION_ID);
+        try {
+          var res = await fetch(url, {
+            headers: { 'x-collection-read-token': token },
+          });
+          if (res.status === 401 || res.status === 403) {
+            hide(loadingCard);
+            show(gate);
+            gateErr.textContent = 'That token wasn’t accepted. Please check and try again.';
+            show(gateErr);
+            return;
+          }
+          if (!res.ok) {
+            throw new Error('status ' + res.status);
+          }
+          var data = await res.json();
+          var submissions = (data && data.submissions) || [];
+          currentToken = token;
+          render(submissions);
+          hide(loadingCard);
+          show(board);
+        } catch (e) {
+          hide(loadingCard);
+          show(gate);
+          gateErr.textContent =
+            'We couldn’t load your replies just now. Please check your connection and try again.';
+          show(gateErr);
+        }
+      }
+
+      function render(submissions) {
+        var summary = summarise(submissions);
+        currentRows = summary.rows;
+        document.getElementById('cConfirmed').textContent = summary.confirmed;
+        document.getElementById('cDeclined').textContent = summary.declined;
+        document.getElementById('cAwaiting').textContent = summary.awaiting;
+
+        var table = document.getElementById('rsvpTable');
+        var emptyState = document.getElementById('emptyState');
+        var body = document.getElementById('rsvpBody');
+        body.textContent = '';
+
+        if (summary.rows.length === 0) {
+          show(emptyState);
+          hide(table);
+          return;
+        }
+        hide(emptyState);
+        show(table);
+
+        summary.rows.forEach(function (row) {
+          var tr = document.createElement('tr');
+
+          var tdName = document.createElement('td');
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'name';
+          nameSpan.textContent = row.name || '—';
+          tdName.appendChild(nameSpan);
+          tr.appendChild(tdName);
+
+          var tdAtt = document.createElement('td');
+          var pill = document.createElement('span');
+          if (row.attending === 'accept') {
+            pill.className = 'pill yes';
+            pill.textContent = 'Attending';
+          } else if (row.attending === 'decline') {
+            pill.className = 'pill no';
+            pill.textContent = 'Declined';
+          } else {
+            pill.className = 'pill review';
+            pill.textContent = 'Review';
+          }
+          tdAtt.appendChild(pill);
+          tr.appendChild(tdAtt);
+
+          var tdDiet = document.createElement('td');
+          tdDiet.className = row.dietary ? '' : 'muted';
+          tdDiet.textContent = row.dietary || '—';
+          tr.appendChild(tdDiet);
+
+          var tdAdvice = document.createElement('td');
+          tdAdvice.className = row.advice ? '' : 'muted';
+          tdAdvice.textContent = row.advice || '—';
+          tr.appendChild(tdAdvice);
+
+          body.appendChild(tr);
+        });
+      }
+
+      // --- handlers ---
+      document.getElementById('gateForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var t = tokenInput.value.trim();
+        if (!t) {
+          gateErr.textContent = 'Please paste your read token.';
+          show(gateErr);
+          return;
+        }
+        load(t);
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', function () {
+        if (currentToken) load(currentToken);
+      });
+
+      document.getElementById('csvBtn').addEventListener('click', function () {
+        var csv = rsvpsToCsv(currentRows);
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'baby-shower-rsvps.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

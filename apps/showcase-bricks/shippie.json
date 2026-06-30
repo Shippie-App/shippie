@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Bricks",
+  "slug": "bricks",
+  "description": "Breakout-style brick smasher. Paddle bounces ball with angle, power-ups drop, 20 levels plus endless.",
+  "icon": "/icon.svg",
+  "theme_color": "#E84A2D",
+  "background_color": "#15131F",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "arcade-cabinet"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-bricks",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "bricks",
+    "schema": "bricks.v1"
+  }
+}

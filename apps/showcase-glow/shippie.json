@@ -1,0 +1,140 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Glow",
+  "slug": "glow",
+  "description": "A calm, private skincare companion — understand your skin, keep a real shelf, build AM/PM routines, check ingredient conflicts, track progress, and export a derm prep report. Local-first, no account.",
+  "icon": "/icon.svg",
+  "theme_color": "#FAF8F4",
+  "background_color": "#FAF8F4",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "ai": ["vision", "summarise", "generate"],
+  "permissions": ["camera"],
+  "intents": {
+    "provides": [
+      "skin-profile-created",
+      "skincare-product-added",
+      "skincare-routine-updated",
+      "skin-checkin-logged",
+      "derm-report-exported"
+    ],
+    "consumes": [
+      "hydration-logged",
+      "sleep-logged",
+      "cycle-logged"
+    ]
+  },
+  "data": {
+    "mode": "shippie-documents",
+    "documents": [
+      "skin-journal"
+    ],
+    "attachments": true,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "files",
+    "realtime": "inherited"
+  },
+  "data_schemas": {
+    "skin_profile": {
+      "id": "text primary key",
+      "skin_type": "text",
+      "concerns_json": "text",
+      "sensitivity_notes": "text",
+      "onboarded_at": "datetime",
+      "created_at": "datetime"
+    },
+    "goals": {
+      "id": "text primary key",
+      "key": "text not null",
+      "rank": "integer",
+      "created_at": "datetime"
+    },
+    "products": {
+      "id": "text primary key",
+      "name": "text not null",
+      "brand": "text",
+      "category": "text",
+      "ingredients_json": "text",
+      "actives_json": "text",
+      "concerns_json": "text",
+      "opened_at": "text",
+      "expiry_months": "integer",
+      "status": "text",
+      "efficacy": "text",
+      "retired_reason": "text",
+      "notes": "text",
+      "created_at": "datetime"
+    },
+    "routine_steps": {
+      "id": "text primary key",
+      "product_id": "text",
+      "name": "text not null",
+      "category": "text",
+      "actives_json": "text",
+      "time_of_day": "text",
+      "sort_order": "integer",
+      "created_at": "datetime"
+    },
+    "scan_results": {
+      "id": "text primary key",
+      "product_name": "text",
+      "brand": "text",
+      "raw_ingredients": "text",
+      "ingredients_json": "text",
+      "actives_json": "text",
+      "flags_json": "text",
+      "verdict": "text",
+      "source": "text",
+      "created_at": "datetime"
+    },
+    "checkins": {
+      "id": "text primary key",
+      "date": "text not null",
+      "week": "integer",
+      "redness": "integer",
+      "texture": "integer",
+      "hydration": "integer",
+      "breakouts": "integer",
+      "sensitivity": "integer",
+      "tags_json": "text",
+      "note": "text",
+      "created_at": "datetime"
+    },
+    "progress_photos": {
+      "id": "text primary key",
+      "date": "text not null",
+      "week": "integer",
+      "file_key": "text",
+      "caption": "text",
+      "created_at": "datetime"
+    },
+    "derm_exports": {
+      "id": "text primary key",
+      "created_at": "datetime",
+      "range_weeks": "integer",
+      "summary": "text"
+    },
+    "prefs": {
+      "id": "text primary key",
+      "ai_consent": "integer",
+      "onboarding_complete": "integer",
+      "last_checkin_week": "integer",
+      "settings_json": "text"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "health-fitness",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-glow",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "glow",
+    "schema": "glow.v1"
+  }
+}

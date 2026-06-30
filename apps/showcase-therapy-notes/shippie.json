@@ -1,0 +1,42 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Therapy Notes",
+  "slug": "therapy-notes",
+  "description": "Local CBT worksheets, check-ins, and therapist handoff exports.",
+  "icon": "/icon.svg",
+  "theme_color": "#5E7B5C",
+  "background_color": "#151A17",
+  "visibility": "private",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "therapy-checkin",
+      "mood-logged"
+    ],
+    "consumes": [
+      "sleep-logged",
+      "mindful-session"
+    ]
+  },
+  "data_schemas": {
+    "worksheets": {
+      "id": "text primary key",
+      "kind": "text not null",
+      "note": "text",
+      "created_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "health-fitness",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-therapy-notes",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "therapy-notes",
+    "schema": "therapy-notes.v1"
+  }
+}

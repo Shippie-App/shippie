@@ -1,0 +1,40 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "__NAME__",
+  "slug": "__SLUG__",
+  "description": "__DESC__",
+  "icon": "/icon.svg",
+  "presentation": {
+    "icon": "/icon.svg",
+    "icons": {
+      "192": "/icon.svg",
+      "512": "/icon.svg"
+    },
+    "share": {
+      "title": "__NAME__",
+      "description": "__DESC__",
+      "template": "app-card"
+    }
+  },
+  "theme_color": "__ACCENT__",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "data_schemas": {
+    "items": {
+      "id": "text primary key",
+      "title": "text not null",
+      "created_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "tools",
+    "tier": "labs"
+  }
+}

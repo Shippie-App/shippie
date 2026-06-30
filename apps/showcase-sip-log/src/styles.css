@@ -1,0 +1,723 @@
+/* Canonical Shippie tokens — sunset/sage/marigold, Fraunces, sharp corners. */
+@import "@shippie/design-tokens/tokens.css";
+
+/* ── Shippie typography handshake — Fraunces 4-weight ─────────── */
+
+:root {
+  /* Sip Log is dark by default — nighttime water tracking + caffeine
+     ceiling read better against a forest backdrop. The water/coffee/tea
+     accents stay vivid on dark. */
+  color-scheme: dark;
+  --water: #5b9bc7;
+  --coffee: #8b5a3c;
+  --caffeine: #d97757;
+  --font-display: var(--font-heading);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+button, input { font: inherit; }
+
+.app {
+  min-height: 100%;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top, 0)) 20px calc(40px + env(safe-area-inset-bottom, 0));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-header h1 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 8px;
+  cursor: pointer;
+  border-radius: 0;
+}
+.tab-on {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin: 0;
+}
+.big {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1;
+}
+.unit {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-left: 2px;
+  color: var(--text-secondary);
+}
+.small { font-size: 12px; }
+.muted { color: var(--text-light); }
+.center { text-align: center; }
+
+/* Hydration progress bar */
+.hydration-card { border-top: 3px solid var(--water); }
+.bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  margin-top: 6px;
+}
+.bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--sage-leaf);
+  transition: width 0.4s var(--spring);
+}
+.bar-fill-water { background: var(--water); }
+
+.streak-pill {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marigold);
+}
+
+/* Quick log */
+.quick { display: flex; flex-direction: column; gap: 8px; }
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tap-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 18px 10px;
+  border-radius: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 100px;
+  transition: transform 0.1s ease, border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+.tap-btn:hover:not(:disabled) {
+  border-color: var(--text-secondary);
+  background: var(--surface-alt);
+}
+.tap-btn:active:not(:disabled) { transform: scale(0.97); }
+.tap-warn { border-color: var(--sunset); }
+.tap-warn::after {
+  content: "after cutoff";
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--sunset);
+  text-transform: uppercase;
+  margin-top: -2px;
+}
+
+.tap-emoji { font-size: 30px; line-height: 1; }
+.tap-label {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+.tap-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+.tap-water { border-top: 3px solid var(--water); }
+.tap-coffee-espresso { border-top: 3px solid var(--coffee); }
+.tap-coffee-mug { border-top: 3px solid var(--coffee); }
+.tap-tea { border-top: 3px solid var(--sage-leaf); }
+
+.tap-custom {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px dashed var(--border);
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 0;
+}
+.tap-custom:hover { color: var(--text); border-color: var(--text-secondary); }
+
+/* Suggestion banner */
+.suggestion {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-left: 3px solid var(--sage-leaf);
+}
+.suggestion-info { border-left-color: var(--water); color: var(--text); }
+.suggestion-warn { border-left-color: var(--sunset); color: var(--text); }
+.suggestion-good { border-left-color: var(--sage-highlight); color: var(--text); }
+
+/* Caffeine curve */
+.curve-card { border-top: 3px solid var(--caffeine); }
+.curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.curve-axis { stroke: var(--border); stroke-width: 1; }
+.curve-cutoff { stroke: var(--sunset); stroke-width: 1; stroke-dasharray: 3 3; }
+.curve-now { stroke: var(--sage-highlight); stroke-width: 1; }
+.curve-line { fill: none; stroke: var(--caffeine); stroke-width: 1.5; }
+.curve-area { fill: var(--caffeine); fill-opacity: 0.15; stroke: none; }
+.curve-dose { stroke: var(--caffeine); stroke-width: 2; }
+.curve-dose-dot { fill: var(--caffeine); }
+.curve-tick-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--text-light);
+  letter-spacing: 0.04em;
+}
+.curve-midnight {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.curve-midnight-clear { color: var(--sage-highlight); }
+.curve-midnight-mild { color: var(--marigold); }
+.curve-midnight-high { color: var(--sunset); }
+
+/* Daily verdict */
+.verdict {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-left: 3px solid var(--sage-leaf);
+}
+.verdict-clear { border-left-color: var(--sage-highlight); }
+.verdict-mild { border-left-color: var(--marigold); }
+.verdict-high { border-left-color: var(--sunset); }
+
+/* Day timeline */
+.timeline-card { border-top: 3px solid var(--sage-leaf); }
+.tl { display: flex; flex-direction: column; gap: 4px; }
+.tl-axis {
+  position: relative;
+  height: 12px;
+}
+.tl-hour {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-light);
+  letter-spacing: 0.06em;
+  transform: translateX(-50%);
+}
+.tl-track {
+  position: relative;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.tl-baseline {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--border);
+}
+.tl-tick {
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%);
+}
+.tl-tick-water {
+  background: var(--water);
+  bottom: 50%;
+}
+.tl-tick-caffeine {
+  background: var(--caffeine);
+  top: 50%;
+}
+
+/* Recent + drink rows */
+.recent-card { border-top: 3px solid var(--marigold); }
+.drink-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drink-row {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.drink-row-open {
+  border-color: var(--text-secondary);
+}
+.drink-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0;
+}
+.drink-emoji { font-size: 18px; }
+.drink-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.drink-label {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+.drink-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+}
+.drink-chev {
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+.drink-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.drink-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.drink-actions button {
+  flex: 1;
+  height: 38px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 0;
+  cursor: pointer;
+}
+.drink-empty { padding: 8px 12px; }
+
+/* Weekly chart */
+.weekly-card { border-top: 3px solid var(--water); }
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 130px;
+}
+.day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.day-bar-track {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+.day-bar {
+  width: 100%;
+  background: var(--water);
+  min-height: 2px;
+  transition: height 0.4s var(--spring);
+  opacity: 0.8;
+}
+.day-bar-met { opacity: 1; }
+.day-mg-track {
+  width: 100%;
+  height: 16px;
+  display: flex;
+  align-items: flex-end;
+}
+.day-mg {
+  width: 100%;
+  background: var(--caffeine);
+  min-height: 0;
+}
+.day-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  margin: 0;
+  text-transform: uppercase;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+}
+.swatch-water { background: var(--water); }
+.swatch-caffeine { background: var(--caffeine); }
+
+/* History day list */
+.day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.day-item {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.day-summary {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 0;
+}
+.day-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+.day-totals {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-light);
+}
+.day-totals-met { color: var(--sage-highlight); }
+.day-item-open {
+  border-color: var(--text-secondary);
+}
+.day-item-open .drink-list {
+  padding: 0 12px 12px;
+}
+
+/* Settings */
+.settings { display: flex; flex-direction: column; gap: 16px; }
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.setting-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.setting input {
+  height: 44px;
+  padding: 0 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+.setting input:focus { outline: none; border-color: var(--sunset); }
+.setting-help {
+  font-size: 11px;
+  color: var(--text-light);
+}
+.ghost.wide {
+  height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Custom amount sheet */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet {
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  max-width: 480px;
+  padding: 20px 20px calc(28px + env(safe-area-inset-bottom, 0));
+  border-top: 3px solid var(--sunset);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sheet h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.sheet-kinds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.sheet-kind {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-light);
+  padding: 8px 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-radius: 0;
+}
+.sheet-kind-on {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-color: var(--text-secondary);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.field input {
+  height: 44px;
+  padding: 0 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+.field input:focus { outline: none; border-color: var(--sunset); }
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.sheet-actions button {
+  flex: 1;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 0;
+  cursor: pointer;
+}
+.sheet-actions .primary, .drink-actions .primary {
+  background: var(--sunset);
+  color: var(--bg-pure);
+  border: 0;
+}
+.sheet-actions .ghost, .drink-actions .ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* ── Shippie design-pattern primitives (4-move handshake) ───────
+   Sip Log edition: sip-numeric for mL / mg caffeine, drink-code
+   for the drink-type stamp (esp / cold-brew / matcha). */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.app-header h1,
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+}
+.page-hero h1 em,
+.app-header h1 em {
+  font-style: italic;
+  color: var(--caffeine);
+}
+
+.sip-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+}
+.sip-numeric.size-card { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.sip-numeric .unit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--text-light);
+  vertical-align: 0.35em;
+  margin-left: 0.2em;
+}
+
+.drink-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--caffeine);
+  text-transform: uppercase;
+}
+
+/* ── Mobile-safe date/time inputs ─────────────────────────────────────
+   iOS Safari renders date/time inputs as native controls that can ignore
+   width and spill past their container on a narrow phone. Constrain the
+   box everywhere; reset native appearance only at phone widths so desktop
+   keeps its calendar/picker affordance. */
+input[type='date'],
+input[type='datetime-local'],
+input[type='time'],
+input[type='month'],
+input[type='week'] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 560px) {
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'],
+  input[type='month'],
+  input[type='week'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}

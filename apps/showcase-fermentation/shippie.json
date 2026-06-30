@@ -1,0 +1,37 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Fermentation",
+  "slug": "fermentation",
+  "description": "A live fermentation cockpit for bread, beer, pickles, kombucha, yoghurt, and long-running kitchen experiments. Track batches, temperature shifts, intervention windows, and notes locally.",
+  "icon": "/icon-512.png",
+  "theme_color": "#c76b2a",
+  "background_color": "#f4efe4",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "ai": [],
+  "intents": {
+    "provides": ["fermentation-started", "fermentation-note", "dough-ferment-started", "dough-ready"],
+    "consumes": ["shopping-list"]
+  },
+  "permissions": [],
+  "data": {
+    "mode": "shippie-documents",
+    "documents": ["batches"],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited",
+    "localStorage": {
+      "keys": ["shippie.fermentation.timeline.v1"],
+      "prefixes": ["shippie.fermentation."]
+    }
+  },
+  "data_passport": { "family": "fermentation", "schema": "fermentation.v1" },
+  "curation": { "surface": "featured", "category": "food-drink", "tier": "public-flagship" },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-fermentation",
+  "license": "MIT",
+  "remix_allowed": true
+}

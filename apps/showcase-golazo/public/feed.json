@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-06-11T08:00:00Z",
+  "news": [
+    { "at": "2026-06-11T08:00:00Z", "text": "Opening day: Mexico v South Africa starts the tournament." },
+    { "at": "2026-06-11T08:00:00Z", "text": "Scores are checked lightly; your calls and groups stay on this phone." }
+  ],
+  "live": [
+    {
+      "matchId": "m01",
+      "home": "MEX",
+      "away": "RSA",
+      "homeGoals": 0,
+      "awayGoals": 0,
+      "status": "upcoming"
+    }
+  ],
+  "results": { "groups": {}, "knockout": {} }
+}

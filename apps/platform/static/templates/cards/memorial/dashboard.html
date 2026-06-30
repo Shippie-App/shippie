@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>In memory of {{NAME}} — memories</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f4f2ee" />
+
+    <!--
+      Shippie Cards — memorial family dashboard (collected condolence/memory
+      submissions). Multi-reader: the family share one read token.
+      Self-contained. Reads the collection with the read token and mirrors the
+      submission-parsing / CSV logic from src/lib/cards/rsvp.ts.
+      Setup fills {{NAME}} {{COLLECTION_ID}}.
+      Payload (blob = JSON.stringify): { name, relationship, memory }.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #f4f2ee;
+        --paper-card: #faf9f6;
+        --ink: #2c2b29;
+        --ink-soft: #6c6a64;
+        --ink-faint: #908e87;
+        --accent: #707b73;
+        --accent-deep: #56615a;
+        --hair: #ddd9d1;
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body: 'EB Garamond', Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.58;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: clamp(2rem, 6vw, 3.6rem) clamp(1.2rem, 5vw, 2.4rem) 3.5rem;
+      }
+
+      header.head {
+        text-align: center;
+        margin-bottom: 2.2rem;
+      }
+      header.head .eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0 0 0.7rem;
+      }
+      header.head h1 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: clamp(2rem, 7vw, 3rem);
+        margin: 0;
+        color: var(--ink);
+      }
+
+      .card {
+        border: 1px solid var(--hair);
+        border-radius: 5px;
+        background: var(--paper-card);
+        padding: clamp(1.4rem, 4vw, 2.1rem);
+      }
+
+      /* token gate */
+      .gate label {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.5rem;
+      }
+      .gate .row {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      input[type='password'],
+      input[type='text'] {
+        flex: 1;
+        min-width: 200px;
+        font-family: var(--body);
+        font-size: 1rem;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.72rem 0.85rem;
+        color: var(--ink);
+        background: #fff;
+      }
+      input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      button {
+        font-family: var(--display);
+        font-size: 1.06rem;
+        cursor: pointer;
+        border-radius: 3px;
+        border: 1px solid var(--accent-deep);
+        background: var(--accent-deep);
+        color: #fff;
+        padding: 0.72rem 1.2rem;
+        transition: background 0.25s ease;
+      }
+      button:hover {
+        background: #45504a;
+      }
+      button.ghost {
+        background: #fff;
+        color: var(--accent-deep);
+      }
+      button.ghost:hover {
+        background: #eef0ed;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: progress;
+      }
+      .gate .hint {
+        margin: 0.9rem 0 0;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+      }
+      .gate .err {
+        color: #8a4034;
+        margin: 0.9rem 0 0;
+        font-size: 0.9rem;
+      }
+
+      /* count */
+      .counts {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.8rem;
+      }
+      .stat {
+        border: 1px solid var(--hair);
+        border-radius: 5px;
+        background: var(--paper-card);
+        text-align: center;
+        padding: 1.2rem 2.4rem;
+        min-width: 160px;
+      }
+      .stat .n {
+        font-family: var(--display);
+        font-size: 2.6rem;
+        line-height: 1;
+        color: var(--accent-deep);
+      }
+      .stat .l {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.45rem;
+      }
+
+      .keep-note {
+        text-align: center;
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 1.12rem;
+        color: var(--ink-soft);
+        max-width: 32rem;
+        margin: 0 auto 1.8rem;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 1.4rem;
+      }
+      .toolbar .spacer {
+        flex: 1;
+      }
+
+      /* memory list */
+      .memories {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .memory {
+        border: 1px solid var(--hair);
+        border-radius: 5px;
+        background: var(--paper-card);
+        padding: 1.4rem 1.6rem;
+      }
+      .memory .text {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        font-style: italic;
+        color: var(--ink);
+        margin: 0 0 1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+      }
+      .memory .from {
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+      .memory .from .who {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+      .memory .from .rel {
+        color: var(--ink-faint);
+      }
+      .memory .from .at {
+        display: block;
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-top: 0.3rem;
+      }
+
+      .state {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 2.6rem 1rem;
+      }
+      .state .big {
+        font-family: var(--display);
+        font-size: 1.4rem;
+        color: var(--ink);
+        margin-bottom: 0.4rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      footer.attr {
+        text-align: center;
+        margin-top: 2.8rem;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      footer.attr b {
+        font-family: var(--display);
+        font-weight: 500;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow">In memory of</p>
+        <h1>{{NAME}}</h1>
+      </header>
+
+      <!-- token gate -->
+      <section class="card gate" id="gate">
+        <form id="gateForm">
+          <label for="token">Family read token</label>
+          <div class="row">
+            <input
+              type="password"
+              id="token"
+              autocomplete="off"
+              placeholder="Paste your read token"
+            />
+            <button type="submit" id="loadBtn">View memories</button>
+          </div>
+          <p class="hint">
+            This token is shared among the family. It stays in this browser and is sent only to load
+            the memories left here.
+          </p>
+          <p class="err hidden" id="gateErr"></p>
+        </form>
+      </section>
+
+      <!-- dashboard (revealed after a successful load) -->
+      <section class="hidden" id="board">
+        <div class="counts">
+          <div class="stat">
+            <div class="n" id="cMemories">0</div>
+            <div class="l">Memories</div>
+          </div>
+        </div>
+
+        <p class="keep-note">
+          These memories are kept here for the family — a place to return to whenever you wish.
+        </p>
+
+        <div class="toolbar">
+          <button class="ghost" id="refreshBtn">Refresh</button>
+          <span class="spacer"></span>
+          <button id="csvBtn">Export memories (CSV)</button>
+        </div>
+
+        <div class="memories" id="memoryList"></div>
+        <div class="state hidden" id="emptyState">
+          <div class="big">No memories yet</div>
+          <div>When the family and friends share their memories, they’ll gather here.</div>
+        </div>
+      </section>
+
+      <!-- loading overlay -->
+      <section class="card hidden" id="loadingCard">
+        <div class="state"><div class="big">Loading memories…</div></div>
+      </section>
+
+      <footer class="attr">
+        Made by <b>Acme</b> · hosted on <b>Shippie</b>
+      </footer>
+    </div>
+
+    <script>
+      'use strict';
+
+      var COLLECTION_ID = '{{COLLECTION_ID}}';
+      var ENDPOINT = ''; // same-origin
+
+      var gate = document.getElementById('gate');
+      var board = document.getElementById('board');
+      var loadingCard = document.getElementById('loadingCard');
+      var gateErr = document.getElementById('gateErr');
+      var tokenInput = document.getElementById('token');
+
+      var currentRows = [];
+      var currentToken = '';
+
+      // --- mirror of src/lib/cards/rsvp.ts summarise + CSV ---
+      function coerce(v) {
+        return v == null ? '' : String(v).trim();
+      }
+
+      // Parse blobs into memory rows, newest first when createdAt is available.
+      function summarise(submissions) {
+        var rows = [];
+        for (var i = 0; i < submissions.length; i++) {
+          var parsed = null;
+          try {
+            parsed = JSON.parse(submissions[i].blob);
+          } catch (e) {
+            parsed = null;
+          }
+          if (!parsed || typeof parsed !== 'object') continue;
+          var memoryText = coerce(parsed.memory);
+          if (!memoryText) continue; // nothing to show without a memory
+          rows.push({
+            name: coerce(parsed.name),
+            relationship: coerce(parsed.relationship),
+            memory: memoryText,
+            createdAt: submissions[i].createdAt,
+          });
+        }
+        // most-recent-first if createdAt is available
+        rows.sort(function (a, b) {
+          var ta = toTime(a.createdAt);
+          var tb = toTime(b.createdAt);
+          return tb - ta;
+        });
+        return rows;
+      }
+
+      function toTime(v) {
+        if (v == null) return 0;
+        if (typeof v === 'number') return v;
+        var t = Date.parse(v);
+        return isNaN(t) ? 0 : t;
+      }
+
+      function formatDate(v) {
+        var t = toTime(v);
+        if (!t) return '';
+        try {
+          return new Date(t).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function csvField(v) {
+        return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }
+      function memoriesToCsv(rows) {
+        var lines = ['Name,Relationship,Memory'];
+        for (var i = 0; i < rows.length; i++) {
+          lines.push(
+            [
+              csvField(rows[i].name),
+              csvField(rows[i].relationship),
+              csvField(rows[i].memory),
+            ].join(','),
+          );
+        }
+        return lines.join('\r\n');
+      }
+
+      // --- show/hide ---
+      function show(el) {
+        el.classList.remove('hidden');
+      }
+      function hide(el) {
+        el.classList.add('hidden');
+      }
+
+      async function load(token) {
+        hide(gateErr);
+        hide(gate);
+        hide(board);
+        show(loadingCard);
+
+        var url =
+          ENDPOINT.replace(/\/$/, '') + '/api/collections/' + encodeURIComponent(COLLECTION_ID);
+        try {
+          var res = await fetch(url, {
+            headers: { 'x-collection-read-token': token },
+          });
+          if (res.status === 401 || res.status === 403) {
+            hide(loadingCard);
+            show(gate);
+            gateErr.textContent = 'That token wasn’t accepted. Please check it and try again.';
+            show(gateErr);
+            return;
+          }
+          if (!res.ok) {
+            throw new Error('status ' + res.status);
+          }
+          var data = await res.json();
+          var submissions = (data && data.submissions) || [];
+          currentToken = token;
+          render(submissions);
+          hide(loadingCard);
+          show(board);
+        } catch (e) {
+          hide(loadingCard);
+          show(gate);
+          gateErr.textContent =
+            'We couldn’t load the memories just now. Please check your connection and try again.';
+          show(gateErr);
+        }
+      }
+
+      function render(submissions) {
+        var rows = summarise(submissions);
+        currentRows = rows;
+        document.getElementById('cMemories').textContent = rows.length;
+
+        var list = document.getElementById('memoryList');
+        var emptyState = document.getElementById('emptyState');
+        list.textContent = '';
+
+        if (rows.length === 0) {
+          hide(list);
+          show(emptyState);
+          return;
+        }
+        hide(emptyState);
+        show(list);
+
+        rows.forEach(function (row) {
+          var card = document.createElement('div');
+          card.className = 'memory';
+
+          var text = document.createElement('p');
+          text.className = 'text';
+          text.textContent = row.memory;
+          card.appendChild(text);
+
+          var from = document.createElement('div');
+          from.className = 'from';
+
+          var who = document.createElement('span');
+          who.className = 'who';
+          who.textContent = row.name || 'A friend';
+          from.appendChild(who);
+
+          if (row.relationship) {
+            var rel = document.createElement('span');
+            rel.className = 'rel';
+            rel.textContent = ' · ' + row.relationship;
+            from.appendChild(rel);
+          }
+
+          var when = formatDate(row.createdAt);
+          if (when) {
+            var at = document.createElement('span');
+            at.className = 'at';
+            at.textContent = when;
+            from.appendChild(at);
+          }
+
+          card.appendChild(from);
+          list.appendChild(card);
+        });
+      }
+
+      // --- handlers ---
+      document.getElementById('gateForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var t = tokenInput.value.trim();
+        if (!t) {
+          gateErr.textContent = 'Please paste your read token.';
+          show(gateErr);
+          return;
+        }
+        load(t);
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', function () {
+        if (currentToken) load(currentToken);
+      });
+
+      document.getElementById('csvBtn').addEventListener('click', function () {
+        var csv = memoriesToCsv(currentRows);
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'memorial-memories.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

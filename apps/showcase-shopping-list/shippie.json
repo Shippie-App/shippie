@@ -1,0 +1,47 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Shopping List",
+  "slug": "shopping-list",
+  "description": "Live shopping list. Pulls from meal plan; shares over local mesh.",
+  "icon": "/icon.svg",
+  "theme_color": "#4E7C9A",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "permissions": [
+    "microphone",
+    "camera"
+  ],
+  "intents": {
+    "provides": [
+      "needs-restocking"
+    ],
+    "consumes": [
+      "shopping-list",
+      "pantry-low"
+    ]
+  },
+  "data_schemas": {
+    "items": {
+      "id": "text primary key",
+      "name": "text not null",
+      "checked": "boolean",
+      "source": "text",
+      "added_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "archived",
+    "category": "tools",
+    "tier": "legacy",
+    "successor": "palate"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-shopping-list",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "shopping-list",
+    "schema": "shopping-list.v1"
+  }
+}

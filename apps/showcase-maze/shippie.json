@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Maze",
+  "slug": "maze",
+  "description": "Maze chase. Eat all the dots before the ghosts catch you. 4 distinct ghost AIs, power pellets, daily seed.",
+  "icon": "/icon.svg",
+  "theme_color": "#0A0E27",
+  "background_color": "#0A0E27",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "arcade-cabinet"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-maze",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "maze",
+    "schema": "maze.v1"
+  }
+}

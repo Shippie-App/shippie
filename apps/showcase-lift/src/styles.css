@@ -1,0 +1,4090 @@
+/*
+ * Lift — Iron theme (Phase 1).
+ *
+ * Architecture, not decoration. Numerals are the hero. Type is IBM Plex
+ * Serif for headings, IBM Plex Sans for UI, IBM Plex Mono fixed-width
+ * for the load × reps numerals. Worn-journal hatching at very low
+ * opacity, plate-cutout notch only on hero panels.
+ *
+ * Review note: converge on @shippie/design-tokens for cross-app consistency.
+ * Currently uses bespoke iron/chalk/clay/signal theme map (data-theme
+ * driven). Migration should map --lift-* vars onto canonical tokens
+ * (--text, --bg, --sunset, --sage-leaf, etc.) while preserving the
+ * four-theme switcher via attribute selectors.
+ */
+
+/* ── Iron — default dark theme (exact from lift-design.dc.html) ────── */
+:root {
+  /* Accent ink — text color on accent-background buttons */
+  --lift-accent-ink: #fff;
+
+  /* Backgrounds */
+  --lift-bg: #131110;
+  --lift-surface: #1c1917;
+  --lift-surface-2: #23201c;
+  --lift-surface-inset: #1a1713;
+
+  /* Lines / borders */
+  --lift-border: #2a2520;
+  --lift-line-soft: #332f29;
+  --lift-line-active: #2d1e12;
+
+  /* Text */
+  --lift-text: #f4efe6;
+  --lift-text-soft: #b6a892;
+  --lift-text-muted: #7d7163;
+
+  /* Accent + status */
+  --lift-accent: #d8623a;
+  --lift-accent-soft: rgba(216, 98, 58, 0.16);
+  --lift-good: #7fae73;
+  --lift-bad: #b07575;
+
+  /* Sport colors */
+  --lift-run: #e9a23b;
+  --lift-swim: #5f93b8;
+  --lift-mobility: #8a9a6a;
+  --lift-ride: #9b8db0;
+
+  /* Radii */
+  --lift-radius: 12px;
+  --lift-radius-sm: 8px;
+  --lift-radius-lg: 18px;
+  --lift-r-card: 18px;
+  --lift-r-card-sm: 14px;
+  --lift-r-hero: 20px;
+  --lift-r-btn: 14px;
+
+  /* Fonts */
+  --lift-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --lift-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --lift-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Shadow */
+  --lift-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Chalk — exact light theme (screen 12 reference) ──────────────── */
+[data-theme='chalk'] {
+  --lift-bg: #f8f5ed;
+  --lift-surface: #f0ebe0;
+  --lift-surface-2: #ede8de;
+  --lift-surface-inset: #e4dfd5;
+  --lift-border: #ddd7cc;
+  --lift-line-soft: #d8d0c4;
+  --lift-line-active: #f0ebe0;
+  --lift-text: #1a1614;
+  --lift-text-soft: #6b5e50;
+  --lift-text-muted: #9d8e7e;
+  --lift-accent: #d8623a;
+  --lift-accent-soft: rgba(216, 98, 58, 0.12);
+  --lift-good: #4a8a40;
+  --lift-bad: #b07575;
+  --lift-run: #e9a23b;
+  --lift-swim: #5f93b8;
+  --lift-mobility: #6e8455;
+  --lift-ride: #7a6d98;
+}
+
+/* ── Clay — warm expressive dark ──────────────────────────────────── */
+[data-theme='clay'] {
+  --lift-bg: #2c1a10;
+  --lift-surface: #3d2418;
+  --lift-surface-2: #4a2e20;
+  --lift-surface-inset: #261610;
+  --lift-border: #5a3828;
+  --lift-line-soft: #6a4835;
+  --lift-line-active: #3d1e0e;
+  --lift-text: #f5e8d6;
+  --lift-text-soft: #e8c9a6;
+  --lift-text-muted: #c4956a;
+  --lift-accent: #e8894a;
+  --lift-accent-soft: rgba(232, 137, 74, 0.18);
+  --lift-good: #7fae73;
+  --lift-bad: #c07878;
+  --lift-run: #e9a23b;
+  --lift-swim: #5f93b8;
+  --lift-mobility: #8a9a6a;
+  --lift-ride: #9b8db0;
+}
+
+/* ── Signal — high-visibility utility ────────────────────────────── */
+[data-theme='signal'] {
+  --lift-bg: #0d1117;
+  --lift-surface: #161b22;
+  --lift-surface-2: #21262d;
+  --lift-surface-inset: #0d1117;
+  --lift-border: #30363d;
+  --lift-line-soft: #3d444d;
+  --lift-line-active: #1f3a1a;
+  --lift-text: #e6edf3;
+  --lift-text-soft: #8b949e;
+  --lift-text-muted: #6e7681;
+  --lift-accent: #3fb950;
+  --lift-accent-soft: rgba(63, 185, 80, 0.18);
+  --lift-good: #3fb950;
+  --lift-bad: #f85149;
+  --lift-run: #e9a23b;
+  --lift-swim: #5f93b8;
+  --lift-mobility: #8a9a6a;
+  --lift-ride: #9b8db0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--lift-bg);
+  color: var(--lift-text);
+  font-family: var(--lift-sans);
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+  overscroll-behavior: contain;
+}
+
+#root, .lift-app {
+  min-height: 100%;
+  height: 100dvh;
+  height: 100vh;
+  background: var(--lift-bg);
+}
+
+.lift-app {
+  position: relative;
+  min-height: 100dvh;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--lift-bg);
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.012) 0,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.lift-app--loading {
+  align-items: center;
+  justify-content: center;
+}
+
+.lift-loading {
+  font-family: var(--lift-serif);
+  font-size: 28px;
+  letter-spacing: 0.02em;
+  color: var(--lift-text-soft);
+}
+
+.lift-loading-sub {
+  font-size: 14px;
+  color: var(--lift-text-soft);
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.lift-main {
+  flex: 1 1 auto;
+  /* Bottom padding must clear the fixed nav (82px) PLUS the device safe-area
+     inset, or the last content sits under the nav on home-indicator phones. */
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+  /* Mobile: fluid viewport width. Desktop: centered column */
+  max-width: 460px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Full-screen overlay layer — Settings / Print / Template editor cover the
+   page (they are not bottom-nav tabs). Each overlay owns its own close. */
+.lift-overlay-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--lift-bg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lift-overlay-layer .lift-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.lift-settings__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lift-settings__close {
+  flex: none;
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lift-accent);
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────── */
+
+.lift-h1 {
+  font-family: var(--lift-serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px 0;
+}
+
+.lift-section-label {
+  font-family: var(--lift-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 8px 0;
+}
+
+.lift-empty {
+  color: var(--lift-text-soft);
+  text-align: center;
+  padding: 32px 16px;
+  font-size: 15px;
+}
+
+.lift-empty-sub {
+  color: var(--lift-text-muted);
+  text-align: center;
+  font-size: 14px;
+  margin-top: -16px;
+}
+
+/* ── Set card (the hero) ─────────────────────────────────────────── */
+
+.lift-set-card {
+  position: relative;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-lg);
+  padding: 28px 20px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--lift-shadow);
+}
+
+/* The plate-cutout notch — only on hero surfaces */
+.lift-set-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 18px;
+  width: 28px;
+  height: 14px;
+  background: var(--lift-bg);
+  border: 1px solid var(--lift-border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.lift-set-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 6px 0 18px;
+}
+
+.lift-set-card__exercise {
+  font-family: var(--lift-serif);
+  font-weight: 600;
+  font-size: 17px;
+  margin: 0;
+  color: var(--lift-text);
+}
+
+.lift-set-card__progress {
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--lift-text-muted);
+  margin: 0;
+}
+
+.lift-set-card__hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 0;
+}
+
+.lift-set-card__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.lift-set-card__numeral {
+  font-family: var(--lift-mono);
+  font-weight: 600;
+  font-size: clamp(56px, 18vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--lift-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.lift-set-card__unit {
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--lift-text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.lift-set-card__times {
+  font-family: var(--lift-serif);
+  font-weight: 400;
+  font-size: 32px;
+  color: var(--lift-text-muted);
+  align-self: center;
+}
+
+.lift-set-card__reference {
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+  text-align: center;
+  margin: 14px 0 0;
+}
+
+.lift-set-card__reference-when {
+  color: var(--lift-text-muted);
+}
+
+.lift-set-card__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lift-set-card__controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.lift-set-card__type-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+
+.lift-save-btn {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 18px 16px;
+  background: var(--lift-accent);
+  color: var(--lift-accent-ink, #fff);
+  border: 0;
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 56px;
+}
+.lift-save-btn:disabled {
+  opacity: 0.6;
+}
+
+/* ── Pills + chips (large tap targets) ───────────────────────────── */
+
+.lift-pill {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--lift-border);
+  background: var(--lift-surface-2);
+  color: var(--lift-text);
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-mono);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.01em;
+}
+.lift-pill--neg {
+  color: var(--lift-text);
+}
+.lift-pill--pos {
+  border-color: var(--lift-accent);
+  color: var(--lift-accent);
+}
+/* ── Global keyboard focus ring ─────────────────────────────────── */
+/*
+ * Single consistent :focus-visible ring for every interactive control.
+ * --lift-accent adapts across all 4 themes (iron/chalk/clay/signal).
+ */
+.lift-primary-btn:focus-visible,
+.lift-secondary-btn:focus-visible,
+.lift-text-btn:focus-visible,
+.lift-finish-btn:focus-visible,
+.lift-start__primary:focus-visible,
+.lift-start__template:focus-visible,
+.lift-start__blank:focus-visible,
+.lift-template-card:focus-visible,
+.lift-swap-list__item:focus-visible,
+.lift-bottom-nav__btn:focus-visible,
+.lift-bottom-nav__btn--utility:focus-visible,
+.lift-progression__row:focus-visible,
+.lift-progression__back:focus-visible,
+.lift-settings__theme-row:focus-visible,
+.lift-library__template-row:focus-visible,
+.lift-library__customize:focus-visible,
+.lift-library__new-tpl:focus-visible,
+.lift-history__duplicate:focus-visible,
+.lift-prev-sets__row--btn:focus-visible,
+.lift-template-editor__remove:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+.lift-pill:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+.lift-pill__label {
+  flex: 1 1 auto;
+  text-align: center;
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+
+.lift-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--lift-border);
+  background: transparent;
+  color: var(--lift-text-soft);
+  border-radius: 999px;
+  font-family: var(--lift-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: capitalize;
+  -webkit-tap-highlight-color: transparent;
+}
+.lift-chip--active {
+  background: var(--lift-accent-soft);
+  color: var(--lift-accent);
+  border-color: var(--lift-accent);
+}
+.lift-chip:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+/* ── Plate breakdown chip ────────────────────────────────────────── */
+
+.lift-plate-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  background: var(--lift-surface-2);
+  border-radius: var(--lift-radius-sm);
+  font-family: var(--lift-mono);
+  font-size: 13px;
+}
+.lift-plate-chip--bare {
+  color: var(--lift-text-muted);
+  font-style: italic;
+}
+.lift-plate-chip__lead {
+  color: var(--lift-text-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lift-plate-chip__plates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lift-plate-chip__plate {
+  background: var(--lift-bg);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--lift-border);
+}
+.lift-plate-chip__warn {
+  color: var(--lift-bad);
+  font-size: 12px;
+}
+
+/* ── Rest timer ──────────────────────────────────────────────────── */
+
+.lift-rest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 16px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  margin-bottom: 20px;
+}
+
+.lift-rest__display {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+.lift-rest__ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.lift-rest__ring-bg {
+  fill: none;
+  stroke: var(--lift-border);
+  stroke-width: 2;
+}
+.lift-rest__ring-fg {
+  fill: none;
+  stroke: var(--lift-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s linear;
+}
+.lift-rest__numeral {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--lift-mono);
+  font-weight: 600;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lift-text);
+}
+
+.lift-rest__controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ── Workout head + foot ─────────────────────────────────────────── */
+
+.lift-workout-head {
+  margin-bottom: 14px;
+}
+.lift-workout-head__crumb {
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 4px 0;
+}
+.lift-workout-head__title {
+  font-family: var(--lift-serif);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.lift-workout-foot {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.lift-primary-btn,
+.lift-secondary-btn,
+.lift-finish-btn {
+  flex: 1 1 auto;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid transparent;
+}
+.lift-primary-btn,
+.lift-finish-btn {
+  background: var(--lift-accent);
+  color: var(--lift-accent-ink, #fff);
+}
+.lift-secondary-btn {
+  background: var(--lift-surface-2);
+  color: var(--lift-text);
+  border-color: var(--lift-border);
+}
+.lift-secondary-btn:disabled {
+  opacity: 0.4;
+}
+
+/* ── Previous sets list ──────────────────────────────────────────── */
+
+.lift-prev-sets {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  background: var(--lift-surface);
+}
+.lift-prev-sets__head {
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 8px 0;
+}
+.lift-prev-sets__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lift-prev-sets__row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--lift-mono);
+  font-size: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--lift-border);
+}
+.lift-prev-sets__row:last-child {
+  border-bottom: none;
+}
+.lift-prev-sets__index {
+  color: var(--lift-text-muted);
+  font-size: 12px;
+}
+.lift-prev-sets__type {
+  color: var(--lift-text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Start screen ────────────────────────────────────────────────── */
+
+.lift-page--start .lift-start__head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.lift-start__h {
+  font-family: var(--lift-serif);
+  font-size: 32px;
+  font-weight: 600;
+  margin: 24px 0 4px;
+}
+.lift-start__sub {
+  color: var(--lift-text-soft);
+  margin: 0 0 8px;
+}
+.lift-start__templates {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lift-template-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border: 1px solid var(--lift-border);
+  background: var(--lift-surface);
+  color: var(--lift-text);
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-serif);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.lift-template-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 18px;
+  width: 22px;
+  height: 10px;
+  background: var(--lift-bg);
+  border: 1px solid var(--lift-border);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+.lift-template-card__scheme {
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lift-text-muted);
+  letter-spacing: 0.04em;
+}
+.lift-start__blank {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--lift-surface-2);
+  color: var(--lift-text);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  cursor: pointer;
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ── Library ─────────────────────────────────────────────────────── */
+
+.lift-library__head {
+  margin-bottom: 14px;
+}
+.lift-library__templates {
+  margin-bottom: 22px;
+}
+.lift-library__template-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lift-library__template-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  color: var(--lift-text);
+  font-family: var(--lift-serif);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lift-library__tpl-scheme {
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  color: var(--lift-text-muted);
+}
+.lift-search {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--lift-border);
+  background: var(--lift-surface);
+  color: var(--lift-text);
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-sans);
+  font-size: 15px;
+}
+.lift-search::placeholder {
+  color: var(--lift-text-muted);
+}
+.lift-library__filter-row {
+  margin-bottom: 12px;
+}
+.lift-library__muscle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.lift-library__exercise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lift-library__exercise-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--lift-border);
+}
+.lift-library__exercise-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.lift-library__exercise-name {
+  font-family: var(--lift-serif);
+  font-size: 15px;
+  margin: 0;
+  color: var(--lift-text);
+}
+.lift-library__exercise-muscle {
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 2px 0 0 0;
+}
+
+/* ── History ─────────────────────────────────────────────────────── */
+
+.lift-history__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.lift-history__duplicate {
+  flex: 0 0 auto;
+}
+.lift-history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lift-history__row {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  padding: 14px 16px;
+}
+.lift-history__row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.lift-history__date {
+  font-family: var(--lift-serif);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.lift-history__count {
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  color: var(--lift-text-muted);
+  margin: 0;
+}
+.lift-history__exercises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lift-history__exercise-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  padding: 4px 0;
+  color: var(--lift-text-soft);
+}
+.lift-history__exercise-name {
+  font-family: var(--lift-serif);
+  color: var(--lift-text);
+}
+.lift-history__exercise-best {
+  color: var(--lift-text);
+  font-weight: 600;
+}
+.lift-history__exercise-sets {
+  color: var(--lift-text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Progression ─────────────────────────────────────────────────── */
+
+.lift-progression__head {
+  margin-bottom: 16px;
+}
+.lift-progression__sub {
+  color: var(--lift-text-soft);
+  margin: 6px 0 0 0;
+  font-size: 14px;
+}
+.lift-progression__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lift-progression__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 12px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-serif);
+}
+.lift-progression__sessions {
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  color: var(--lift-text-muted);
+}
+
+/* ── Bottom nav ──────────────────────────────────────────────────── */
+
+.lift-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  /* Mobile: full width. Desktop: centered at same width as content column. */
+  left: 0;
+  right: 0;
+  background: var(--lift-surface);
+  border-top: 1px solid var(--lift-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 10px 0 calc(0px + env(safe-area-inset-bottom));
+  z-index: 10;
+  height: 82px;
+}
+.lift-bottom-nav__btn {
+  flex: 1 1 0;
+  background: transparent;
+  border: 0;
+  color: var(--lift-text-muted);
+  font-family: var(--lift-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
+  min-height: 48px;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.lift-bottom-nav__btn--active {
+  color: var(--lift-accent);
+}
+.lift-bottom-nav__label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.lift-bottom-nav__dot {
+  position: absolute;
+  top: 0;
+  right: calc(50% - 18px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lift-accent);
+}
+
+/* Desktop: center the nav bar under the content column */
+@media (min-width: 621px) {
+  .lift-bottom-nav {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 460px;
+    border-left: 1px solid var(--lift-border);
+    border-right: 1px solid var(--lift-border);
+    border-radius: var(--lift-radius) var(--lift-radius) 0 0;
+  }
+}
+
+/* ── PR Burst ────────────────────────────────────────────────────── */
+
+/* PR ceremony floats as a fixed toast at the top so it never pushes or
+   covers the weight/reps controls below it. */
+.lift-pr-burst {
+  position: fixed;
+  /* Always clear the status bar / notch by a margin, so the toast is never
+     clipped under it on phones (was max(14px, inset) — butted against the notch). */
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  left: 50%;
+  transform: translate(-50%, -8px);
+  width: min(420px, calc(100% - 32px));
+  z-index: 60;
+  margin: 0;
+  padding: 13px 20px 14px;
+  background: var(--lift-accent);
+  color: var(--lift-accent-ink, #fff);
+  border-radius: var(--lift-radius);
+  border: 1px solid var(--lift-accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.lift-pr-burst--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.lift-pr-burst__head {
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+  opacity: 0.85;
+}
+.lift-pr-burst__numerals {
+  font-family: var(--lift-mono);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 4px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.lift-pr-burst__summary {
+  font-family: var(--lift-sans);
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.92;
+}
+
+/* ── Progression drill-down ──────────────────────────────────────── */
+
+.lift-progression__drill-head {
+  margin-bottom: 18px;
+}
+.lift-progression__back {
+  background: transparent;
+  border: 0;
+  color: var(--lift-text-soft);
+  padding: 8px 0;
+  font-size: 13px;
+  margin-bottom: 6px;
+  text-align: left;
+  display: inline-block;
+  width: auto;
+  flex: 0 0 auto;
+  min-height: 36px;
+}
+.lift-progression__hero {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-lg);
+  padding: 22px 20px 18px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.lift-progression__hero::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 18px;
+  width: 26px;
+  height: 12px;
+  background: var(--lift-bg);
+  border: 1px solid var(--lift-border);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+.lift-progression__headline {
+  font-family: var(--lift-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 6px 0 0;
+  color: var(--lift-text);
+}
+.lift-progression__recent-pr {
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+  margin: 14px 0 0;
+}
+
+.lift-progression__rep-ranges {
+  margin-bottom: 18px;
+}
+.lift-progression__rep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.lift-progression__rep-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 12px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-sm);
+  font-family: var(--lift-mono);
+  font-size: 13px;
+}
+.lift-progression__rep-bucket {
+  color: var(--lift-text-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lift-progression__rep-best {
+  color: var(--lift-text);
+  font-weight: 600;
+}
+
+.lift-progression__chart {
+  margin-bottom: 18px;
+}
+.lift-sparkline {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  padding: 14px 12px 8px;
+}
+.lift-sparkline__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lift-sparkline__line {
+  fill: none;
+  stroke: var(--lift-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lift-sparkline__dot {
+  fill: var(--lift-accent);
+}
+.lift-sparkline__bounds {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  color: var(--lift-text-muted);
+  margin-top: 6px;
+}
+
+.lift-progression__lineage-count {
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-sm);
+}
+
+/* ── Settings cog (top-right) ────────────────────────────────────── */
+
+.lift-settings-cog {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--lift-border);
+  background: var(--lift-surface);
+  color: var(--lift-text-soft);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+  -webkit-tap-highlight-color: transparent;
+}
+.lift-settings-cog:hover { color: var(--lift-text); }
+
+/* ── Settings page ───────────────────────────────────────────────── */
+
+.lift-settings__head { margin-bottom: 18px; }
+.lift-settings__section { margin-bottom: 26px; }
+.lift-settings__hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--lift-text-muted);
+}
+.lift-settings__theme-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.lift-settings__theme-row {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  color: var(--lift-text);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--lift-sans);
+}
+.lift-settings__theme-row--active {
+  border-color: var(--lift-accent);
+  background: var(--lift-accent-soft);
+}
+.lift-settings__theme-name {
+  font-family: var(--lift-serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+.lift-settings__theme-hint {
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  color: var(--lift-text-muted);
+  letter-spacing: 0.04em;
+}
+.lift-settings__theme-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--lift-border);
+}
+.lift-settings__theme-dot--iron   { background: #131110; box-shadow: inset 0 0 0 4px #d8623a; }
+.lift-settings__theme-dot--chalk  { background: #f8f5ed; box-shadow: inset 0 0 0 4px #d8623a; }
+.lift-settings__theme-dot--clay   { background: #2c1a10; box-shadow: inset 0 0 0 4px #e8894a; }
+.lift-settings__theme-dot--signal { background: #0d1117; box-shadow: inset 0 0 0 4px #3fb950; }
+
+.lift-settings__unit-row { display: flex; gap: 8px; }
+.lift-settings__about-text {
+  font-size: 14px;
+  color: var(--lift-text-soft);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Glance dashboard ────────────────────────────────────────────── */
+
+.lift-glance__head { margin-bottom: 14px; }
+.lift-glance__sub { color: var(--lift-text-soft); margin: 4px 0 0 0; font-size: 14px; }
+
+.lift-glance__strain {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.lift-glance__strain--warn {
+  border-color: var(--lift-accent);
+  background: var(--lift-accent-soft);
+}
+.lift-glance__strain-head {
+  font-family: var(--lift-serif);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--lift-accent);
+}
+.lift-glance__strain:not(.lift-glance__strain--warn) .lift-glance__strain-head {
+  color: var(--lift-text);
+}
+.lift-glance__strain-body { margin: 0; font-size: 14px; color: var(--lift-text-soft); }
+
+.lift-glance__week,
+.lift-glance__month { margin-bottom: 22px; }
+
+.lift-glance__week-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.lift-glance__metric {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.lift-glance__metric-label {
+  font-family: var(--lift-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+.lift-glance__metric-value {
+  font-family: var(--lift-mono);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--lift-text);
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+}
+
+.lift-glance__bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  align-items: end;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  padding: 14px 12px 8px;
+  height: 100px;
+}
+.lift-glance__bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+.lift-glance__bar {
+  width: 100%;
+  background: var(--lift-accent);
+  border-radius: 3px 3px 0 0;
+  min-height: 2px;
+}
+.lift-glance__bar[data-empty='true'] {
+  background: var(--lift-border);
+}
+.lift-glance__bar-label {
+  font-family: var(--lift-mono);
+  font-size: 10px;
+  color: var(--lift-text-muted);
+  margin-top: 4px;
+}
+
+/* ── Edit-set sheet ──────────────────────────────────────────────── */
+
+.lift-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  -webkit-tap-highlight-color: transparent;
+}
+.lift-sheet {
+  width: 100%;
+  max-width: 600px;
+  background: var(--lift-bg);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-lg) var(--lift-radius-lg) 0 0;
+  padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+}
+.lift-sheet__head { margin-bottom: 14px; }
+.lift-sheet__title {
+  font-family: var(--lift-serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.lift-sheet__sub {
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+  margin: 4px 0 0;
+}
+.lift-sheet__warn {
+  font-size: 13px;
+  color: var(--lift-text-muted);
+  margin: 8px 0 0;
+}
+.lift-sheet__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.lift-sheet__row label {
+  display: flex;
+  flex-direction: column;
+}
+.lift-sheet__label {
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin-bottom: 4px;
+}
+.lift-sheet__input {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  color: var(--lift-text);
+  padding: 12px 14px;
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.lift-sheet__input:disabled { opacity: 0.5; }
+.lift-sheet__type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.lift-sheet__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.lift-sheet__delete {
+  color: var(--lift-bad);
+  border-color: var(--lift-bad);
+  background: transparent;
+}
+
+/* ── Template editor ─────────────────────────────────────────────── */
+
+.lift-template-editor__head { margin-bottom: 14px; }
+.lift-template-editor__name-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  gap: 6px;
+}
+.lift-template-editor__steps { margin-bottom: 18px; }
+.lift-template-editor__step-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.lift-template-editor__step-row {
+  display: grid;
+  grid-template-columns: 1fr auto 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+}
+.lift-template-editor__step-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.lift-template-editor__step-idx {
+  font-family: var(--lift-mono);
+  color: var(--lift-text-muted);
+  margin: 0;
+  width: 22px;
+}
+.lift-template-editor__step-name {
+  font-family: var(--lift-serif);
+  margin: 0;
+  font-size: 15px;
+}
+.lift-template-editor__step-targets {
+  display: flex;
+  gap: 6px;
+}
+.lift-template-editor__step-targets label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lift-template-editor__step-targets span {
+  font-family: var(--lift-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+.lift-template-editor__num {
+  width: 56px;
+  background: var(--lift-bg);
+  border: 1px solid var(--lift-border);
+  color: var(--lift-text);
+  border-radius: var(--lift-radius-sm);
+  padding: 6px 8px;
+  font-family: var(--lift-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.lift-template-editor__remove {
+  background: transparent;
+  border: 1px solid var(--lift-border);
+  color: var(--lift-text-muted);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.lift-template-editor__add { margin-bottom: 18px; }
+
+/* ── Library — customize button ─────────────────────────────────── */
+
+.lift-library__templates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.lift-library__new-tpl {
+  background: transparent;
+  border: 1px solid var(--lift-border);
+  color: var(--lift-accent);
+  padding: 6px 10px;
+  border-radius: var(--lift-radius-sm);
+  font-family: var(--lift-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.lift-library__template-li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: stretch;
+}
+.lift-library__customize {
+  background: transparent;
+  border: 1px solid var(--lift-border);
+  color: var(--lift-text-soft);
+  padding: 0 12px;
+  border-radius: var(--lift-radius);
+  font-family: var(--lift-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ── Previous-set rows as buttons ───────────────────────────────── */
+
+.lift-prev-sets__row--btn {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--lift-border);
+  font-family: var(--lift-mono);
+  font-size: 14px;
+  padding: 8px 0;
+  color: var(--lift-text);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--lift-accent-soft);
+}
+
+/* ── Print view ──────────────────────────────────────────────────── */
+
+.lift-print-root {
+  background: var(--lift-bg);
+  min-height: 100vh;
+  padding: 16px;
+}
+.lift-print-controls {
+  display: flex;
+  gap: 8px;
+  max-width: 720px;
+  margin: 0 auto 18px;
+}
+.lift-print-doc {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 36px 32px;
+  border-radius: var(--lift-radius);
+  font-family: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+  line-height: 1.5;
+}
+.lift-print-eyebrow {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+  margin: 0 0 6px;
+}
+.lift-print-title {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #1a1a1a;
+}
+.lift-print-date {
+  font-size: 12px;
+  color: #777;
+  margin: 0 0 24px;
+}
+.lift-print-section {
+  margin: 24px 0;
+}
+.lift-print-h2 {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: 18px;
+  margin: 0 0 12px;
+  color: #1a1a1a;
+}
+.lift-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+}
+.lift-print-table th,
+.lift-print-table td {
+  border-bottom: 1px solid #e5e5e0;
+  padding: 8px 6px;
+  text-align: left;
+}
+.lift-print-table th {
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10px;
+}
+.lift-print-trend {
+  margin: 12px 0 18px;
+}
+.lift-print-trend-name {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.lift-print-spark-svg { width: 100%; height: 60px; }
+.lift-print-spark-line { fill: none; stroke: #c24e1f; stroke-width: 1.6; }
+.lift-print-spark-bounds {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: #777;
+  margin: 4px 0 0;
+}
+.lift-print-empty { font-style: italic; color: #777; }
+.lift-print-workouts {
+  list-style: decimal inside;
+  margin: 0;
+  padding: 0;
+}
+.lift-print-workouts > li {
+  margin-bottom: 12px;
+}
+.lift-print-workout-date {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.lift-print-workout-exs {
+  list-style: none;
+  margin: 0 0 0 12px;
+  padding: 0;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #333;
+}
+.lift-print-workout-exs > li { margin: 2px 0; }
+.lift-print-footer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e5e0;
+  font-size: 11px;
+  color: #777;
+}
+
+@media print {
+  body.lift-printable {
+    background: #ffffff !important;
+  }
+  body.lift-printable .lift-app,
+  body.lift-printable .lift-bottom-nav,
+  body.lift-printable .lift-settings-cog,
+  body.lift-printable .lift-print-controls {
+    display: none !important;
+  }
+  body.lift-printable .lift-print-root {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  body.lift-printable .lift-print-doc {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+  /* Force the print view itself to render even though .lift-app is hidden */
+  body.lift-printable {
+    visibility: visible !important;
+  }
+  body.lift-printable .lift-print-doc,
+  body.lift-printable .lift-print-doc * {
+    visibility: visible !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .lift-rest__ring-fg {
+    transition: none;
+  }
+  .lift-pr-burst {
+    transition: none;
+  }
+  .lift-week-completion-dot.is-fresh {
+    animation: none;
+  }
+}
+
+/* ── Phase 3a — Today home + SessionLift ────────────────────────── */
+
+/* Today page root: inherits lift-main padding, no extra padding-top needed */
+.lift-today-page {
+  padding-bottom: 8px;
+}
+
+/* Start CTA button hover/focus */
+.lift-today-start-btn:hover {
+  filter: brightness(1.06);
+}
+.lift-today-start-btn:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+.lift-today-start-btn:active {
+  filter: brightness(0.94);
+}
+
+.lift-week-completion-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.lift-week-completion-dot.is-fresh {
+  animation: liftCompletionPulse 1.8s ease-out 1;
+}
+
+@keyframes liftCompletionPulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lift-good) 42%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+.lift-week-recap-card {
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-sm);
+  background: var(--lift-surface);
+  padding: 14px 16px;
+}
+
+.lift-week-recap-card__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--lift-accent);
+  font: 700 10px/1 var(--lift-sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.lift-week-recap-card__text {
+  margin: 0;
+  color: var(--lift-text);
+  font: 500 14px/1.45 var(--lift-sans);
+}
+
+.lift-week-recap-card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lift-week-recap-card__stats span {
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 999px;
+  background: var(--lift-surface-2);
+  color: var(--lift-text-muted);
+  font: 600 11px/1 var(--lift-mono);
+  padding: 6px 9px;
+}
+
+/* SessionLift back button */
+.lift-session-back-btn:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* SessionLift weight adjuster pill hover/focus */
+.lift-session-adj-btn:hover {
+  background: var(--lift-surface-2);
+  color: var(--lift-text);
+}
+.lift-session-adj-btn:active {
+  background: var(--lift-line-soft);
+}
+.lift-session-adj-btn:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+/* SessionLift save button */
+.lift-session-save-btn:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+.lift-session-save-btn:active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* Rep adjust buttons in hero */
+.lift-session-rep-btn:hover {
+  background: var(--lift-surface-2);
+  color: var(--lift-text);
+}
+.lift-session-rep-btn:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+.lift-session-plan {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+}
+.lift-session-plan__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--lift-text-muted);
+  font: 600 10px/1 var(--lift-sans);
+  letter-spacing: 0;
+}
+.lift-session-plan__list {
+  display: grid;
+  gap: 7px;
+}
+.lift-session-plan__item {
+  width: 100%;
+  min-height: 50px;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 9px;
+  background: var(--lift-surface-2);
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.lift-session-plan__item--active {
+  border-color: var(--lift-accent);
+  background: var(--lift-line-active);
+}
+.lift-session-plan__status {
+  min-width: 0;
+  color: var(--lift-accent);
+  font: 700 12px/1 var(--lift-mono);
+  letter-spacing: 0;
+}
+.lift-session-plan__main {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.lift-session-plan__name {
+  color: var(--lift-text);
+  font: 600 13px/1.15 var(--lift-sans);
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lift-session-plan__meta {
+  color: var(--lift-text-muted);
+  font: 400 11px/1.2 var(--lift-sans);
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lift-session-plan__item:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+.lift-session-move {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  margin: 14px 0 0;
+  padding: 10px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+}
+.lift-session-move__visual {
+  min-height: 88px;
+  border-radius: 10px;
+  background: var(--lift-surface-2);
+  border: 1px solid var(--lift-line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.lift-session-move__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lift-session-move__visual span {
+  color: var(--lift-accent);
+  font: 700 17px/1 var(--lift-mono);
+}
+.lift-session-move__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.lift-session-move__pattern {
+  margin: 0;
+  color: var(--lift-accent);
+  font: 700 10px/1 var(--lift-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lift-session-move__description {
+  margin: 0;
+  color: var(--lift-text-soft);
+  font: 400 12px/1.45 var(--lift-sans);
+}
+.lift-session-move__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+}
+.lift-session-move__actions button {
+  min-height: 34px;
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 9px;
+  background: var(--lift-surface-2);
+  color: var(--lift-text-soft);
+  padding: 0 10px;
+  font: 600 11px/1 var(--lift-sans);
+  cursor: pointer;
+}
+.lift-session-move__actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.lift-session-move__actions button:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+/* Session-plan "why" line — today's focus + movement patterns. */
+.lift-session-plan__why {
+  margin: 0 0 8px;
+  color: var(--lift-text-soft);
+  font: 500 11px/1.35 var(--lift-sans);
+  letter-spacing: 0.01em;
+}
+
+/* ── Day-split panel (Today + Plan) — what a day trains + why ────────── */
+.lift-day-split {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--lift-border);
+  border-radius: 14px;
+  background: var(--lift-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lift-day-split--rest {
+  border-style: dashed;
+}
+.lift-day-split__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lift-day-split__eyebrow {
+  color: var(--lift-accent);
+  font: 600 9px/1 var(--lift-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.lift-day-split__focus {
+  color: var(--lift-text-muted);
+  font: 500 11px/1 var(--lift-sans);
+  letter-spacing: 0.02em;
+}
+.lift-day-split__title {
+  color: var(--lift-text);
+  font: 400 17px/1.2 var(--lift-serif);
+}
+.lift-day-split__patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lift-day-split__demo {
+  flex: 0 0 auto;
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 9px;
+  background: var(--lift-surface-2);
+  padding: 3px;
+}
+.lift-day-split__summary {
+  margin: 0;
+  color: var(--lift-text-muted);
+  font: 500 10px/1.3 var(--lift-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.lift-day-split__why {
+  margin: 0;
+  color: var(--lift-text-soft);
+  font: 400 13px/1.55 var(--lift-sans);
+}
+
+/* Week-strip day buttons (Today) — focus ring only; layout is inline. */
+.lift-week-day-btn:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Library exercise-row demo thumbnail. */
+.lift-library__exercise-thumb {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 9px;
+  background: var(--lift-surface-2);
+  overflow: hidden;
+}
+.lift-library__exercise-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Phase 3 — utility-icon nav slot for Settings (was floating cog).
+   Kept for compatibility; P0 nav doesn't use this slot. */
+.lift-bottom-nav__btn--utility {
+  flex: 0 0 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lift-text-muted);
+  min-width: 44px;
+  min-height: 44px;
+}
+.lift-bottom-nav__btn--utility:hover {
+  color: var(--lift-text);
+}
+
+/* --- Readiness banner ------------------------------------------------ */
+/* Cross-app recovery → one honest verdict, surfaced before you start.   */
+.lift-readiness {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-left-width: 4px;
+  border-radius: var(--lift-radius);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.lift-readiness--primed,
+.lift-readiness--ready { border-left-color: var(--lift-good); }
+.lift-readiness--hold { border-left-color: var(--lift-accent); }
+.lift-readiness--caution {
+  border-left-color: var(--lift-bad);
+  background: var(--lift-accent-soft);
+}
+.lift-readiness--unknown { border-left-color: var(--lift-text-muted); border-left-style: dashed; }
+
+.lift-readiness__head {
+  font-family: var(--lift-serif);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--lift-text);
+}
+.lift-readiness__hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lift-text-soft);
+}
+
+.lift-readiness__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.lift-readiness__score {
+  font-family: var(--lift-mono);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--lift-text);
+  font-variant-numeric: tabular-nums;
+}
+.lift-readiness--caution .lift-readiness__score { color: var(--lift-bad); }
+.lift-readiness--primed .lift-readiness__score,
+.lift-readiness--ready .lift-readiness__score { color: var(--lift-good); }
+.lift-readiness__headline {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--lift-text);
+}
+
+.lift-readiness__factors {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lift-readiness__factor {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: var(--lift-radius-sm);
+  background: var(--lift-surface-2);
+  border: 1px solid var(--lift-border);
+}
+.lift-readiness__factor--up { border-color: var(--lift-good); }
+.lift-readiness__factor--down { border-color: var(--lift-bad); }
+.lift-readiness__factor-label {
+  font-family: var(--lift-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lift-text-muted);
+}
+.lift-readiness__factor-detail { color: var(--lift-text-soft); }
+.lift-readiness__advice {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lift-accent);
+}
+.lift-readiness--caution .lift-readiness__advice { color: var(--lift-bad); }
+
+/* --- Optional RPE chips on the set card ----------------------------- */
+.lift-set-card__rpe-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 12px;
+  flex-wrap: wrap;
+}
+.lift-set-card__rpe-label { margin-right: 2px; }
+.lift-chip--rpe {
+  min-width: 40px;
+  font-family: var(--lift-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Progression suggestion + cues (live workout) ------------------- */
+.lift-workout-cues {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--lift-text-soft);
+  font-style: italic;
+}
+.lift-suggestion {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: var(--lift-radius-sm);
+  background: var(--lift-surface-2);
+  border-left: 3px solid var(--lift-accent);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+}
+.lift-suggestion--deload { border-left-color: var(--lift-bad); }
+.lift-suggestion--advance { border-left-color: var(--lift-good); }
+.lift-suggestion__tag {
+  font-family: var(--lift-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lift-accent);
+  flex-shrink: 0;
+}
+.lift-suggestion--deload .lift-suggestion__tag { color: var(--lift-bad); }
+.lift-suggestion--advance .lift-suggestion__tag { color: var(--lift-good); }
+
+/* --- Repeat last workout -------------------------------------------- */
+.lift-start__repeat {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--lift-surface-2);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+  color: var(--lift-text);
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lift-start__repeat:hover { border-color: var(--lift-accent); }
+
+/* --- e1RM line ------------------------------------------------------- */
+.lift-progression__e1rm {
+  margin: 4px 0 0;
+  font-family: var(--lift-mono);
+  font-size: 14px;
+  color: var(--lift-text);
+}
+.lift-progression__e1rm-note {
+  font-family: var(--lift-sans);
+  font-size: 11px;
+  color: var(--lift-text-muted);
+}
+
+/* --- Training analytics --------------------------------------------- */
+.lift-analytics { margin-bottom: 22px; }
+.lift-analytics__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.lift-analytics__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-sm);
+}
+.lift-analytics__stat-value {
+  font-family: var(--lift-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lift-text);
+}
+.lift-analytics__stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lift-text-muted);
+  margin-top: 2px;
+}
+.lift-analytics__weekly {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  margin-bottom: 14px;
+}
+.lift-analytics__week-col { flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+.lift-analytics__week-bar {
+  width: 100%;
+  background: var(--lift-accent);
+  border-radius: 2px 2px 0 0;
+}
+.lift-analytics__week-bar[data-empty='true'] { background: var(--lift-border); }
+.lift-analytics__muscles { list-style: none; margin: 0; padding: 0; }
+.lift-analytics__muscle-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.lift-analytics__muscle-name { color: var(--lift-text-soft); text-transform: capitalize; }
+.lift-analytics__muscle-bar-track {
+  height: 8px;
+  background: var(--lift-surface-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lift-analytics__muscle-bar { display: block; height: 100%; background: var(--lift-accent); }
+.lift-analytics__muscle-pct {
+  font-family: var(--lift-mono);
+  text-align: right;
+  color: var(--lift-text-muted);
+}
+
+/* --- Settings export + custom exercise ------------------------------ */
+.lift-settings__export-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.lift-library__add-custom { margin: 8px 0; }
+.lift-custom-form {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+}
+.lift-custom-form__select {
+  padding: 10px;
+  background: var(--lift-surface-2);
+  color: var(--lift-text);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius-sm);
+  font-family: var(--lift-sans);
+  font-size: 14px;
+}
+.lift-custom-form__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--lift-text-soft);
+}
+.lift-library__exercise-cues {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--lift-text-muted);
+}
+.lift-library__custom-tag {
+  margin-left: 6px;
+  font-family: var(--lift-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lift-accent);
+  vertical-align: middle;
+}
+.lift-sheet__note-label { display: block; margin-bottom: 12px; }
+.lift-sheet__note-input { width: 100%; }
+
+.lift-prev-sets__note {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--lift-text-muted);
+  margin-left: 8px;
+}
+
+/* --- Programs (blocks → weeks) -------------------------------------- */
+.lift-programs { margin-bottom: 22px; }
+.lift-programs__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lift-programs__card {
+  padding: 14px 16px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+}
+.lift-programs__card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.lift-programs__name { font-family: var(--lift-serif); font-size: 16px; font-weight: 600; color: var(--lift-text); }
+.lift-programs__weeks { font-size: 11px; color: var(--lift-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.lift-programs__progress-track {
+  height: 6px;
+  background: var(--lift-surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.lift-programs__progress-bar { display: block; height: 100%; background: var(--lift-accent); }
+.lift-programs__next { margin: 0 0 10px; font-size: 13px; color: var(--lift-text-soft); }
+.lift-programs__start { width: 100%; }
+
+/* --- Live: program banner + superset + substitute ------------------- */
+.lift-program-banner {
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: var(--lift-radius-sm);
+  background: var(--lift-accent-soft);
+  border-left: 3px solid var(--lift-accent);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lift-text);
+}
+.lift-program-banner--deload { border-left-color: var(--lift-bad); }
+.lift-superset-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lift-superset-row__tag {
+  font-family: var(--lift-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lift-accent);
+}
+.lift-superset-row__switch { flex: 1; }
+.lift-workout-actions { display: flex; gap: 14px; margin-bottom: 10px; }
+.lift-text-btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--lift-accent);
+  font-family: var(--lift-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lift-text-btn:disabled { color: var(--lift-text-muted); cursor: default; }
+.lift-swap-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 6px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-radius);
+}
+.lift-swap-list__item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  color: var(--lift-text);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--lift-radius-sm);
+}
+.lift-swap-list__item:hover { background: var(--lift-surface-2); }
+.lift-swap-list__equip { color: var(--lift-text-muted); font-size: 12px; }
+
+/* ── Session summary modal ──────────────────────────────────────── */
+
+.lift-session-summary {
+  text-align: center;
+}
+
+.lift-session-summary__head {
+  margin-bottom: 20px;
+}
+
+.lift-session-summary__headline {
+  font-family: var(--lift-serif);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--lift-text);
+}
+
+.lift-session-summary__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.lift-session-summary__stat {
+  background: var(--lift-surface-2);
+  border-radius: var(--lift-radius-sm);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lift-session-summary__stat-val {
+  font-family: var(--lift-mono);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--lift-text);
+}
+
+.lift-session-summary__stat-unit {
+  font-size: 12px;
+  color: var(--lift-text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lift-session-summary__prs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.lift-session-summary__pr {
+  font-size: 14px;
+  color: var(--lift-accent);
+  padding: 4px 0;
+}
+
+.lift-session-summary__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Coach read ──────────────────────────────────────────────────── */
+
+.lift-coach-read {
+  border-radius: var(--lift-radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-left: 3px solid var(--lift-text-muted);
+}
+
+.lift-coach-read--go {
+  border-left-color: var(--lift-good);
+  background: color-mix(in srgb, var(--lift-good) 8%, transparent);
+}
+
+.lift-coach-read--caution {
+  border-left-color: var(--lift-bad);
+  background: color-mix(in srgb, var(--lift-bad) 8%, transparent);
+}
+
+.lift-coach-read--steady {
+  border-left-color: var(--lift-text-muted);
+  background: var(--lift-surface-2);
+}
+
+.lift-coach-read__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 4px 0;
+}
+
+.lift-coach-read__text {
+  font-size: 14px;
+  color: var(--lift-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.lift-coach-read__next {
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+  margin: 6px 0 0;
+}
+
+/* ── Plate tool modal ────────────────────────────────────────────── */
+
+.lift-plate-tool__target {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.lift-plate-tool__result {
+  background: var(--lift-surface-2);
+  border-radius: var(--lift-radius-sm);
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.lift-plate-tool__achieved {
+  font-family: var(--lift-mono);
+  font-size: 14px;
+  color: var(--lift-text);
+  margin: 0 0 10px;
+}
+
+.lift-plate-tool__side-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 8px;
+}
+
+.lift-plate-tool__plates {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lift-plate-tool__plate {
+  background: var(--lift-accent-soft);
+  color: var(--lift-accent);
+  border-radius: var(--lift-radius-sm);
+  padding: 4px 10px;
+  font-family: var(--lift-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lift-plate-tool__empty {
+  font-size: 14px;
+  color: var(--lift-text-soft);
+  margin: 0;
+}
+
+.lift-plate-tool__prompt {
+  font-size: 14px;
+  color: var(--lift-text-muted);
+  margin: 12px 0;
+  text-align: center;
+}
+
+/* ── Settings toggle ─────────────────────────────────────────────── */
+
+.lift-settings__toggle-row {
+  margin-bottom: 8px;
+}
+
+.lift-settings__toggle-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.lift-settings__toggle-text {
+  font-size: 15px;
+  color: var(--lift-text);
+  flex: 1;
+}
+
+.lift-settings__toggle {
+  width: 44px;
+  height: 24px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--lift-border);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.lift-settings__toggle:checked {
+  background: var(--lift-accent);
+}
+
+.lift-settings__toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: var(--lift-text);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.lift-settings__toggle:checked::after {
+  transform: translateX(20px);
+}
+
+/* Quick-access plate btn on start screen */
+.lift-start__plate-btn {
+  align-self: flex-start;
+  font-size: 13px;
+  color: var(--lift-text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PLAN SCREEN — dc screen 05 exact match
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.lift-plan__head {
+  margin-bottom: 20px;
+}
+
+.lift-plan__title {
+  font-family: var(--lift-serif);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  color: var(--lift-text);
+  margin: 0 0 4px;
+  line-height: 1.15;
+}
+
+.lift-plan__subtitle {
+  font-family: var(--lift-sans);
+  font-size: 14px;
+  color: var(--lift-text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Week cards ── */
+
+.lift-plan__weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lift-plan__week-card {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card);
+  padding: 14px 16px;
+  transition: opacity 0.15s;
+}
+
+.lift-plan__week-card--past {
+  opacity: 0.55;
+}
+
+.lift-plan__week-card--current {
+  border-color: var(--lift-accent);
+  background: var(--lift-line-active);
+}
+
+/* Week header row */
+.lift-plan__week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.lift-plan__week-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lift-plan__week-label {
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lift-text);
+}
+
+.lift-plan__date-range {
+  font-family: var(--lift-sans);
+  font-size: 13px;
+  color: var(--lift-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Badges */
+.lift-plan__badge {
+  font-family: var(--lift-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.lift-plan__badge--current {
+  background: var(--lift-accent);
+  color: var(--lift-accent-ink, #fff);
+}
+
+.lift-plan__badge--deload {
+  background: transparent;
+  border: 1px solid var(--lift-text-muted);
+  color: var(--lift-text-muted);
+}
+
+/* Day cells row */
+.lift-plan__days-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  align-items: center;
+}
+
+.lift-plan__day-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+.lift-plan__day-cell:focus-visible {
+  outline: 2px solid var(--lift-accent);
+  outline-offset: 2px;
+}
+
+/* Today's cell in current week — accent outline */
+.lift-plan__day-cell--today {
+  border: 1.5px solid var(--lift-accent);
+  background: var(--lift-accent-soft);
+}
+
+/* Selected (viewing) cell — soft ring without claiming "today". */
+.lift-plan__day-cell--selected:not(.lift-plan__day-cell--today) {
+  border-color: var(--lift-line-soft);
+  background: var(--lift-surface-2);
+}
+
+.lift-plan__day-dash {
+  font-size: 12px;
+  color: var(--lift-text-muted);
+  line-height: 1;
+}
+
+.lift-plan__day-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Legend ── */
+
+.lift-plan__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.lift-plan__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--lift-sans);
+  font-size: 13px;
+  color: var(--lift-text-soft);
+}
+
+.lift-plan__legend-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Coach note ── */
+
+.lift-plan__coach-note {
+  font-family: var(--lift-serif);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--lift-text-muted);
+  line-height: 1.55;
+  margin: 0 0 20px;
+}
+
+/* ── Regenerate button ── */
+
+.lift-plan__regen-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lift-text-soft);
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-btn);
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.lift-plan__regen-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lift-plan__regen-btn:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ADAPTATION CARD — dc screen 06 exact match
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.lift-adaptation {
+  padding: 28px 0 24px;
+}
+
+/* Blue eyebrow — "COACH · THIS MORNING" */
+.lift-adaptation__eyebrow {
+  font-family: var(--lift-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-swim);
+  margin: 0 0 10px;
+}
+
+/* Serif headline */
+.lift-adaptation__headline {
+  font-family: var(--lift-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--lift-text);
+  margin: 0 0 20px;
+  line-height: 1.15;
+}
+
+/* Reasoning paragraph card */
+.lift-adaptation__reason-card {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.lift-adaptation__reason {
+  font-family: var(--lift-sans);
+  font-size: 14px;
+  color: var(--lift-text-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Before → Now change card */
+.lift-adaptation__change-card {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.lift-adaptation__session-label {
+  font-family: var(--lift-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 10px;
+}
+
+.lift-adaptation__before-after {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lift-adaptation__before-col,
+.lift-adaptation__now-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lift-adaptation__before-col {
+  flex: 1;
+}
+
+.lift-adaptation__now-col {
+  flex: 1;
+  align-items: flex-end;
+}
+
+.lift-adaptation__before-label {
+  font-family: var(--lift-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+
+.lift-adaptation__now-label {
+  font-family: var(--lift-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lift-good);
+}
+
+.lift-adaptation__before-value {
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lift-text-muted);
+  text-decoration: line-through;
+}
+
+.lift-adaptation__now-value {
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lift-good);
+}
+
+.lift-adaptation__arrow {
+  font-size: 16px;
+  color: var(--lift-text-muted);
+  flex-shrink: 0;
+}
+
+/* WHY stat card */
+.lift-adaptation__why-card {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.lift-adaptation__why-eyebrow {
+  font-family: var(--lift-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 10px;
+}
+
+.lift-adaptation__stats {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.lift-adaptation__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lift-adaptation__stat-value {
+  font-family: var(--lift-sans);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--lift-text);
+  line-height: 1;
+}
+
+.lift-adaptation__stat-value--load {
+  color: var(--lift-run); /* orange for load */
+}
+
+.lift-adaptation__stat-value--neutral {
+  color: var(--lift-text);
+  font-size: 18px;
+}
+
+.lift-adaptation__stat-label {
+  font-family: var(--lift-sans);
+  font-size: 12px;
+  color: var(--lift-text-muted);
+}
+
+/* Action buttons */
+.lift-adaptation__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lift-adaptation__btn-secondary {
+  padding: 14px 12px;
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lift-text);
+  background: var(--lift-surface-2);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-btn);
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.lift-adaptation__btn-secondary:hover {
+  opacity: 0.8;
+}
+
+/* Blue "Sounds right" button — exact dc color */
+.lift-adaptation__btn-primary {
+  padding: 14px 12px;
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lift-text-invert, #1a2a3a);
+  background: var(--lift-swim);
+  border: none;
+  border-radius: var(--lift-r-btn);
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.lift-adaptation__btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Privacy footer */
+.lift-adaptation__footer {
+  font-family: var(--lift-sans);
+  font-size: 12px;
+  color: var(--lift-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+/* ── Adaptation overlay layer variant ── */
+.lift-overlay-layer--adaptation {
+  z-index: 50; /* below full overlays (z:60) but above page */
+}
+
+/* ── You screen ─────────────────────────────────────────────────── */
+.lift-you__name {
+  font-family: var(--lift-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--lift-text);
+  margin: 0 0 4px;
+}
+.lift-you__sub {
+  font-size: 14px;
+  color: var(--lift-text-soft);
+  margin: 0 0 24px;
+}
+.lift-you__section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 0 0 8px;
+}
+.lift-you__theme-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.lift-you__theme-pill {
+  flex: 1;
+  padding: 10px 0;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-btn);
+  background: transparent;
+  color: var(--lift-text-soft);
+  font-family: var(--lift-sans);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.lift-you__theme-pill--active {
+  border: 2px solid var(--lift-accent);
+  color: var(--lift-accent);
+  font-weight: 600;
+  background: var(--lift-accent-soft);
+}
+.lift-you__card {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+.lift-you__card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lift-you__card-label {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--lift-text);
+  margin: 0 0 3px;
+}
+.lift-you__card-sub {
+  font-size: 13px;
+  color: var(--lift-text-soft);
+  line-height: 1.4;
+  margin: 0;
+}
+.lift-you__unit-pills {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.lift-you__unit-pill {
+  width: 44px;
+  height: 36px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-chip, 10px);
+  background: transparent;
+  color: var(--lift-text-soft);
+  font-family: var(--lift-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lift-you__unit-pill--active {
+  border: 2px solid var(--lift-accent);
+  color: var(--lift-accent);
+  font-weight: 600;
+  background: var(--lift-accent-soft);
+}
+.lift-you__download-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--lift-text-soft);
+  flex-shrink: 0;
+}
+.lift-you__toggle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* iOS-style toggle for You screen */
+.lift-you__toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: var(--lift-border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.lift-you__toggle:checked {
+  background: var(--lift-accent);
+}
+.lift-you__toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+.lift-you__toggle:checked::after {
+  transform: translateX(20px);
+}
+.lift-you__footer {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+.lift-you__footer-text {
+  font-size: 13px;
+  color: var(--lift-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+.lift-you__rebuild {
+  display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--lift-text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+/* ── Onboarding ──────────────────────────────────────────────────── */
+.lift-onboard {
+  min-height: 100dvh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.lift-onboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 0;
+}
+.lift-onboard__wordmark {
+  font-family: var(--lift-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--lift-accent);
+  margin: 0;
+}
+.lift-onboard__progress {
+  display: flex;
+  gap: 4px;
+}
+.lift-onboard__pip {
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lift-border);
+  transition: background 0.2s;
+}
+.lift-onboard__pip--active {
+  background: var(--lift-accent);
+}
+.lift-onboard__body {
+  flex: 1;
+  padding: 0 20px;
+  overflow-y: auto;
+}
+.lift-onboard__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+  margin: 32px 0 8px;
+}
+.lift-onboard__h1 {
+  font-family: var(--lift-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--lift-text);
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+.lift-onboard__sub {
+  font-size: 15px;
+  color: var(--lift-text-soft);
+  margin: 0 0 24px;
+}
+.lift-onboard__goal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.lift-onboard__goal-card {
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  padding: 16px;
+  min-height: 110px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lift-onboard__goal-card--selected {
+  border: 2px solid var(--lift-accent);
+  background: var(--lift-accent-soft);
+}
+.lift-onboard__goal-glyph {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lift-onboard__goal-name {
+  font-family: var(--lift-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lift-text);
+  margin: 0;
+  line-height: 1.2;
+}
+.lift-onboard__goal-sub {
+  font-size: 12px;
+  color: var(--lift-text-soft);
+  margin: 0;
+  line-height: 1.3;
+}
+.lift-onboard__days-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.lift-onboard__day-pill {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-btn);
+  background: transparent;
+  color: var(--lift-text-soft);
+  font-family: var(--lift-mono);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lift-onboard__day-pill--active {
+  border: 2px solid var(--lift-accent);
+  color: var(--lift-accent);
+  background: var(--lift-accent-soft);
+}
+.lift-onboard__sport-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.lift-onboard__sport-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.lift-onboard__sport-row--on {
+  border: 2px solid var(--lift-accent);
+  background: var(--lift-accent-soft);
+}
+.lift-onboard__sport-row--always {
+  opacity: 0.7;
+  cursor: default;
+}
+.lift-onboard__sport-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lift-text);
+}
+.lift-onboard__sport-sub {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--lift-text-muted);
+  text-align: right;
+}
+.lift-onboard__sport-check {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--lift-border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.lift-onboard__sport-check--on {
+  background: var(--lift-accent);
+  border-color: var(--lift-accent);
+}
+.lift-onboard__cta {
+  width: 100%;
+  height: 52px;
+  background: var(--lift-accent);
+  color: var(--lift-accent-ink, #fff);
+  border: none;
+  border-radius: var(--lift-r-btn);
+  font-family: var(--lift-sans);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.lift-onboard__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.lift-onboard__footnote {
+  font-size: 13px;
+  color: var(--lift-text-muted);
+  text-align: center;
+  margin: 0 0 8px;
+}
+/* Secondary "Build a plan" — a calm, clearly-tappable card (not a stretched
+   sport-row). Title + sub stack naturally; arrow signals it opens a flow. */
+.lift-onboard__plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 16px 18px;
+  margin: 20px 0 8px;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.lift-onboard__plan-card:hover {
+  border-color: var(--lift-accent);
+  background: var(--lift-surface-2);
+}
+.lift-onboard__plan-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.lift-onboard__plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lift-onboard__plan-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lift-text);
+}
+.lift-onboard__plan-arrow {
+  font-size: 16px;
+  color: var(--lift-text-muted);
+}
+.lift-onboard__plan-sub {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lift-text-muted);
+}
+.lift-onboard__skip {
+  display: block;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--lift-text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  margin: 0 auto 24px;
+}
+.lift-onboard__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+.lift-onboard__field input {
+  min-height: 46px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+  color: var(--lift-text);
+  padding: 0 13px;
+  font: 500 14px/1 var(--lift-sans);
+  letter-spacing: 0;
+}
+.lift-onboard__field input::placeholder {
+  color: var(--lift-text-muted);
+}
+.lift-onboard__chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.lift-onboard__section-label {
+  margin: 12px 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+.lift-onboard__benchmark-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+/* Optional disclosure (e.g. current lifts) — keeps a step calm by default. */
+.lift-onboard__optional {
+  margin: 4px 0 14px;
+}
+.lift-onboard__optional > summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lift-text-muted);
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lift-onboard__optional > summary::-webkit-details-marker { display: none; }
+.lift-onboard__optional > summary::before {
+  content: '+';
+  font-size: 15px;
+  line-height: 1;
+  color: var(--lift-text-muted);
+}
+.lift-onboard__optional[open] > summary::before { content: '−'; }
+.lift-onboard__optional[open] > summary { color: var(--lift-text); }
+.lift-onboard__split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.lift-onboard__unit-toggle {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+.lift-onboard__constraint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.lift-onboard__constraint-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 0.8fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+}
+.lift-onboard__constraint-row span {
+  color: var(--lift-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.lift-onboard__constraint-row select {
+  min-height: 38px;
+  border: 1px solid var(--lift-line-soft);
+  border-radius: var(--lift-r-btn);
+  background: var(--lift-surface-2);
+  color: var(--lift-text-soft);
+  padding: 0 10px;
+  font: 500 12px/1 var(--lift-sans);
+}
+.lift-onboard__review {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-border);
+  margin: 0 0 22px;
+}
+.lift-onboard__review-line {
+  display: grid;
+  grid-template-columns: minmax(78px, 0.55fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--lift-surface);
+}
+.lift-onboard__review-line span {
+  color: var(--lift-text-muted);
+  font: 700 11px/1.2 var(--lift-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lift-onboard__review-line strong {
+  color: var(--lift-text);
+  font: 600 13px/1.35 var(--lift-sans);
+  text-align: right;
+}
+.lift-vault {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lift-you__card .lift-vault {
+  margin-top: 12px;
+}
+.lift-vault__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+}
+.lift-vault__status strong {
+  color: var(--lift-text);
+  font: 600 14px/1 var(--lift-sans);
+}
+.lift-vault__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lift-text-muted);
+}
+.lift-vault__dot--saving {
+  background: var(--lift-run);
+}
+.lift-vault__dot--saved {
+  background: var(--lift-good);
+}
+.lift-vault__dot--error {
+  background: var(--lift-bad);
+}
+.lift-vault__phrase {
+  padding: 14px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+  color: var(--lift-text);
+  font: 600 14px/1.7 var(--lift-mono);
+  word-spacing: 5px;
+}
+.lift-vault__restore {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--lift-text-muted);
+  font: 700 11px/1 var(--lift-sans);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.lift-vault__restore textarea {
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+  color: var(--lift-text);
+  padding: 12px;
+  font: 500 13px/1.45 var(--lift-mono);
+  resize: vertical;
+}
+.lift-vault__qr {
+  padding: 12px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+}
+.lift-vault__qr div {
+  display: flex;
+  justify-content: center;
+}
+.lift-vault__qr p {
+  margin: 8px 0 0;
+  color: var(--lift-text-muted);
+  font: 400 11px/1.45 var(--lift-sans);
+  word-break: break-all;
+}
+.lift-vault__error {
+  margin: 0;
+  color: var(--lift-bad);
+  font: 500 12px/1.4 var(--lift-sans);
+}
+.lift-vault__danger {
+  color: var(--lift-bad);
+}
+.lift-main--onboarding {
+  padding: 0;
+  max-width: 100%;
+}
+
+/* ── Session hero: −/+ steppers beside weight & reps ─────────────────────
+   Replaces the old four-pill weight adjuster. One clean control on each
+   side of each number; press-and-hold ramps the value (see StepButton). */
+.lift-session-hero {
+  margin: 14px 0 0;
+  background: var(--lift-surface-inset);
+  border: 1px solid var(--lift-border);
+  border-radius: 20px;
+  padding: 18px 14px 16px;
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.lift-session-hero__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lift-session-hero__rule {
+  height: 1px;
+  background: var(--lift-border);
+  margin: 12px 6px;
+  opacity: 0.7;
+}
+
+.lift-session-hero__readout {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lift-session-hero__big {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 9px;
+}
+
+.lift-session-hero__num {
+  font: 700 76px/1 var(--lift-mono);
+  color: var(--lift-text);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lift-session-hero__big--reps .lift-session-hero__num {
+  font-size: 44px;
+  color: var(--lift-text-soft);
+}
+
+.lift-session-hero__unit {
+  font: 400 20px/1 var(--lift-mono);
+  color: var(--lift-text-muted);
+}
+.lift-session-hero__big--reps .lift-session-hero__unit { font-size: 16px; }
+
+.lift-session-hero__cap {
+  font: 500 10px/1 var(--lift-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lift-text-muted);
+}
+
+/* The −/+ buttons. Large hit area, mono glyph, strong but quiet. */
+.lift-step-btn {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: var(--lift-surface);
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 16px;
+  font: 400 30px/1 var(--lift-mono);
+  color: var(--lift-text-soft);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+.lift-step-btn:hover { border-color: var(--lift-accent); color: var(--lift-text); }
+.lift-step-btn:active {
+  transform: scale(0.94);
+  background: var(--lift-accent);
+  border-color: var(--lift-accent);
+  color: var(--lift-accent-ink, #fff);
+}
+.lift-session-hero__row--reps .lift-step-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  font-size: 26px;
+}
+
+@media (max-width: 360px) {
+  .lift-session-hero__num { font-size: 64px; }
+  .lift-step-btn { width: 52px; height: 52px; }
+}
+
+/* Coach acknowledgement under the Swap / Avoid / This hurts row. */
+.lift-session-coachnote {
+  margin: 11px 0 0;
+  padding: 10px 13px;
+  border-left: 2.5px solid var(--lift-good);
+  background: var(--lift-surface);
+  border-radius: 0 10px 10px 0;
+  font: 400 13px/1.5 var(--lift-sans);
+  color: var(--lift-text-soft);
+  animation: liftCoachNoteIn 0.22s ease;
+}
+@keyframes liftCoachNoteIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift-session-coachnote { animation: none; }
+}
+
+/* ── Coach says — reacts to the set just logged (C2). ───────────────────── */
+.lift-session-advice {
+  margin: 18px 0 0;
+  border-left: 2.5px solid var(--lift-accent);
+  background: var(--lift-surface);
+  border-radius: 0 13px 13px 0;
+  padding: 12px 14px 13px 16px;
+  flex-shrink: 0;
+}
+.lift-session-advice__label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--lift-accent);
+  font: 700 10px/1 var(--lift-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lift-session-advice__headline {
+  margin: 0 0 3px;
+  color: var(--lift-text);
+  font: 600 14px/1.3 var(--lift-sans);
+}
+.lift-session-advice__text {
+  margin: 0;
+  color: var(--lift-text-soft);
+  font: 400 13px/1.55 var(--lift-sans);
+}
+
+/* ── Sets done — compact per-exercise history + session progress (C4). ──── */
+.lift-session-history {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--lift-border);
+  border-radius: var(--lift-r-card-sm);
+  background: var(--lift-surface);
+  flex-shrink: 0;
+}
+.lift-session-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--lift-text-muted);
+  font: 600 10px/1.3 var(--lift-sans);
+  letter-spacing: 0.02em;
+}
+.lift-session-history__rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.lift-session-history__chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  border: 1px solid var(--lift-line-soft);
+  border-radius: 999px;
+  background: var(--lift-surface-2);
+  padding: 6px 11px;
+}
+.lift-session-history__chip--pending {
+  border-style: dashed;
+  opacity: 0.7;
+}
+.lift-session-history__set {
+  color: var(--lift-accent);
+  font: 700 10px/1 var(--lift-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lift-session-history__chip--pending .lift-session-history__set {
+  color: var(--lift-text-muted);
+}
+.lift-session-history__detail {
+  color: var(--lift-text-soft);
+  font: 600 12px/1 var(--lift-mono);
+  font-variant-numeric: tabular-nums;
+}
+.lift-session-history__chip--pending .lift-session-history__detail {
+  color: var(--lift-text-muted);
+}

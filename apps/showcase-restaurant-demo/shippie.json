@@ -1,0 +1,40 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Locanda Soho — Menu",
+  "slug": "restaurant-demo",
+  "description": "Digital menu. No download. Works offline.",
+  "visibility": "private",
+  "owner": "hello@shippie.app",
+  "shareableLink": true,
+  "offline": true,
+  "permissions": {
+    "auth": false,
+    "storage": "rw",
+    "files": false,
+    "analytics": false,
+    "external_network": false
+  },
+  "requested_permissions": ["haptics"],
+  "entry": "index.html",
+  "icon": "/icon.svg",
+  "theme_color": "#8B1A1A",
+  "background_color": "#FEFCF8",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": ["restaurant-order", "restaurant-feedback"],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "archived",
+    "category": "food-drink",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-restaurant-demo",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "restaurant-demo",
+    "schema": "restaurant-demo.v1"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "id": "news-2026-06-19-fixtures",
+      "title": "League fixtures released: Coventry first at the Emirates",
+      "summary": "Arsenal open the Premier League defence at home to Coventry City on Friday 21 August; kick-off and TV details can still move.",
+      "url": "https://www.premierleague.com/fixtures",
+      "source": "Premier League",
+      "publishedAt": "2026-06-19T09:00:00Z",
+      "tag": "fixtures"
+    },
+    {
+      "id": "news-2026-03-23-shield-cardiff",
+      "title": "Community Shield date and Cardiff venue confirmed",
+      "summary": "The 2026 Community Shield is listed for 16 August at the Principality Stadium in Cardiff; kick-off details are still TBC.",
+      "url": "https://www.thefa.com/competitions/the-fa-community-shield",
+      "source": "The FA",
+      "publishedAt": "2026-03-23T09:00:00Z",
+      "tag": "fixtures"
+    },
+    {
+      "id": "news-2026-06-09-invincibles",
+      "title": "The Invincibles stay the reference point",
+      "summary": "Looking back at the verified unbeaten season: 26 wins, 12 draws, zero defeats across all 38 league games.",
+      "url": "https://www.arsenal.com/history",
+      "source": "Arsenal.com",
+      "publishedAt": "2026-06-09T08:00:00Z",
+      "tag": "club"
+    }
+  ],
+  "today": {
+    "id": "today-2026-06-25",
+    "date": "2026-06-25",
+    "updatedAt": "2026-06-25T08:30:00Z",
+    "lead": {
+      "id": "today-lead-fixtures",
+      "category": "lead",
+      "title": "Coventry first, Cardiff before it",
+      "summary": "The title defence opens against Coventry City at the Emirates, after the Community Shield trip to Cardiff.",
+      "body": "Arsenal's first two fixed dates are now clean in Cannon: the Community Shield against Manchester City is listed for 16 August at the Principality Stadium in Cardiff, then the Premier League defence starts at home to Coventry City on Friday 21 August. Kick-off times and TV picks can still move, so Cannon shows dates without pretending the clock is settled.",
+      "certainty": "official",
+      "source": "Premier League + The FA",
+      "sources": 2,
+      "publishedAt": "2026-06-25T08:30:00Z",
+      "updatedAt": "2026-06-25T08:30:00Z",
+      "discussionRoom": "match",
+      "related": [
+        {
+          "kind": "match",
+          "id": "cs-mci-2026-08-16",
+          "label": "Community Shield · 16 Aug"
+        },
+        {
+          "kind": "match",
+          "id": "pl-cov-2026-08-21",
+          "label": "Coventry City · 21 Aug"
+        }
+      ]
+    },
+    "lanes": [
+      {
+        "id": "today-club-title-context",
+        "category": "club",
+        "title": "The title card now uses one checked table",
+        "summary": "The pinned champions memory is fed by the club table: 85 points, 26-7-5, +44, and the checked scorer line.",
+        "body": "Cannon keeps the 2025/26 title season pinned because this is the one fans are living through. The numbers come from one club table: 85 points, 26 wins, 7 draws, 5 defeats, 71 scored, 27 conceded, +44 goal difference, and the checked league scorer line. Player profile pages no longer carry separate invented title-season stat rows.",
+        "certainty": "verified",
+        "source": "The Cannon archive",
+        "sources": 2,
+        "storyCount": 2,
+        "publishedAt": "2026-06-25T08:20:00Z",
+        "discussionRoom": "SEASON",
+        "related": [
+          {
+            "kind": "entry",
+            "id": "season:2025-26",
+            "label": "Title season"
+          }
+        ]
+      },
+      {
+        "id": "today-players-raya",
+        "category": "players",
+        "title": "Player pages are profile-first, stats only when sourced",
+        "summary": "The squad view now avoids duplicate player stat rows and sends checked title numbers back to the club table.",
+        "body": "Cannon still gives every player a rich programme profile, but the bundled squad seed no longer publishes separate appearance, rating or form stats. If a figure cannot be fed from the verified club table or a future sourced player-stat table, it stays out of the interface.",
+        "certainty": "developing",
+        "source": "The Cannon desk",
+        "publishedAt": "2026-06-25T08:15:00Z",
+        "discussionRoom": "ANALYSIS"
+      },
+      {
+        "id": "today-transfers-watch",
+        "category": "transfers",
+        "title": "Transfer notes stay labelled until club-confirmed",
+        "summary": "Rumours can be discussed, but no fee, role or status is treated as official without a source.",
+        "body": "The transfer lane stays useful without dressing rumour up as fact. Cannon can summarise what outlets are reporting, but it will label the item clearly and avoid fee or contract certainty until the club or competition record catches up.",
+        "certainty": "unconfirmed",
+        "source": "Multiple outlets",
+        "sources": 3,
+        "storyCount": 3,
+        "publishedAt": "2026-06-25T08:05:00Z",
+        "discussionRoom": "TRANSFERS"
+      }
+    ],
+    "more": [
+      {
+        "id": "today-international-world-cup-watch",
+        "category": "international",
+        "title": "World Cup watch waits for official match data",
+        "summary": "International minutes and match actions will appear only from sourced line-ups and reports.",
+        "body": "The Cannon will surface Arsenal players at the World Cup only from sourced match data: official line-ups, final reports and competition records. When there is nothing sourced to say, the block stays quiet.",
+        "certainty": "developing",
+        "source": "The Cannon desk",
+        "publishedAt": "2026-06-25T07:55:00Z",
+        "discussionRoom": "ANALYSIS"
+      }
+    ],
+    "changes": [
+      {
+        "id": "today-change-cardiff",
+        "category": "match",
+        "title": "Community Shield venue corrected to Cardiff",
+        "summary": "The seed now shows the Principality Stadium, not Wembley.",
+        "certainty": "official",
+        "source": "The FA",
+        "publishedAt": "2026-06-25T08:25:00Z",
+        "discussionRoom": "match"
+      },
+      {
+        "id": "today-change-kickoff-tbc",
+        "category": "match",
+        "title": "Kick-off times marked TBC where they are not sourced",
+        "summary": "Calendar buttons stay hidden until a real kick-off time exists.",
+        "certainty": "verified",
+        "source": "The Cannon desk",
+        "publishedAt": "2026-06-25T08:10:00Z",
+        "discussionRoom": "match"
+      }
+    ]
+  }
+}

@@ -1,0 +1,593 @@
+/**
+ * Tab — restaurant-receipt look.
+ *
+ * Mustard-yellow accent on warm cream. Sharp corners (Shippie hallmark).
+ * Generous tap targets. Big, readable numbers — this is the "split the
+ * dinner across the table" voice.
+ */
+/* Review note: paint kit-v2 skin block (~56 rules from showcase-chiwit/src/styles.css)
+   when kit components (OnboardingFlow/IntentToastHost/QrShareSheet/BackupCard/
+   EmptyState) get adopted in JSX. Currently only mountShowcase() boot helper
+   is imported, so no skin selectors render. */
+@import '@shippie/design-tokens/tokens.css';
+
+:root {
+  --bg: #FBF5E8;
+  --bg-pure: #F3EAD3;
+  --surface: #FFFEF7;
+  --surface-alt: #F0E5C8;
+  --surface-elevated: #FFFFFF;
+  --text: #2C1F14;
+  --text-secondary: #5C4A3A;
+  --text-light: #8A7A66;
+  --border: #D8C9A5;
+  --border-light: #E8DEC6;
+  color-scheme: light;
+
+  --tab-accent: #E8C547;
+  --tab-accent-dim: #C9A82F;
+  --tab-accent-glow: rgba(232, 197, 71, 0.2);
+  --tab-credit: #5EA777;
+  --tab-debit: #B6472D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+body {
+  font-size: var(--body-size);
+  line-height: 1.55;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* ── Layout shell ───────────────────────────── */
+
+.tab-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top, 0px) 0 calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+.tab-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.tab-app-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.tab-main {
+  flex: 1;
+  padding: 0 var(--space-md) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.tab-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.tab-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.tab-section-title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: var(--space-sm);
+}
+
+.tab-empty {
+  padding: var(--space-md);
+  color: var(--text-light);
+  font-style: italic;
+  text-align: center;
+}
+
+.tab-foot-note {
+  color: var(--text-light);
+  font-size: var(--small-size);
+}
+
+/* ── Tab nav ────────────────────────────────── */
+
+.tab-tabnav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface-elevated);
+  border-top: 1px solid var(--border);
+  padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  z-index: 10;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.tab-tabnav button {
+  padding: var(--space-sm) 0;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.tab-tabnav button[data-active='true'] {
+  color: var(--tab-accent-dim);
+  font-weight: 600;
+}
+
+/* ── Sync bar ───────────────────────────────── */
+
+.tab-sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+}
+
+.tab-sync-bar[data-status='open'] { border-color: var(--tab-accent); }
+.tab-sync-bar[data-status='closed'] { color: var(--text-light); }
+
+/* ── Buttons ───────────────────────────────── */
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background 120ms ease, transform 80ms ease;
+}
+
+.tab-btn:active { transform: scale(0.98); }
+
+.tab-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.tab-btn-primary {
+  background: var(--tab-accent);
+  border-color: var(--tab-accent-dim);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tab-btn-primary:hover { background: var(--tab-accent-dim); }
+
+.tab-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.tab-btn-block { width: 100%; }
+
+.tab-btn-link {
+  background: none;
+  border: none;
+  color: var(--tab-accent-dim);
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* ── Inputs ────────────────────────────────── */
+
+.tab-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tab-input:focus {
+  outline: none;
+  border-color: var(--tab-accent);
+  box-shadow: 0 0 0 3px var(--tab-accent-glow);
+}
+
+.tab-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.tab-field-label {
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.tab-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.tab-input-amount {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ── Pairing screen ────────────────────────── */
+
+.tab-pairing {
+  min-height: 100dvh;
+  padding: var(--space-xl) var(--space-md);
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.tab-pairing h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+}
+
+.tab-pairing-code {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  letter-spacing: 0.24em;
+  color: var(--tab-accent-dim);
+  font-weight: 700;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.tab-pairing-phrase {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  font-weight: 600;
+}
+
+.tab-pairing-foot {
+  color: var(--text-light);
+  font-size: var(--small-size);
+  text-align: center;
+}
+
+.tab-error {
+  color: var(--tab-debit);
+  font-size: var(--small-size);
+}
+
+/* ── Add item form ──────────────────────────── */
+
+.tab-add-item {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.tab-paid-by-row {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.tab-paid-by-chip {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: var(--small-size);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab-paid-by-chip[data-active='true'] {
+  background: var(--tab-accent);
+  border-color: var(--tab-accent-dim);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tab-split-among {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.tab-split-among-row {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+/* ── Items list ─────────────────────────────── */
+
+.tab-items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.tab-item-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.tab-item-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tab-item-meta {
+  font-size: var(--small-size);
+  color: var(--text-light);
+}
+
+.tab-item-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+/* ── Balance bar ────────────────────────────── */
+
+.tab-balance-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.tab-balance-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.tab-balance-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.tab-balance-amount[data-direction='owed'] { color: var(--tab-credit); }
+.tab-balance-amount[data-direction='owing'] { color: var(--tab-debit); }
+.tab-balance-amount[data-direction='even'] { color: var(--text-light); }
+
+/* ── Settlement matrix ──────────────────────── */
+
+.tab-settlement-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.tab-settlement-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.tab-settlement-text {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.tab-settlement-amount {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--tab-accent-dim);
+}
+
+.tab-settlement-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tab-settlement-history li {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+/* ── Avatar ─────────────────────────────────── */
+
+.tab-avatar {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tab-accent);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tab-avatar[data-size='lg'] {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+/* ── Members list ───────────────────────────── */
+
+.tab-members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.tab-member-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+/* ── Shippie pattern moves: Fraunces · eyebrow · big numeric · code ── */
+
+:root {
+  --font-display: var(--font-heading, 'Fraunces', 'Iowan Old Style', Georgia, serif);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.tab-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+  color: var(--tab-accent);
+}
+.tab-numeric .unit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--text-secondary);
+  vertical-align: 0.35em;
+  margin-left: 0.2em;
+}
+
+.bill-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tab-accent);
+}
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+}
+.page-hero h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--tab-accent);
+}

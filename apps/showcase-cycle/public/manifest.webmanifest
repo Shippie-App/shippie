@@ -1,0 +1,11 @@
+{
+  "name": "Cycle",
+  "short_name": "Cycle",
+  "description": "A private, local-only logbook for your cycle and body — honest predictions, no account, no servers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#15120f",
+  "theme_color": "#15120f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

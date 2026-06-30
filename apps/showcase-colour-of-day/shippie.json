@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Colour of the Day",
+  "slug": "colour-of-day",
+  "description": "One tap on a colour wheel for today. Mood as art. Builds a ribbon of colours over time.",
+  "icon": "/icon.svg",
+  "theme_color": "#7FB269",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "mood.color_picked"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "archived",
+    "category": "health-fitness",
+    "tier": "legacy",
+    "successor": "chiwit"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-colour-of-day",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "colour-of-day",
+    "schema": "colour-of-day.v1"
+  }
+}

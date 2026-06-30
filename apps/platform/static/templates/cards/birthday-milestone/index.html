@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{NAME}} turns {{AGE}} — You're invited</title>
+    <meta
+      name="description"
+      content="Celebrate {{NAME}} turning {{AGE}} on {{DATE}}. Please RSVP and share a memory."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="{{NAME}} turns {{AGE}}" />
+    <meta property="og:description" content="A milestone celebration — {{DATE}}. Please RSVP." />
+    <meta property="og:type" content="website" />
+
+    <!--
+      Shippie Cards — birthday-milestone artefact (collects RSVP + memory).
+      ONE self-contained file: inline CSS + JS, dependency-free.
+      Setup fills the {{TOKENS}}: {{NAME}} {{AGE}} {{DATE}} {{TIME}} {{VENUE}}
+      {{COLLECTION_ID}}.
+      Payload (blob = JSON.stringify): { name, attending: 'accept'|'decline', memory }.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #221c12;
+        --ink-soft: #6a604f;
+        --gold: #b8902f;
+        --gold-deep: #8a6a1e;
+        --plum: #5a3d52;
+        --hair: #ece5d7;
+        --shadow: 0 18px 50px -30px rgba(34, 28, 18, 0.45);
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body: 'EB Garamond', Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .sheet {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: clamp(2.2rem, 6vw, 4.5rem) clamp(1.4rem, 6vw, 3rem) 3rem;
+      }
+
+      .offline-badge {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        font-family: var(--body);
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(4px);
+        border: 1px solid var(--hair);
+        border-radius: 999px;
+        padding: 0.34rem 0.7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        opacity: 0;
+        transition: opacity 0.5s ease 0.6s;
+      }
+      .offline-badge.show {
+        opacity: 1;
+      }
+      .offline-badge .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .eyebrow {
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--gold-deep);
+        margin: 0 0 1.4rem;
+      }
+
+      /* ---- big age numeral motif ---- */
+      .numeral {
+        display: block;
+        text-align: center;
+        font-family: var(--display);
+        font-weight: 600;
+        line-height: 0.86;
+        letter-spacing: -0.02em;
+        font-size: clamp(6rem, 30vw, 12rem);
+        margin: 0 0 0.4rem;
+        background: linear-gradient(160deg, var(--gold) 0%, var(--gold-deep) 60%, var(--plum) 120%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: var(--gold-deep);
+        -webkit-text-fill-color: transparent;
+        position: relative;
+        animation: rise 1s ease both;
+      }
+      .numeral::after {
+        content: '';
+        display: block;
+        width: 64px;
+        height: 1px;
+        background: var(--hair);
+        margin: 0.5rem auto 0;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .names {
+        text-align: center;
+        font-family: var(--display);
+        font-weight: 500;
+        line-height: 1.04;
+        margin: 0;
+        font-size: clamp(2.6rem, 10vw, 4.2rem);
+      }
+      .turns {
+        display: block;
+        text-align: center;
+        font-family: var(--display);
+        font-style: italic;
+        font-weight: 400;
+        color: var(--plum);
+        font-size: clamp(1.2rem, 5vw, 1.7rem);
+        margin: 0.5rem 0 0;
+      }
+
+      .meta {
+        text-align: center;
+        margin: 1.8rem 0 0;
+        color: var(--ink-soft);
+      }
+      .meta .date {
+        font-family: var(--display);
+        font-size: 1.5rem;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+      .meta .venue {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+      }
+
+      .rule {
+        width: 60px;
+        height: 1px;
+        background: var(--hair);
+        border: 0;
+        margin: 2.4rem auto;
+      }
+
+      .invitation {
+        text-align: center;
+        font-size: 1.06rem;
+        color: var(--ink-soft);
+        max-width: 30rem;
+        margin: 0 auto 2.6rem;
+      }
+
+      /* ---- RSVP card ---- */
+      .rsvp {
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        padding: clamp(1.4rem, 5vw, 2.2rem);
+        box-shadow: var(--shadow);
+      }
+      .rsvp h2 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 1.7rem;
+        margin: 0 0 0.3rem;
+        text-align: center;
+      }
+      .rsvp .sub {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin: 0 0 1.6rem;
+      }
+
+      .field {
+        margin-bottom: 1.1rem;
+      }
+      .field label {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.45rem;
+      }
+      .field .help {
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        margin: -0.2rem 0 0.45rem;
+      }
+      input[type='text'],
+      textarea {
+        width: 100%;
+        font-family: var(--body);
+        font-size: 1.02rem;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.7rem 0.8rem;
+        transition: border-color 0.2s ease;
+      }
+      input[type='text']:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 4.4rem;
+      }
+
+      .choice {
+        display: flex;
+        gap: 0.7rem;
+      }
+      .choice label {
+        flex: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: 1rem;
+        text-align: center;
+        border: 1px solid var(--hair);
+        border-radius: 3px;
+        padding: 0.7rem;
+        cursor: pointer;
+        color: var(--ink-soft);
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+        margin: 0;
+        font-family: var(--display);
+      }
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .choice label:has(input:checked) {
+        border-color: var(--gold-deep);
+        color: var(--ink);
+        background: #faf4e6;
+      }
+
+      .submit {
+        width: 100%;
+        margin-top: 0.6rem;
+        font-family: var(--display);
+        font-size: 1.15rem;
+        letter-spacing: 0.02em;
+        color: #fff;
+        background: var(--gold-deep);
+        border: 0;
+        border-radius: 3px;
+        padding: 0.85rem;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .submit:hover {
+        background: #6f5417;
+      }
+      .submit:disabled {
+        opacity: 0.55;
+        cursor: progress;
+      }
+
+      .status {
+        margin-top: 1.1rem;
+        font-size: 0.95rem;
+        text-align: center;
+        min-height: 1.2rem;
+      }
+      .status.err {
+        color: #9a3b2f;
+      }
+
+      /* ---- confirmation ---- */
+      .confirm {
+        text-align: center;
+        padding: 1rem 0;
+      }
+      .confirm h2 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 2rem;
+        margin: 0.4rem 0 0.6rem;
+      }
+      .confirm p {
+        color: var(--ink-soft);
+        margin: 0.4rem 0;
+      }
+      .confirm .receipt {
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+        margin-top: 1.4rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ---- footer attribution ---- */
+      .attribution {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--hair);
+        border: 1px solid var(--hair);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 3.4rem;
+      }
+      .attribution div {
+        background: var(--paper);
+        padding: 0.9rem 1rem;
+        text-align: center;
+      }
+      .attribution .who {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+      .attribution .role {
+        display: block;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.15rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .numeral {
+          animation: none;
+        }
+        .offline-badge {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <span class="offline-badge" id="offlineBadge"><span class="dot"></span>Works offline</span>
+
+    <main class="sheet">
+      <p class="eyebrow">You're invited to celebrate</p>
+
+      <span class="numeral" id="numeral">{{AGE}}</span>
+
+      <h1 class="names">{{NAME}}</h1>
+      <span class="turns" id="turns">turns {{AGE}}</span>
+
+      <div class="meta">
+        <div class="date">{{DATE}}</div>
+        <div class="venue">{{TIME}} · {{VENUE}}</div>
+      </div>
+
+      <hr class="rule" />
+
+      <p class="invitation">
+        A milestone worth marking together. Let us know if you can join the celebration — and leave a
+        favourite memory below.
+      </p>
+
+      <!-- RSVP + memory form -->
+      <section class="rsvp" id="rsvpCard">
+        <h2>RSVP</h2>
+        <p class="sub">Please respond by replying below.</p>
+
+        <form id="rsvpForm" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label>Will you be there?</label>
+            <div class="choice">
+              <label
+                ><input type="radio" name="attending" value="accept" required /> Wouldn't miss
+                it</label
+              >
+              <label
+                ><input type="radio" name="attending" value="decline" /> Can't make it</label
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="memory">A favourite memory</label>
+            <p class="help" id="memoryHelp">Share a favourite memory of {{NAME}} — optional, but encouraged.</p>
+            <textarea
+              id="memory"
+              name="memory"
+              rows="3"
+              placeholder="The time we…"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit" id="submitBtn">Send my reply</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- confirmation (revealed on success) -->
+      <section class="rsvp confirm hidden" id="confirmCard">
+        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="margin: 0 auto">
+          <path
+            d="M5 13l4 4L19 7"
+            fill="none"
+            stroke="#8a6a1e"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <h2 id="confirmHeading">Thank you.</h2>
+        <p id="confirmBody"></p>
+        <p class="receipt" id="receipt"></p>
+      </section>
+
+      <footer class="attribution">
+        <div>
+          <span class="who">Acme</span>
+          <span class="role">made this</span>
+        </div>
+        <div>
+          <span class="who">Shippie</span>
+          <span class="role">hosted here</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      'use strict';
+
+      // Setup fills these. Defaults keep the page sane if a token is missed.
+      var COLLECTION_ID = '{{COLLECTION_ID}}';
+      var ENDPOINT = ''; // same-origin
+      var NAME = '{{NAME}}';
+
+      // Guard the big {{AGE}} numeral motif: if setup left the token unfilled,
+      // hide the numeral + fall back gracefully rather than print "{{AGE}}".
+      (function guardTokens() {
+        var ageFilled = '{{AGE}}'.indexOf('{{') === -1;
+        var numeralEl = document.getElementById('numeral');
+        var turnsEl = document.getElementById('turns');
+        if (!ageFilled) {
+          if (numeralEl) numeralEl.style.display = 'none';
+          if (turnsEl) turnsEl.textContent = 'is celebrating';
+        }
+        // If the name wasn't filled, soften the memory prompt copy.
+        var nameFilled = NAME.indexOf('{{') === -1;
+        if (!nameFilled) {
+          NAME = '';
+          var help = document.getElementById('memoryHelp');
+          if (help) help.textContent = 'Share a favourite memory — optional, but encouraged.';
+        }
+      })();
+
+      // --- minimal, dependency-free copy of the submit + retry logic ---
+      // (mirror of src/lib/cards/rsvp.ts submitRsvp — kept in sync by hand)
+      function sleep(ms) {
+        return new Promise(function (r) {
+          setTimeout(r, ms);
+        });
+      }
+
+      function isRetryableStatus(status) {
+        return status >= 500 || status === 429;
+      }
+
+      async function submitRsvp(id, rsvp) {
+        var retries = 3;
+        var backoffMs = 600;
+        var url = ENDPOINT.replace(/\/$/, '') + '/api/collections/' + encodeURIComponent(id);
+        var body = JSON.stringify({ blob: JSON.stringify(rsvp) });
+        var lastErr = '';
+
+        for (var attempt = 0; attempt <= retries; attempt++) {
+          if (attempt > 0) await sleep(backoffMs * Math.pow(2, attempt - 1));
+          var res;
+          try {
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: body,
+            });
+          } catch (e) {
+            lastErr = (e && e.message) || 'network';
+            continue;
+          }
+          if (res.ok) {
+            var receiptId = '';
+            try {
+              var data = await res.json();
+              receiptId = (data && data.receiptId) || '';
+            } catch (e) {}
+            return { ok: true, receiptId: receiptId };
+          }
+          if (res.status === 410)
+            return {
+              ok: false,
+              kind: 'closed',
+              message: 'RSVPs are now closed for this celebration.',
+            };
+          if (!isRetryableStatus(res.status))
+            return {
+              ok: false,
+              kind: 'rejected',
+              message: 'We could not record this RSVP.',
+            };
+          lastErr = 'server ' + res.status;
+        }
+        return {
+          ok: false,
+          kind: 'network',
+          message: lastErr || 'We could not reach the celebration.',
+        };
+      }
+
+      function firstName(full) {
+        var n = (full || '').trim().split(/\s+/)[0];
+        return n || 'friend';
+      }
+
+      var form = document.getElementById('rsvpForm');
+      var statusEl = document.getElementById('status');
+      var submitBtn = document.getElementById('submitBtn');
+      var rsvpCard = document.getElementById('rsvpCard');
+      var confirmCard = document.getElementById('confirmCard');
+
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        statusEl.className = 'status';
+        statusEl.textContent = '';
+
+        var fd = new FormData(form);
+        var rsvp = {
+          name: (fd.get('name') || '').toString().trim(),
+          attending: (fd.get('attending') || '').toString(),
+          memory: (fd.get('memory') || '').toString().trim(),
+        };
+
+        if (!rsvp.name) {
+          statusEl.className = 'status err';
+          statusEl.textContent = 'Please add your name.';
+          return;
+        }
+        if (rsvp.attending !== 'accept' && rsvp.attending !== 'decline') {
+          statusEl.className = 'status err';
+          statusEl.textContent = 'Please let us know if you can make it.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        statusEl.textContent = '';
+
+        var result = await submitRsvp(COLLECTION_ID, rsvp);
+
+        if (result.ok) {
+          var fn = firstName(rsvp.name);
+          var heading = document.getElementById('confirmHeading');
+          var bodyEl = document.getElementById('confirmBody');
+          var receiptEl = document.getElementById('receipt');
+
+          if (rsvp.attending === 'accept') {
+            heading.textContent = 'See you there.';
+            bodyEl.textContent = "It'll be a good one, " + fn + '.';
+          } else {
+            heading.textContent = 'Thank you for letting us know.';
+            bodyEl.textContent = "You'll be missed, " + fn + '.';
+          }
+          if (rsvp.memory) {
+            bodyEl.textContent += ' Thank you for the memory — it means a lot.';
+          }
+          if (result.receiptId) {
+            receiptEl.textContent = 'Confirmation · ' + result.receiptId;
+          }
+          rsvpCard.classList.add('hidden');
+          confirmCard.classList.remove('hidden');
+          confirmCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send my reply';
+          statusEl.className = 'status err';
+          if (result.kind === 'closed') {
+            statusEl.textContent = result.message;
+          } else if (result.kind === 'rejected') {
+            statusEl.textContent =
+              'Something went wrong recording your reply. Please contact the host directly.';
+          } else {
+            statusEl.textContent =
+              "We couldn't reach the celebration just now. Please check your connection and try again.";
+          }
+        }
+      });
+
+      // "Works offline" badge — reassure after first paint; sharpen if we go offline.
+      var badge = document.getElementById('offlineBadge');
+      window.addEventListener('load', function () {
+        badge.classList.add('show');
+      });
+      window.addEventListener('offline', function () {
+        badge.classList.add('show');
+        badge.lastChild.textContent = 'Offline — your reply will still send';
+      });
+    </script>
+  </body>
+</html>

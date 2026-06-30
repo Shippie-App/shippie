@@ -1,0 +1,91 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Shippie Match Room",
+  "short_name": "Match Room",
+  "slug": "match-room",
+  "description": "Private match rooms for score predictions, quick votes, reactions, and matchday banter. No ads, no account.",
+  "icon": "/icon.svg",
+  "start_url": "/run/match-room/",
+  "scope": "/run/match-room/",
+  "theme_color": "#0E5C3A",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "groups": {
+    "enabled": true
+  },
+  "spaces": {
+    "enabled": true,
+    "roles": [
+      {
+        "id": "host",
+        "permissions": [
+          "read",
+          "write",
+          "invite",
+          "moderate",
+          "archive"
+        ]
+      },
+      {
+        "id": "play",
+        "permissions": [
+          "read",
+          "write"
+        ]
+      },
+      {
+        "id": "display",
+        "permissions": [
+          "read"
+        ]
+      }
+    ],
+    "syncMode": "gossip",
+    "archivable": true
+  },
+  "data": {
+    "mode": "shippie-documents",
+    "documents": [
+      "room-archive"
+    ],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited",
+    "localStorage": {
+      "keys": [
+        "match-room-theme"
+      ],
+      "prefixes": [
+        "shippie.matchRoom."
+      ]
+    }
+  },
+  "data_passport": {
+    "family": "match-room",
+    "schema": "match-room.v1"
+  },
+  "intents": {
+    "provides": [
+      "matchday-prediction-stats",
+      "matchday-room-feed",
+      "live-match-status"
+    ],
+    "consumes": [
+      "user-display-name"
+    ]
+  },
+  "data_schemas": {},
+  "curation": {
+    "surface": "featured",
+    "category": "social",
+    "tier": "public-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-match-room",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true
+}

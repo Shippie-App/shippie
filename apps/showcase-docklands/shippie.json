@@ -1,0 +1,43 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Docklands",
+  "slug": "docklands",
+  "description": "Build a dock maze, defend the Beacon, and see how many Tide rounds you survive.",
+  "icon": "/icon.svg",
+  "theme_color": "#0B2228",
+  "background_color": "#06181C",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lifecycle": "manual",
+  "owner": "hello@shippie.app",
+  "offline": true,
+  "entry": "index.html",
+  "permissions": {
+    "auth": false,
+    "storage": "rw",
+    "files": false,
+    "analytics": false,
+    "external_network": false
+  },
+  "intents": {
+    "provides": [
+      "game.completed",
+      "wave.cleared"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "strategy"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-docklands",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "docklands",
+    "schema": "docklands.v1"
+  }
+}

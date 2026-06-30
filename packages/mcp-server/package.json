@@ -1,0 +1,57 @@
+{
+  "name": "@shippieapp/mcp",
+  "version": "0.1.1",
+  "description": "Model Context Protocol server for deploying apps to Shippie from AI tools like Claude Code and Cursor.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "shippie-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "shippie",
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "cursor",
+    "deploy",
+    "pwa"
+  ],
+  "homepage": "https://shippie.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shippie-app/shippie.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/shippie-app/shippie/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "@shippie/analyse": "workspace:*",
+    "@shippie/core": "workspace:*",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

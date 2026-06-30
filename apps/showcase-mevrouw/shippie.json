@@ -1,0 +1,32 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Mevrouw",
+  "slug": "mevrouw",
+  "description": "A private space for two phones — anniversary, trips, journal, surprises, games, after-hours. Local-first; no server holds anything between you.",
+  "icon": "/icon.svg",
+  "theme_color": "#1F2A24",
+  "background_color": "#1F2A24",
+  "visibility": "private",
+  "display": "standalone",
+  "orientation": "portrait",
+  "ai": [],
+  "intents": {
+    "provides": [],
+    "consumes": []
+  },
+  "permissions": [
+    "microphone"
+  ],
+  "curation": {
+    "surface": "labs",
+    "category": "social",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-mevrouw",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "mevrouw",
+    "schema": "mevrouw.v1"
+  }
+}

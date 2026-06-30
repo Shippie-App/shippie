@@ -1,0 +1,89 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Journal",
+  "slug": "journal",
+  "description": "A private journal with on-device AI, local storage, and optional export.",
+  "icon": "/icon.png",
+  "theme_color": "#3F6EE0",
+  "background_color": "#0E0E11",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "ai": [
+    "sentiment",
+    "embed",
+    "classify"
+  ],
+  "intents": {
+    "consumes": [
+      "shopping-list",
+      "cooked-meal",
+      "workout-completed",
+      "body-metrics-logged"
+    ]
+  },
+  "spaces": {
+    "enabled": true,
+    "roles": [
+      {
+        "id": "owner",
+        "permissions": [
+          "read",
+          "write",
+          "invite",
+          "moderate"
+        ]
+      },
+      {
+        "id": "editor",
+        "permissions": [
+          "read",
+          "write"
+        ]
+      },
+      {
+        "id": "viewer",
+        "permissions": [
+          "read"
+        ]
+      }
+    ],
+    "syncMode": "sealed-cloud",
+    "archivable": true
+  },
+  "privacy": {
+    "local_only": true,
+    "encrypted_at_rest": true
+  },
+  "data_schemas": {
+    "entries": {
+      "id": "text primary key",
+      "title": "text",
+      "body": "text not null",
+      "sentiment": "real",
+      "sentiment_label": "text",
+      "topic": "text",
+      "embedding": "blob",
+      "created_at": "datetime",
+      "updated_at": "datetime"
+    }
+  },
+  "topics": [
+    "work",
+    "relationships",
+    "health",
+    "hobbies"
+  ],
+  "curation": {
+    "surface": "featured",
+    "category": "tools",
+    "tier": "public-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-journal",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "journal",
+    "schema": "journal.v1"
+  }
+}

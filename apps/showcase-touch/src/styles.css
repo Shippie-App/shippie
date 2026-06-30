@@ -1,0 +1,533 @@
+@import "@shippie/design-tokens/tokens.css";
+
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: #F5EFE4;
+  color: #2A2522;
+  font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+button, input, textarea, select { font: inherit; }
+
+.app {
+  min-height: 100%;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top, 0)) 20px calc(80px + env(safe-area-inset-bottom, 0));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header h1 {
+  font-family: var(--font-heading, 'Fraunces', serif);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #2A2522;
+}
+.subtitle {
+  margin: 4px 0 0;
+  color: #7E7570;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.muted { color: #7E7570; }
+.small { font-size: 12px; }
+.eyebrow {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7E7570;
+  margin: 0;
+}
+
+/* Tabs — horizontal scroll on overflow. Fade mask signals scrollability
+   and softens the rightmost tab that previously hung 5px past the
+   iPhone-SE viewport (audit-runtime-overflow). */
+.tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #DDD2C2;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+  mask-image: linear-gradient(to right, #000 92%, transparent);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #7E7570;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  /* Tighter horizontal padding on phones so the 5-tab row fits the
+     iPhone-SE viewport without overflow. Reverts at 401px+. */
+  padding: 10px 10px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: -1px;
+  /* mobile-audit-allow: nowrap-intentional — short pill/badge/numeric */
+}
+@media (min-width: 401px) {
+  .tab { padding: 10px 12px; }
+}
+.tab.active {
+  color: #2A2522;
+  border-bottom-color: #A86060;
+}
+.tab:hover:not(.active) { color: #2A2522; }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.page-header h2 {
+  font-family: var(--font-heading, serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Buttons */
+.primary, .ghost, .danger {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: 0;
+  cursor: pointer;
+  border: 1px solid #DDD2C2;
+  background: #FFFFFF;
+  color: #2A2522;
+}
+.primary {
+  background: #A86060;
+  border-color: #A86060;
+  color: #FFFFFF;
+}
+.primary:hover { background: #964E4E; }
+.ghost { background: transparent; }
+.ghost:hover { background: #EFE7D7; }
+.danger { color: #B0413E; border-color: #DDD2C2; }
+.danger:hover { background: #F4D8D7; }
+
+input[type=text], input[type=email], input[type=tel], input[type=date], textarea, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #DDD2C2;
+  background: #FFFFFF;
+  border-radius: 0;
+  color: #2A2522;
+}
+textarea { resize: vertical; min-height: 80px; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7E7570;
+}
+
+/* Privacy banner */
+.privacy-banner {
+  background: #FFFFFF;
+  border: 1px solid #DDD2C2;
+  border-left: 3px solid #A86060;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #2A2522;
+}
+.privacy-banner strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-heading, serif);
+  font-size: 14px;
+}
+
+/* Person card / list */
+.person-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.person-card {
+  background: #FFFFFF;
+  border: 1px solid #DDD2C2;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+}
+.person-card:hover { background: #FBF6EC; }
+.person-card .name {
+  font-family: var(--font-heading, serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: #2A2522;
+}
+.person-card .role {
+  font-size: 13px;
+  color: #5C544F;
+}
+.person-card .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7E7570;
+}
+
+/* Next-touch pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid;
+}
+.pill.overdue {
+  background: #F8D9D8;
+  border-color: #D88882;
+  color: #7C2A26;
+}
+.pill.due-soon {
+  background: #FBE9C5;
+  border-color: #D4A95E;
+  color: #6F4F1A;
+}
+.pill.fresh {
+  background: #E5F1E5;
+  border-color: #8FAE8F;
+  color: #355135;
+}
+.pill.tag {
+  background: #EFE7D7;
+  border-color: #DDD2C2;
+  color: #5C544F;
+}
+
+/* Touch row */
+.touch-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ECE3D2;
+}
+.touch-row:last-child { border-bottom: 0; }
+.touch-row .icon {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: #EFE7D7;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.touch-row .body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.touch-row .when {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7E7570;
+}
+.touch-row .summary { font-size: 14px; color: #2A2522; }
+.sentiment-pos { color: #355135; }
+.sentiment-neg { color: #7C2A26; }
+.sentiment-neu { color: #7E7570; }
+
+/* Task row */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ECE3D2;
+}
+.task-row .body { flex: 1; }
+.task-row .due {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7E7570;
+}
+.task-row.done .body { text-decoration: line-through; color: #9A938E; }
+.task-row.overdue { border-left: 3px solid #D88882; padding-left: 8px; }
+
+/* Cross-app prompt card — broadcast intent suggestion */
+.card.cross-app-prompt { border-left: 3px solid #A86060; }
+
+/* Bottom sheet — desktop. On phone, expands to full height so the
+   keyboard doesn't crop the textarea (audit Phase 4 fix). */
+.sheet-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(42, 37, 34, 0.45);
+  display: flex; align-items: flex-end;
+  z-index: 100;
+}
+.sheet {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 20px calc(28px + env(safe-area-inset-bottom, 0));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 4px solid #A86060;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@media (max-width: 480px) {
+  .sheet-backdrop {
+    align-items: stretch;
+    background: rgba(42, 37, 34, 0.65);
+  }
+  .sheet {
+    max-height: 100%;
+    height: 100%;
+    max-width: none;
+    padding-top: calc(20px + env(safe-area-inset-top, 0));
+    border-top: none;
+    border-left: 4px solid #A86060;
+  }
+}
+.sheet h3 {
+  font-family: var(--font-heading, serif);
+  font-size: 18px;
+  margin: 0;
+}
+.sheet .row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kind-chip {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  background: #EFE7D7;
+  border: 1px solid #DDD2C2;
+  font-size: 13px;
+  cursor: pointer;
+}
+.kind-chip.active {
+  background: #A86060;
+  color: #FFFFFF;
+  border-color: #A86060;
+}
+.sentiment-row { display: flex; gap: 6px; }
+.sentiment-chip {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #DDD2C2;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 14px;
+}
+.sentiment-chip.active.pos { background: #E5F1E5; border-color: #8FAE8F; }
+.sentiment-chip.active.neu { background: #EFE7D7; border-color: #DDD2C2; }
+.sentiment-chip.active.neg { background: #F8D9D8; border-color: #D88882; }
+.sentiment-chip.active.pos:hover { background: #D6E8D6; }
+.sentiment-chip.active.neu:hover { background: #E5DAC4; }
+.sentiment-chip.active.neg:hover { background: #F2C7C6; }
+
+/* Card */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #DDD2C2;
+  padding: 14px;
+}
+.card h3 {
+  font-family: var(--font-heading, serif);
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tag-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tag-pick {
+  padding: 4px 8px;
+  border: 1px solid #DDD2C2;
+  background: #FFFFFF;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tag-pick.active {
+  background: #A86060;
+  color: #FFFFFF;
+  border-color: #A86060;
+}
+
+.review-section {
+  margin-top: 8px;
+}
+.review-section h4 {
+  font-family: var(--font-heading, serif);
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.empty {
+  color: #7E7570;
+  text-align: center;
+  padding: 32px 12px;
+  font-size: 14px;
+}
+
+.fab {
+  position: fixed;
+  right: max(24px, calc((100vw - 520px) / 2 + 24px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0));
+  width: 56px; height: 56px;
+  border-radius: 0;
+  background: #A86060;
+  color: #FFFFFF;
+  border: 0;
+  font-size: 28px;
+  font-weight: 300;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(168, 96, 96, 0.4);
+  z-index: 50;
+}
+.fab:hover { background: #964E4E; }
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7E7570;
+}
+
+a { color: #A86060; }
+
+/* ── Shippie pattern moves: Fraunces · eyebrow · big numeric · code ── */
+
+:root {
+  --font-display: var(--font-heading, 'Fraunces', 'Iowan Old Style', Georgia, serif);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7E7570;
+}
+
+.touch-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+  color: #A86060;
+}
+.touch-numeric .unit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: #7E7570;
+  vertical-align: 0.35em;
+  margin-left: 0.2em;
+}
+
+.session-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #A86060;
+}
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+}
+.page-hero h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: #A86060;
+}
+
+/* ── Mobile-safe date/time inputs ─────────────────────────────────────
+   iOS Safari renders date/time inputs as native controls that can ignore
+   width and spill past their container on a narrow phone. Constrain the
+   box everywhere; reset native appearance only at phone widths so desktop
+   keeps its calendar/picker affordance. */
+input[type='date'],
+input[type='datetime-local'],
+input[type='time'],
+input[type='month'],
+input[type='week'] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 560px) {
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'],
+  input[type='month'],
+  input[type='week'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}

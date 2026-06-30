@@ -1,0 +1,90 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Cycle",
+  "slug": "cycle",
+  "description": "A private, local-only logbook for your cycle and body — honest predictions, no account, no servers.",
+  "icon": "/icon.svg",
+  "theme_color": "#15120f",
+  "background_color": "#15120f",
+  "visibility": "private",
+  "display": "standalone",
+  "orientation": "portrait",
+  "ai": [],
+  "permissions": [],
+  "intents": {
+    "provides": [
+      "cycle-logged",
+      "period-started",
+      "cycle-window-predicted",
+      "symptom-pattern-detected"
+    ],
+    "consumes": [
+      "mood-logged",
+      "sleep-logged",
+      "hydration-logged",
+      "caffeine-logged",
+      "body-metrics-logged",
+      "workout-completed"
+    ]
+  },
+  "data": {
+    "mode": "shippie-documents",
+    "documents": [
+      "cycle-logbook"
+    ],
+    "attachments": false,
+    "recovery": "inherited",
+    "migrations": "snapshot-v0",
+    "snapshots": "inherited",
+    "media": "none",
+    "realtime": "inherited"
+  },
+  "data_schemas": {
+    "cycles": {
+      "id": "text primary key",
+      "started_on": "text not null",
+      "ended_on": "text",
+      "length_days": "integer",
+      "notes": "text",
+      "created_at": "datetime"
+    },
+    "days": {
+      "id": "text primary key",
+      "cycle_id": "text not null",
+      "date": "text not null",
+      "flow": "integer",
+      "pain": "integer",
+      "mood": "integer",
+      "energy": "integer",
+      "discharge": "text",
+      "meds_json": "text",
+      "sex_json": "text",
+      "symptoms_json": "text",
+      "note": "text",
+      "created_at": "datetime"
+    },
+    "prefs": {
+      "id": "text primary key",
+      "mode": "text",
+      "gender_neutral": "integer",
+      "lock_pin": "text",
+      "decoy_pin": "text",
+      "share_with_partner": "integer",
+      "partner_pair_code": "text",
+      "partner_seen_fields_json": "text",
+      "clinician_share_json": "text"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "health-fitness",
+    "tier": "private-flagship"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-cycle",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "cycle",
+    "schema": "cycle.v2"
+  }
+}

@@ -1,0 +1,26 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--frame-bg, #d9d4cc); font-family: 'DM Sans', sans-serif; }
+::-webkit-scrollbar { display: none; }
+
+.wf-frame {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--frame-bg, #d9d4cc);
+  font-family: 'DM Sans', sans-serif;
+}
+.wf-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  /* Padding so content is never hidden behind the sticky bottom nav. */
+  padding-bottom: calc(80px + max(0px, env(safe-area-inset-bottom)));
+}
+
+/* Horizontal carousels momentum scroll */
+[data-wf-carousel] {
+  -webkit-overflow-scrolling: touch;
+}

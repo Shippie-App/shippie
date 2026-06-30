@@ -1,0 +1,71 @@
+/* Story Studio — kid-warm marigold tone. The kit ships the base
+   tokens (cream paper / sage ink / Inter body). This file adds the
+   four Shippie shared moves: Fraunces display serif, mono eyebrow
+   handshake, big numeric primitive (page count / words), italic-mono
+   code primitive (story slug / draft version). */
+/* Review note: paint kit-v2 skin block (~56 rules from showcase-chiwit/src/styles.css)
+   when kit components (OnboardingFlow/IntentToastHost/QrShareSheet/BackupCard/
+   EmptyState) get adopted in JSX. Currently only the mountShowcase() boot helper
+   and base kit styles.css are imported via main.tsx, so no .shippie-* selectors
+   render. */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --ss-accent: #E8C547;       /* marigold — kid-warm */
+  --ss-accent-deep: #B8941F;
+  --ss-muted: var(--text-light, #8A7A66);
+}
+
+/* Sharpen kid-home greeting + section titles with Fraunces */
+.ss-kid-greet,
+.ss-section-title,
+.ss-kid-story strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+}
+
+/* Mono eyebrow — platform handshake */
+.eyebrow,
+.ss-eyebrow {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ss-muted);
+}
+
+/* Big numeric — story page count, words dictated */
+.page-numeric,
+.word-count {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  color: var(--ss-accent-deep);
+}
+.page-numeric .unit,
+.word-count .unit {
+  font-size: 0.4em;
+  font-weight: 600;
+  color: var(--ss-muted);
+  vertical-align: 0.4em;
+  margin-left: 0.25em;
+  letter-spacing: 0.04em;
+}
+
+/* Italic-mono "code" — story slug / draft mark / pairing code */
+.story-code,
+.ss-pairing-code {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', ui-monospace, monospace);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ss-accent-deep);
+  text-transform: uppercase;
+}

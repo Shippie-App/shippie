@@ -1,0 +1,49 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Restaurant Memory",
+  "slug": "restaurant-memory",
+  "description": "Photos + notes per restaurant, on-device only. Subscribes to cooked-meal for the home-vs-out ratio.",
+  "icon": "/icon.svg",
+  "theme_color": "#A86060",
+  "background_color": "#FAF7EF",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "permissions": [
+    "camera",
+    "geolocation"
+  ],
+  "intents": {
+    "provides": [
+      "dined-out",
+      "place.snapped"
+    ],
+    "consumes": [
+      "cooked-meal"
+    ]
+  },
+  "data_schemas": {
+    "visits": {
+      "id": "text primary key",
+      "name": "text not null",
+      "notes": "text",
+      "rating": "integer",
+      "lat": "real",
+      "lon": "real",
+      "photo_local_id": "text",
+      "visited_at": "datetime"
+    }
+  },
+  "curation": {
+    "surface": "labs",
+    "category": "food-drink",
+    "tier": "labs"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-restaurant-memory",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "restaurant-memory",
+    "schema": "restaurant-memory.v1"
+  }
+}

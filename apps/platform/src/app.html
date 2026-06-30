@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/__shippie-pwa/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-167.png" sizes="167x167" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-152.png" sizes="152x152" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#14120F" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Shippie" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Above-the-fold brand fonts: preload body + heading. JetBrains Mono is eyebrow-only and loads lazily. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/__shippie/fonts/inter-var.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/__shippie/fonts/fraunces-var.woff2" />
+    <style>
+      /* First-paint visual state — keeps the PWA dark instead of white
+         during the iOS Safari WebView cold-boot window (~500ms–3s on a
+         paused PWA). Removed once SvelteKit's root +layout.svelte mounts
+         and sets body[data-app-ready=true]. */
+      html, body { margin: 0; background: #14120F; color: #EDE4D3; }
+      #boot-loader {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: grid; place-items: center;
+        background: #14120F;
+        opacity: 1; transition: opacity 200ms ease-out;
+        pointer-events: none;
+      }
+      #boot-loader svg {
+        width: 96px; height: 96px;
+        animation: shippie-boot-fade 1.5s ease-out;
+      }
+      @keyframes shippie-boot-fade {
+        0% { opacity: 0; transform: scale(0.96); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      body[data-app-ready="true"] #boot-loader { opacity: 0; pointer-events: none; }
+      body[data-shell-refreshing="true"] #boot-loader { opacity: 1; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader { transition: none; }
+        #boot-loader svg { animation: none; }
+      }
+    </style>
+    %sveltekit.head%
+    <script>
+      // Self-healing PWA shell. If an installed PWA resumes with a stale
+      // SvelteKit document, modulepreload/dynamic imports can fail before
+      // the app has a chance to render anything useful. Clear only Shippie
+      // shell caches and reload once; the fresh service worker will rebuild
+      // the cache with the current deploy.
+      (function () {
+        var RECOVERY_KEY = 'shippie:shell-recovered-once';
+        var RECOVERY_PARAM = 'shippie_recover';
+        function isAssetUrl(value) {
+          return typeof value === 'string' &&
+            (value.indexOf('/_app/immutable/') !== -1 || value.indexOf('/__shippie-run/') !== -1);
+        }
+        function looksLikeShellAssetFailure(reason) {
+          var message = '';
+          if (typeof reason === 'string') message = reason;
+          else if (reason && typeof reason.message === 'string') message = reason.message;
+          return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Load failed|Loading chunk|module script/i.test(message);
+        }
+        function clearShippieCaches() {
+          if (!('caches' in window)) return Promise.resolve();
+          return caches.keys().then(function (names) {
+            return Promise.all(names
+              .filter(function (name) {
+                return name.indexOf('shippie-marketplace-') === 0;
+              })
+              .map(function (name) { return caches.delete(name); }));
+          }).catch(function () {});
+        }
+        function recover() {
+          try {
+            var url = new URL(location.href);
+            if (url.searchParams.has(RECOVERY_PARAM)) return;
+            if (sessionStorage.getItem(RECOVERY_KEY) === '1') return;
+            sessionStorage.setItem(RECOVERY_KEY, '1');
+            url.searchParams.set(RECOVERY_PARAM, String(Date.now()));
+            clearShippieCaches().then(function () {
+              location.replace(url.toString());
+            });
+          } catch (_) {
+            location.reload();
+          }
+        }
+        window.__shippieRecoverShell = recover;
+        window.__shippieRepairShell = function () {
+          try { sessionStorage.removeItem(RECOVERY_KEY); } catch (_) {}
+          clearShippieCaches().then(function () {
+            location.replace('/');
+          });
+        };
+        window.addEventListener('error', function (event) {
+          var target = event && event.target;
+          if (target && (isAssetUrl(target.src) || isAssetUrl(target.href))) {
+            recover();
+            return;
+          }
+          if (looksLikeShellAssetFailure(event.error || event.message)) recover();
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) {
+          if (looksLikeShellAssetFailure(event.reason)) recover();
+        });
+      })();
+
+      // Phase 9.1 — register the marketplace service worker on the
+      // root platform host only. Maker subdomains have their own SW
+      // served by the wrapper at /__shippie/sw.js.
+      //
+      // Update flow:
+      //  1. On registration, listen for `updatefound`.
+      //  2. When a new worker reaches `installed` and this page already
+      //     has a controller, ask it to activate immediately.
+      //  3. `controllerchange` reloads the page once so the current
+      //     document and immutable chunks come from the same deploy.
+      //  4. Calling `registration.update()` on `visibilitychange` makes
+      //     the PWA pick up new builds when the user returns to the tab.
+      if ('serviceWorker' in navigator) {
+        var h = location.hostname;
+        var isPlatform = h === 'shippie.app' || h === 'www.shippie.app' ||
+                         h === 'next.shippie.app' || h === 'localhost' ||
+                         h === '127.0.0.1' || h === '::1' || h === '[::1]';
+        if (isPlatform) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/__shippie-pwa/sw.js', { scope: '/' })
+              .then(function (reg) {
+                window.__shippieSwReg = reg;
+                var lastUpdateCheck = 0;
+                var updateCheckTimer = 0;
+                var UPDATE_CHECK_MIN_MS = 30000;
+                var UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+                function activateUpdatedWorker(worker) {
+                  if (!worker || !navigator.serviceWorker.controller) return;
+                  try {
+                    worker.postMessage('SKIP_WAITING');
+                  } catch (_) {}
+                }
+                function activateWaitingWorker(nextReg) {
+                  if (nextReg && nextReg.waiting && navigator.serviceWorker.controller) {
+                    activateUpdatedWorker(nextReg.waiting);
+                  }
+                }
+                function watchInstalling(worker) {
+                  if (!worker) return;
+                  worker.addEventListener('statechange', function () {
+                    if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                      activateUpdatedWorker(worker);
+                    }
+                  });
+                }
+                function requestUpdateCheck(reason, force) {
+                  if (!window.__shippieSwReg || typeof window.__shippieSwReg.update !== 'function') return;
+                  if (navigator.onLine === false && reason !== 'startup') return;
+                  var now = Date.now();
+                  if (!force && now - lastUpdateCheck < UPDATE_CHECK_MIN_MS) return;
+                  lastUpdateCheck = now;
+                  window.__shippieSwReg.update()
+                    .then(function (nextReg) {
+                      window.__shippieSwReg = nextReg || window.__shippieSwReg;
+                      activateWaitingWorker(window.__shippieSwReg);
+                    })
+                    .catch(function () {});
+                }
+                function scheduleUpdateCheck(reason, force, delay) {
+                  clearTimeout(updateCheckTimer);
+                  updateCheckTimer = setTimeout(function () {
+                    requestUpdateCheck(reason, force);
+                  }, delay || 0);
+                }
+                activateWaitingWorker(reg);
+                if (reg.installing) watchInstalling(reg.installing);
+                reg.addEventListener('updatefound', function () {
+                  watchInstalling(reg.installing);
+                });
+                scheduleUpdateCheck('startup', true, 1200);
+                window.addEventListener('focus', function () {
+                  scheduleUpdateCheck('focus', false, 250);
+                });
+                window.addEventListener('online', function () {
+                  scheduleUpdateCheck('online', true, 250);
+                });
+                window.addEventListener('pageshow', function (event) {
+                  scheduleUpdateCheck(event && event.persisted ? 'pageshow-bfcache' : 'pageshow', true, 250);
+                });
+                document.addEventListener('visibilitychange', function () {
+                  if (document.visibilityState === 'visible' && window.__shippieSwReg) {
+                    scheduleUpdateCheck('visible', true, 250);
+                  }
+                });
+                setInterval(function () {
+                  if (document.visibilityState === 'visible') requestUpdateCheck('interval', false);
+                }, UPDATE_CHECK_INTERVAL_MS);
+              })
+              .catch(function (err) { console.warn('[shippie] marketplace sw failed', err); });
+            // Reload once when control flips to the new worker.
+            var refreshing = false;
+            var hadController = !!navigator.serviceWorker.controller;
+            function reloadForUpdatedWorker() {
+              if (refreshing) return;
+              refreshing = true;
+              try {
+                document.body.dataset.shellRefreshing = 'true';
+                sessionStorage.setItem('shippie:shell-refreshing', String(Date.now()));
+              } catch (_) {}
+              setTimeout(function () {
+                location.reload();
+              }, 80);
+            }
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (!hadController) {
+                hadController = true;
+                return;
+              }
+              if (window.__shippieSuppressNextControllerReload) {
+                window.__shippieSuppressNextControllerReload = false;
+                return;
+              }
+              reloadForUpdatedWorker();
+            });
+          });
+        }
+      }
+    </script>
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div id="boot-loader" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+        <g transform="translate(0,10)">
+          <path d="M512 180 L442 250 H582 Z" fill="#EDE4D3"/>
+          <path d="M512 180 L512 250 L582 250 Z" fill="#D8C9A5" opacity="0.55"/>
+          <rect x="440" y="260" width="64" height="64" fill="#3A4D35"/>
+          <rect x="520" y="260" width="64" height="64" fill="#E8603C"/>
+          <rect x="440" y="340" width="64" height="64" fill="#5E7B5C"/>
+          <rect x="520" y="340" width="64" height="64" fill="#A8C491"/>
+          <rect x="440" y="420" width="64" height="64" fill="#5E7B5C"/>
+          <rect x="520" y="420" width="64" height="64" fill="#A8C491"/>
+          <rect x="440" y="500" width="64" height="64" fill="#3A4D35"/>
+          <rect x="520" y="500" width="64" height="64" fill="#7A9A6E"/>
+          <rect x="440" y="580" width="64" height="64" fill="#7A9A6E"/>
+          <rect x="520" y="580" width="64" height="64" fill="#5E7B5C"/>
+          <path d="M356 516 L430 590 L430 676 L356 603 Z" fill="#5E7B5C"/>
+          <path d="M356 617 L430 676 L430 708 L356 651 Z" fill="#5E7B5C"/>
+          <path d="M668 516 L594 590 L594 676 L668 603 Z" fill="#A8C491"/>
+          <path d="M668 617 L594 676 L594 708 L668 651 Z" fill="#A8C491"/>
+          <path d="M512 652 C530 690 550 717 552 757 C537 742 522 746 512 780 C502 746 487 742 472 757 C474 717 494 690 512 652 Z" fill="#E8603C"/>
+        </g>
+      </svg>
+    </div>
+    <script>
+      // The loader is cosmetic only. The Svelte root also marks the app
+      // ready, but installed PWAs can briefly boot from a stale shell; this
+      // fallback prevents the first screen from trapping taps if hydration is
+      // delayed by the service worker or a cold mobile resume.
+      (function () {
+        var BLANK_RECOVERY_KEY = 'shippie:blank-shell-recovered-once';
+        function rootLooksReady() {
+          if (document.getElementById('main')) return true;
+          if (document.querySelector('.page')) return true;
+          var root = document.body && document.body.querySelector('div[style*="display: contents"]');
+          return !!(root && (root.children.length > 0 || root.textContent.trim().length > 0));
+        }
+        function markReady() {
+          document.body.dataset.appReady = 'true';
+          try { sessionStorage.removeItem(BLANK_RECOVERY_KEY); } catch (_) {}
+        }
+        function markReadyIfContentExists() {
+          if (!rootLooksReady()) return false;
+          requestAnimationFrame(markReady);
+          return true;
+        }
+        function recoverBlankShell() {
+          if (document.body.dataset.appReady === 'true') return;
+          if (markReadyIfContentExists()) return;
+          try {
+            if (sessionStorage.getItem(BLANK_RECOVERY_KEY) === '1') {
+              markReady();
+              return;
+            }
+            sessionStorage.setItem(BLANK_RECOVERY_KEY, '1');
+          } catch (_) {}
+          if (window.__shippieRecoverShell) {
+            window.__shippieRecoverShell();
+            return;
+          }
+          if (window.__shippieRepairShell) {
+            window.__shippieRepairShell();
+            return;
+          }
+          location.reload();
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () {
+            if (!markReadyIfContentExists()) {
+              setTimeout(recoverBlankShell, 2200);
+            }
+          }, { once: true });
+        } else {
+          if (!markReadyIfContentExists()) {
+            setTimeout(recoverBlankShell, 2200);
+          }
+        }
+        setTimeout(recoverBlankShell, 4200);
+        setTimeout(function () {
+          if (document.body.dataset.appReady !== 'true') markReady();
+        }, 8000);
+      })();
+    </script>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

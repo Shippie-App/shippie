@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shippie.app/schemas/app.json",
+  "name": "Sudoku",
+  "slug": "sudoku",
+  "description": "Algorithmic Sudoku. Infinite content. Satisfying haptics. No ads. No nags. Ever.",
+  "icon": "/icon.svg",
+  "theme_color": "#3F8AA8",
+  "background_color": "#F8F1E0",
+  "visibility": "public",
+  "display": "standalone",
+  "orientation": "portrait",
+  "intents": {
+    "provides": [
+      "game.completed"
+    ],
+    "consumes": []
+  },
+  "curation": {
+    "surface": "arcade",
+    "category": "games",
+    "tier": "arcade",
+    "subcategory": "daily-brain"
+  },
+  "source_repo": "https://github.com/shippie-app/shippie/tree/main/apps/showcase-sudoku",
+  "license": "AGPL-3.0-or-later",
+  "remix_allowed": true,
+  "data_passport": {
+    "family": "sudoku",
+    "schema": "sudoku.v1"
+  }
+}
